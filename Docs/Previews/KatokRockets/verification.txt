@@ -1,0 +1,27 @@
+PASS Moving player is targeted ahead, with a bounded lead in all forward/lateral directions
+PASS Predicted landing targets are aligned to the gameplay grid
+PASS Stationary player is targeted at the current cell
+PASS Landing boundary and countdown appear before launch
+PASS Countdown shrinks while the announced target stays fixed during a dodge
+PASS Ground warning remains visible after launch
+PASS Existing rocket sprite follows an elevated arc to the ground target
+PASS Flying sprite cannot apply its effect before landing
+PASS Moving to the adjacent cell dodges the ground explosion
+PASS Marker ends exactly at impact in the advertised location
+PASS Landing applies Ice without health damage
+PASS Landing applies Slime without health damage
+PASS Landing applies Drain without health damage
+PASS Landing applies Heat without health damage
+PASS Landing applies Mark without health damage
+PASS Shield absorbs the complete landing effect
+PASS Already-launched target stays visible even when the launcher leaves camera
+PASS Stopping Katok does not erase an in-flight warning
+PASS Cancelling preparation removes both markers without firing
+PASS Low-FPS overshoot tests the player at actual landing time inside the frame
+PASS Crossing the target earlier is safe when outside at the actual impact
+PASS A true pause freezes flight without removing the warning
+PASS Prediction shortens near camera edges so the player can see the warning
+PASS Death cancels projectile and all landing warnings
+PASS A launched rank-I rocket retains its effect after a rank-II upgrade
+PASS Live profile and player health unchanged
+RESULT: 26 passed, 0 failed

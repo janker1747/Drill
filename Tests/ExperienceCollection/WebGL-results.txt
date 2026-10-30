@@ -1,0 +1,31 @@
+PASS All 16 icon slots prewarm before the first pickup
+PASS Fly icons use a separate nested canvas without a raycaster
+PASS Pooled visuals cannot intercept swipes or clicks
+PASS Real pickup awards XP immediately and defers bar feedback until arrival
+PASS Visual paths do not consume gameplay random numbers
+PASS Zero elapsed time leaves flight unchanged
+PASS Flight still moves, rotates and scales along the arc
+PASS Arrival returns the icon to the pool and finishes at authoritative XP progress
+PASS Returned icon hides and releases its previous sprite reference
+PASS Shorter second flight can arrive before the first
+PASS Newer arrival shows the latest progress
+PASS Late older arrival never rolls the XP bar back
+PASS Frequent arrivals do not restart or stall the level-completion phase
+PASS Multi-level gain finishes at the newest remainder
+PASS 1000 simultaneous pickups stay within the same 16 prewarmed objects
+PASS Pool saturation loses no gameplay XP or level-ups (1001 total XP)
+PASS Saturated pool drains and displays the latest actual player progress
+PASS No pickup replaced or recreated any pooled icon
+PASS UI animation advances independently of gameplay time scale
+PASS Disabling UI cancels all active visuals
+PASS Re-enabled UI resynchronizes to actual XP without resurrecting old flights
+PASS Re-enable subscribes once and reuses the same pool
+PASS Missing sprite safely updates the bar without an icon
+PASS Sprite-free pickup still shows correct progress
+PASS Missing world camera safely falls back to the XP bar
+PASS Repeated cycles keep the pool bounded and reusable
+PASS Screen-space camera canvas supports flight conversion
+PASS Camera canvas flight reaches the expected XP value
+PASS Returning to overlay mode keeps the pool operational
+PASS Unconfigured HUD skips icon allocation and accepts gameplay events safely
+RESULT: 30/30 passed

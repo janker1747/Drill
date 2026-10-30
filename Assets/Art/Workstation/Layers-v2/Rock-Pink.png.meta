@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: 2d877df3e59277241b93487f0084fe65
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8876376339812430827
+    second: Rock-Pink_0
+  - first:
+      213: -4745049661802394851
+    second: Rock-Pink_1
+  - first:
+      213: -2525045249267228359
+    second: Rock-Pink_2
+  - first:
+      213: 1389099433112527184
+    second: Rock-Pink_3
+  - first:
+      213: -7896971729687273810
+    second: Rock-Pink_4
+  - first:
+      213: -7425685304124222622
+    second: Rock-Pink_5
+  - first:
+      213: 1342624090865263396
+    second: Rock-Pink_6
+  - first:
+      213: 7744470675012285804
+    second: Rock-Pink_7
+  - first:
+      213: 3216424142331695322
+    second: Rock-Pink_8
+  - first:
+      213: 2709102681760270650
+    second: Rock-Pink_9
+  - first:
+      213: -8614619524265133797
+    second: Rock-Pink_10
+  - first:
+      213: 2592095181141958959
+    second: Rock-Pink_11
+  - first:
+      213: -8026090346604807252
+    second: Rock-Pink_12
+  - first:
+      213: 768413087576544181
+    second: Rock-Pink_13
+  - first:
+      213: 3270561577379536339
+    second: Rock-Pink_14
+  - first:
+      213: -8221734856098099272
+    second: Rock-Pink_15
+  - first:
+      213: -2850986005675512810
+    second: Rock-Pink_16
+  - first:
+      213: -2169659033701658843
+    second: Rock-Pink_17
+  - first:
+      213: 875946073992495985
+    second: Rock-Pink_18
+  - first:
+      213: -483211106118400266
+    second: Rock-Pink_19
+  - first:
+      213: 8895193952945473232
+    second: Rock-Pink_20
+  - first:
+      213: -8161905348236295106
+    second: Rock-Pink_21
+  - first:
+      213: 2667830062988895424
+    second: Rock-Pink_22
+  - first:
+      213: -5225601617354825033
+    second: Rock-Pink_23
+  - first:
+      213: 2798433469153804242
+    second: Rock-Pink_24
+  - first:
+      213: -1370385945504538502
+    second: Rock-Pink_25
+  - first:
+      213: 3030131738311609663
+    second: Rock-Pink_26
+  - first:
+      213: -143158864731379919
+    second: Rock-Pink_27
+  - first:
+      213: 5133779962751539085
+    second: Rock-Pink_28
+  - first:
+      213: 5318424377072801251
+    second: Rock-Pink_29
+  - first:
+      213: -9111099427560779906
+    second: Rock-Pink_30
+  - first:
+      213: -6987824542840452602
+    second: Rock-Pink_31
+  - first:
+      213: -5466165187749437108
+    second: Rock-Pink_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rock-Pink_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1132
+        width: 5
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3b33380493f2b70800000000000000
+      internalID: 8876376339812430827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1150
+        width: 70
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b4ea21972362eb0800000000000000
+      internalID: -4745049661802394851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_2
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1113
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931a3ab59bc35fcd0800000000000000
+      internalID: -2525045249267228359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_3
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1136
+        width: 106
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0516e5c1392174310800000000000000
+      internalID: 1389099433112527184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1284
+        height: 1139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae10b24d02586290800000000000000
+      internalID: -7896971729687273810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1117
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26356d11f8aa2f890800000000000000
+      internalID: -7425685304124222622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_6
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1081
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423e7e24f75f1a210800000000000000
+      internalID: 1342624090865263396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_7
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 1098
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6579850c03e97b60800000000000000
+      internalID: 7744470675012285804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_8
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 1093
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0dba257b803ac20800000000000000
+      internalID: 3216424142331695322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1005
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39016e198aa89520800000000000000
+      internalID: 2709102681760270650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1034
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1938055f29b27880800000000000000
+      internalID: -8614619524265133797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_11
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1019
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21e7ff65d8f8f320800000000000000
+      internalID: 2592095181141958959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_12
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 969
+        width: 43
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cabbd639a599d9090800000000000000
+      internalID: -8026090346604807252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 921
+        width: 49
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3d2c5c1a3f9aa00800000000000000
+      internalID: 768413087576544181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_14
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 837
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd9fbb2d6e536d20800000000000000
+      internalID: 3270561577379536339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_15
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 836
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf43d085b786ed80800000000000000
+      internalID: -8221734856098099272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_16
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 779
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ce91045534f68d0800000000000000
+      internalID: -2850986005675512810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_17
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 681
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52fce7caa92d3e1e0800000000000000
+      internalID: -2169659033701658843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_18
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 278
+        width: 6
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17388b6305cf72c00800000000000000
+      internalID: 875946073992495985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_19
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 178
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f60a442f0a4b49f0800000000000000
+      internalID: -483211106118400266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_20
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 146
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6848d75c3127b70800000000000000
+      internalID: 8895193952945473232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_21
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 127
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34c30454561bbe80800000000000000
+      internalID: -8161905348236295106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_22
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 134
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4af89be49060520800000000000000
+      internalID: 2667830062988895424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_23
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 95
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2ebd3f30fea77b0800000000000000
+      internalID: -5225601617354825033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_24
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 79
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dff978d96806d620800000000000000
+      internalID: 2798433469153804242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_25
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 79
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70a3014e396bfce0800000000000000
+      internalID: -1370385945504538502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_26
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 75
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d43bcf2c03d0a20800000000000000
+      internalID: 3030131738311609663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_27
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 45
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137ec3165c5630ef0800000000000000
+      internalID: -143158864731379919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_28
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87d2da1da9de3740800000000000000
+      internalID: 5133779962751539085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_29
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5d330fac6dec940800000000000000
+      internalID: 5318424377072801251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_30
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 32
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f89f2e75fde8180800000000000000
+      internalID: -9111099427560779906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_31
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 17
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a0d33f992460f90800000000000000
+      internalID: -6987824542840452602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Pink_32
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 21
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41a69409b74424b0800000000000000
+      internalID: -5466165187749437108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rock-Pink_0: 8876376339812430827
+      Rock-Pink_1: -4745049661802394851
+      Rock-Pink_10: -8614619524265133797
+      Rock-Pink_11: 2592095181141958959
+      Rock-Pink_12: -8026090346604807252
+      Rock-Pink_13: 768413087576544181
+      Rock-Pink_14: 3270561577379536339
+      Rock-Pink_15: -8221734856098099272
+      Rock-Pink_16: -2850986005675512810
+      Rock-Pink_17: -2169659033701658843
+      Rock-Pink_18: 875946073992495985
+      Rock-Pink_19: -483211106118400266
+      Rock-Pink_2: -2525045249267228359
+      Rock-Pink_20: 8895193952945473232
+      Rock-Pink_21: -8161905348236295106
+      Rock-Pink_22: 2667830062988895424
+      Rock-Pink_23: -5225601617354825033
+      Rock-Pink_24: 2798433469153804242
+      Rock-Pink_25: -1370385945504538502
+      Rock-Pink_26: 3030131738311609663
+      Rock-Pink_27: -143158864731379919
+      Rock-Pink_28: 5133779962751539085
+      Rock-Pink_29: 5318424377072801251
+      Rock-Pink_3: 1389099433112527184
+      Rock-Pink_30: -9111099427560779906
+      Rock-Pink_31: -6987824542840452602
+      Rock-Pink_32: -5466165187749437108
+      Rock-Pink_4: -7896971729687273810
+      Rock-Pink_5: -7425685304124222622
+      Rock-Pink_6: 1342624090865263396
+      Rock-Pink_7: 7744470675012285804
+      Rock-Pink_8: 3216424142331695322
+      Rock-Pink_9: 2709102681760270650
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

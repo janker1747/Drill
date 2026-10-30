@@ -1,0 +1,33 @@
+PASS Catalog offers exactly the five agreed base stats
+PASS Old saves retain currency, research and artifacts without an upgrades field
+PASS Upgrade purchase commits cost and level in one save
+PASS Next level uses the configured increasing price
+PASS Saved levels restore alongside the shared wallet
+PASS Insufficient money cannot buy upgrades
+PASS Unknown upgrade and missing catalog cannot spend currency
+PASS Legacy permanent bonuses remain effective with the new catalog
+PASS Buying capacity applies immediately and adds exactly one current move
+PASS Recovery upgrade reduces the actual regeneration interval
+PASS Recovery stops at the existing 0.1-second limit without charging again
+PASS Health purchase grants the second heart and respects the two-health cap
+PASS Damage respects the existing cap of five
+PASS Legacy public speed API now purchases one paid level
+PASS Unrelated wallet events do not stack upgrades or duplicate resources
+PASS A newly loaded player restores all five upgrades exactly once with full resources
+PASS First movement locks both new and legacy upgrade APIs
+PASS Actual regeneration uses the purchased 0.1-second interval
+PASS Death cannot purchase or resurrect the player
+PASS New workshop starts hidden with five fixed rows
+PASS Opening animation blocks purchases
+PASS Open workshop blocks player movement
+PASS Real row button buys a level and refreshes the wallet
+PASS Repeated opening creates no UI objects or extra rows
+PASS workshop-portrait stays within the canvas
+PASS workshop-portrait text fits its assigned rectangles
+PASS workshop-landscape stays within the canvas
+PASS workshop-landscape text fits its assigned rectangles
+PASS Purchased final level displays MAX
+PASS Opening the rock shop closes the workshop
+PASS Opening the workshop closes the rock shop
+PASS Closed workshop rejects direct button invocation
+RESULT: 32/32 passed

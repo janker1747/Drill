@@ -1,0 +1,30 @@
+PASS first-run ruler reflects last depth divided by best
+PASS first-run record badge visibility follows data
+PASS first-run metric values show real numeric data without duplicated captions
+PASS first-run large values remain inside their readouts
+PASS first-run preview never saves fixture statistics
+PASS record ruler reflects last depth divided by best
+PASS record record badge visibility follows data
+PASS record metric values show real numeric data without duplicated captions
+PASS record large values remain inside their readouts
+PASS record preview never saves fixture statistics
+PASS partial-depth ruler reflects last depth divided by best
+PASS partial-depth record badge visibility follows data
+PASS partial-depth metric values show real numeric data without duplicated captions
+PASS partial-depth large values remain inside their readouts
+PASS partial-depth preview never saves fixture statistics
+PASS large-values ruler reflects last depth divided by best
+PASS large-values record badge visibility follows data
+PASS large-values metric values show real numeric data without duplicated captions
+PASS large-values large values remain inside their readouts
+PASS large-values preview never saves fixture statistics
+PASS Every active custom panel and ruler has a renderer and nonempty mesh
+PASS All hub labels use PixeloidSans-Bold SDF
+PASS Pressing a secondary button visibly depresses its face
+PASS Releasing the button restores its geometry
+PASS Disabled controls do not depress or activate
+PASS The actual reskinned Shop button opens the existing shop
+PASS The actual reskinned Upgrades button opens the workshop with its input guard
+PASS All eight rock selectors retain their buttons and undistorted icons
+PASS The real profile and wallet remain byte-for-byte unchanged
+RESULT: 29/29 passed

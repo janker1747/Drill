@@ -1,0 +1,149 @@
+PASS All 40 catalog entries
+PASS Correct icon mapping and three ranks for every entry
+PASS Every rank has a meaningful described change
+PASS Existing wallet, IDs and upgrades survive migration
+PASS Starter unlocks shared with shop; unopened items remain locked
+PASS No upgrade before six unique items
+PASS Fill distinct slot 3
+PASS Fill distinct slot 5
+PASS Fill distinct slot 9
+PASS Fill distinct slot 13
+PASS Fill distinct slot 18
+PASS Full inventory permits only existing upgrades, capped at III
+PASS Acquire 01
+PASS 01 damage bonus
+PASS 01 clay one-hit exception
+PASS Acquire 02
+PASS 02 threshold checks stock before payment
+PASS Acquire 03
+PASS 03 pristine first hit
+PASS 03 does not repeat on damaged stone
+PASS Acquire 04
+PASS 04 repeat works with no moves
+PASS 04 only one free repeat per target
+PASS Acquire 05
+PASS 05 capacity and current delta
+PASS Acquire 06
+PASS 06 one pending tick per stone
+PASS 06 delay not premature
+PASS 06 exactly one delayed damage
+PASS Acquire 07
+PASS 07 actual one-hit destruction damages forward neighbor
+PASS Acquire 08
+PASS 08 stock-empty refill
+PASS 08 cooldown prevents recursion
+PASS 08 recovers after game-time cooldown
+PASS Acquire 09
+PASS 09 free steps do not count
+PASS 09 four paid successful steps refund one
+PASS Acquire 10
+PASS 10 multiplicative recovery
+PASS Acquire 11
+PASS 11 fifth direct hit damage
+PASS Acquire 12
+PASS 12 critical restores a move
+PASS 12 critical cooldown
+PASS Acquire 13
+PASS 13 health bonus exceeds permanent workshop cap
+PASS Acquire 14
+PASS 14 actual rebound step accepted
+PASS 14 reduced rebound duration
+PASS Acquire 15
+PASS 15 additive critical percentage points
+PASS 15 actual critical doubles damage once
+PASS Acquire 16
+PASS 16 weighted future bands retain existing cells
+PASS Acquire 17
+PASS 17 sixth gray adds one coin
+PASS 17 five-coin cap
+PASS Acquire 18
+PASS 18 fractional experience is retained
+PASS Acquire 19
+PASS 19 eighth gray grants base XP
+PASS Acquire 20
+PASS 20 only new depth threshold rewards
+PASS 20 second depth threshold
+PASS Acquire 21
+PASS 21 actual fifth destruction explodes without recursive chains
+PASS Acquire 22
+PASS 22 actual critical side damage
+PASS Acquire 23
+PASS 23 movement independent of recovery
+PASS Acquire 24
+PASS 24 shield hit is not health loss
+PASS 24 health loss grants two free steps
+PASS 24 never reduces a larger free-step stock
+PASS Acquire 25
+PASS 25 first dash hit bonus
+PASS 25 bonus once per dash
+PASS Acquire 26
+PASS 26 lethal prevention
+PASS 26 temporary invulnerability
+PASS 26 consumed charge cannot save twice
+PASS Acquire 27
+PASS 27 health-loss retaliation
+PASS Acquire 28
+PASS 28 direct-break healing
+PASS Acquire 29
+PASS 29 two shield capacity
+PASS 29 absorbs exactly two hits
+PASS Acquire 30
+PASS 30 speed on shield absorption
+PASS Acquire 31
+PASS 31 area damage modifier
+PASS Acquire 32
+PASS 32 diagonal explosion damage
+PASS Acquire 33
+PASS 33 delayed echo queued
+PASS 33 echo hits original surviving target once
+PASS Acquire 34
+PASS 34 speed after explosion
+PASS Acquire 35
+PASS 35 actual eighth destruction emits forward beam
+PASS Acquire 36
+PASS 36 duration multiplier
+PASS 36 stabilizer respects extended caps
+PASS Acquire 37
+PASS 37 stone charge modifier
+PASS Acquire 38
+PASS 38 third effect-rock restores a move
+PASS Acquire 39
+PASS 39 full-shield surplus becomes base XP
+PASS Acquire 40
+PASS 40 prepared after five effect stones
+PASS 40 gray copy does not recharge itself
+PASS Destroyed logical target cancels delayed hit
+PASS Terrain pool budget retained
+PASS Draft unique valid new offers 1
+PASS Draft unique valid new offers 2
+PASS Draft unique valid new offers 3
+PASS Draft unique valid new offers 4
+PASS Draft unique valid new offers 5
+PASS After six, all offers upgrade owned items
+PASS Bonus payout settles exactly once
+PASS Rank fixture takes 1
+PASS Rank fixture takes 3
+PASS Rank fixture takes 5
+PASS Rank fixture takes 9
+PASS Rank fixture takes 13
+PASS Rank fixture takes 18
+PASS Ranks apply total +3 instead of cumulatively adding +1+2+3
+PASS Health rank adds only new capacity delta
+PASS Steady item timers allocate zero managed bytes over 10000 ticks
+PASS Dash item excluded for pilot without dash
+PASS Non-dash pilot excludes panels from actual generation
+PASS Copy and explosion rewards do not depend on acquisition order
+PASS Closing draft preserves focus pause
+PASS Last pause restores prior time scale
+PASS Actual launch opens three starter cards and pauses world
+PASS Exactly two free rerolls per run
+PASS draft-portrait text fits
+PASS draft-landscape text fits
+PASS Double selection cannot give a second item
+PASS Choice resumes existing hub departure
+PASS Multiple levels queue sequential rewards
+PASS No world resume between queued rewards
+PASS Skip consumes only current reward
+PASS All item UI uses requested static font
+PASS Health HUD preallocates enough hearts for rank III armour
+RESULT: 148/148 passed

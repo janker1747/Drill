@@ -1,0 +1,122 @@
+PASS authored-1080x1920 content stays inside the safe area
+PASS authored-1080x1920 uses uniform scaling
+PASS authored-1080x1920 labels fit
+PASS authored-1080x1920 panel retains the scene-authored aspect ratio
+PASS authored-1080x1920 menu never exceeds the authored height share
+PASS authored-1080x1920 complete authored composition fits the safe area
+PASS authored-1080x1920 every authored child keeps its size, anchors, position and scale
+PASS authored-1080x1920 opaque backing covers rocks across the full viewport width
+PASS authored-1080x1920 all authored buttons remain inside the panel
+PASS authored-1080x1920 pilotRect stays above the compact menu and within safe bounds
+PASS authored-1080x1920 badge stays above the compact menu and within safe bounds
+PASS authored-320x568 content stays inside the safe area
+PASS authored-320x568 uses uniform scaling
+PASS authored-320x568 labels fit
+PASS authored-320x568 panel retains the scene-authored aspect ratio
+PASS authored-320x568 menu never exceeds the authored height share
+PASS authored-320x568 complete authored composition fits the safe area
+PASS authored-320x568 every authored child keeps its size, anchors, position and scale
+PASS authored-320x568 opaque backing covers rocks across the full viewport width
+PASS authored-320x568 all authored buttons remain inside the panel
+PASS authored-320x568 pilotRect stays above the compact menu and within safe bounds
+PASS authored-320x568 badge stays above the compact menu and within safe bounds
+PASS authored-540x960 content stays inside the safe area
+PASS authored-540x960 uses uniform scaling
+PASS authored-540x960 labels fit
+PASS authored-540x960 panel retains the scene-authored aspect ratio
+PASS authored-540x960 menu never exceeds the authored height share
+PASS authored-540x960 complete authored composition fits the safe area
+PASS authored-540x960 every authored child keeps its size, anchors, position and scale
+PASS authored-540x960 opaque backing covers rocks across the full viewport width
+PASS authored-540x960 all authored buttons remain inside the panel
+PASS authored-540x960 pilotRect stays above the compact menu and within safe bounds
+PASS authored-540x960 badge stays above the compact menu and within safe bounds
+PASS authored-1080x2400 content stays inside the safe area
+PASS authored-1080x2400 uses uniform scaling
+PASS authored-1080x2400 labels fit
+PASS authored-1080x2400 panel retains the scene-authored aspect ratio
+PASS authored-1080x2400 menu never exceeds the authored height share
+PASS authored-1080x2400 complete authored composition fits the safe area
+PASS authored-1080x2400 every authored child keeps its size, anchors, position and scale
+PASS authored-1080x2400 opaque backing covers rocks across the full viewport width
+PASS authored-1080x2400 all authored buttons remain inside the panel
+PASS authored-1080x2400 pilotRect stays above the compact menu and within safe bounds
+PASS authored-1080x2400 badge stays above the compact menu and within safe bounds
+PASS authored-768x1024 content stays inside the safe area
+PASS authored-768x1024 uses uniform scaling
+PASS authored-768x1024 labels fit
+PASS authored-768x1024 panel retains the scene-authored aspect ratio
+PASS authored-768x1024 menu never exceeds the authored height share
+PASS authored-768x1024 complete authored composition fits the safe area
+PASS authored-768x1024 every authored child keeps its size, anchors, position and scale
+PASS authored-768x1024 opaque backing covers rocks across the full viewport width
+PASS authored-768x1024 all authored buttons remain inside the panel
+PASS authored-768x1024 pilotRect stays above the compact menu and within safe bounds
+PASS authored-768x1024 badge stays above the compact menu and within safe bounds
+PASS authored-1024x768 content stays inside the safe area
+PASS authored-1024x768 uses uniform scaling
+PASS authored-1024x768 labels fit
+PASS authored-1024x768 panel retains the scene-authored aspect ratio
+PASS authored-1024x768 menu never exceeds the authored height share
+PASS authored-1024x768 complete authored composition fits the safe area
+PASS authored-1024x768 every authored child keeps its size, anchors, position and scale
+PASS authored-1024x768 opaque backing covers rocks across the full viewport width
+PASS authored-1024x768 all authored buttons remain inside the panel
+PASS authored-1024x768 pilotRect stays above the compact menu and within safe bounds
+PASS authored-1024x768 badge stays above the compact menu and within safe bounds
+PASS authored-1280x720 content stays inside the safe area
+PASS authored-1280x720 uses uniform scaling
+PASS authored-1280x720 labels fit
+PASS authored-1280x720 panel retains the scene-authored aspect ratio
+PASS authored-1280x720 menu never exceeds the authored height share
+PASS authored-1280x720 complete authored composition fits the safe area
+PASS authored-1280x720 every authored child keeps its size, anchors, position and scale
+PASS authored-1280x720 opaque backing covers rocks across the full viewport width
+PASS authored-1280x720 all authored buttons remain inside the panel
+PASS authored-1280x720 pilotRect stays above the compact menu and within safe bounds
+PASS authored-1280x720 badge stays above the compact menu and within safe bounds
+PASS authored-2560x1080 content stays inside the safe area
+PASS authored-2560x1080 uses uniform scaling
+PASS authored-2560x1080 labels fit
+PASS authored-2560x1080 panel retains the scene-authored aspect ratio
+PASS authored-2560x1080 menu never exceeds the authored height share
+PASS authored-2560x1080 complete authored composition fits the safe area
+PASS authored-2560x1080 every authored child keeps its size, anchors, position and scale
+PASS authored-2560x1080 opaque backing covers rocks across the full viewport width
+PASS authored-2560x1080 all authored buttons remain inside the panel
+PASS authored-2560x1080 pilotRect stays above the compact menu and within safe bounds
+PASS authored-2560x1080 badge stays above the compact menu and within safe bounds
+PASS authored-640x360 content stays inside the safe area
+PASS authored-640x360 uses uniform scaling
+PASS authored-640x360 labels fit
+PASS authored-640x360 panel retains the scene-authored aspect ratio
+PASS authored-640x360 menu never exceeds the authored height share
+PASS authored-640x360 complete authored composition fits the safe area
+PASS authored-640x360 every authored child keeps its size, anchors, position and scale
+PASS authored-640x360 opaque backing covers rocks across the full viewport width
+PASS authored-640x360 all authored buttons remain inside the panel
+PASS authored-640x360 pilotRect stays above the compact menu and within safe bounds
+PASS authored-640x360 badge stays above the compact menu and within safe bounds
+PASS authored-notch-portrait content stays inside the safe area
+PASS authored-notch-portrait uses uniform scaling
+PASS authored-notch-portrait labels fit
+PASS authored-notch-portrait panel retains the scene-authored aspect ratio
+PASS authored-notch-portrait menu never exceeds the authored height share
+PASS authored-notch-portrait complete authored composition fits the safe area
+PASS authored-notch-portrait every authored child keeps its size, anchors, position and scale
+PASS authored-notch-portrait opaque backing covers rocks across the full viewport width
+PASS authored-notch-portrait all authored buttons remain inside the panel
+PASS authored-notch-portrait pilotRect stays above the compact menu and within safe bounds
+PASS authored-notch-portrait badge stays above the compact menu and within safe bounds
+PASS authored-notch-landscape content stays inside the safe area
+PASS authored-notch-landscape uses uniform scaling
+PASS authored-notch-landscape labels fit
+PASS authored-notch-landscape panel retains the scene-authored aspect ratio
+PASS authored-notch-landscape menu never exceeds the authored height share
+PASS authored-notch-landscape complete authored composition fits the safe area
+PASS authored-notch-landscape every authored child keeps its size, anchors, position and scale
+PASS authored-notch-landscape opaque backing covers rocks across the full viewport width
+PASS authored-notch-landscape all authored buttons remain inside the panel
+PASS authored-notch-landscape pilotRect stays above the compact menu and within safe bounds
+PASS authored-notch-landscape badge stays above the compact menu and within safe bounds
+RESULT: 121/121 passed

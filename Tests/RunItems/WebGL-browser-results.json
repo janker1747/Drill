@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "reload": false,
+  "checks": 81,
+  "failures": 0,
+  "activeSeconds": 300.00439453125,
+  "averageFps": 111.63169860839844,
+  "maxFrameMs": 92,
+  "memoryAfterWarmup": 90757724,
+  "memoryAtEnd": 91026957,
+  "peakMemory": 91031433,
+  "message": "rocks=3202, created=641, active/pool=641, initialCreated=331",
+  "browser": "155.0.8059.86",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pageErrors": [],
+  "storageReload": {
+    "passed": true,
+    "reload": true,
+    "checks": 1,
+    "failures": 0,
+    "activeSeconds": 0,
+    "averageFps": 0,
+    "maxFrameMs": 0,
+    "memoryAfterWarmup": 0,
+    "memoryAtEnd": 0,
+    "peakMemory": 0,
+    "message": "restoredBalance=5017"
+  }
+}

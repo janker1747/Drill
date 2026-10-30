@@ -1,0 +1,141 @@
+[UnityCache] 'http://127.0.0.1:59043/Build/ExperienceCollectionWebGL.data' successfully downloaded and stored in the browser cache
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+
+    "memorysetup-temp-allocator-size-background-worker=32768"
+
+    "memorysetup-bucket-allocator-granularity=16"
+
+    "memorysetup-bucket-allocator-bucket-count=8"
+
+    "memorysetup-bucket-allocator-block-size=4194304"
+
+    "memorysetup-bucket-allocator-block-count=1"
+
+    "memorysetup-main-allocator-block-size=16777216"
+
+    "memorysetup-thread-allocator-block-size=16777216"
+
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+
+    "memorysetup-cache-allocator-block-size=4194304"
+
+    "memorysetup-typetree-allocator-block-size=2097152"
+
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+
+    "memorysetup-profiler-allocator-block-size=16777216"
+
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+
+    "memorysetup-temp-allocator-size-main=4194304"
+
+    "memorysetup-job-temp-allocator-block-size=2097152"
+
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+
+[Physics::Module] Initialized fallback backend.
+
+[Physics::Module] Id: 0xdecafbad
+
+Loading player data from data.unity3d
+
+Initialize engine version: 6000.0.58f2 (92dee566b325)
+
+Creating WebGL 2.0 context.
+Renderer: WebKit WebGL
+
+Vendor:   WebKit
+
+Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+
+GLES:     3
+
+ EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_comp
+
+ression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_stencil_texturing
+
+OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+
+[Physics::Module] Selected backend.
+
+[Physics::Module] Name: PhysX
+
+[Physics::Module] Id: 0xf2b8ea05
+
+[Physics::Module] SDK Version: 4.1.2
+
+[Physics::Module] Integration Version: 1.0.0
+
+[Physics::Module] Threading Mode: Single-Threaded
+
+Input Manager initialize...
+
+UnloadTime: 0.700001 ms
+
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+EXPERIENCE_REPORT_BEGIN
+PASS All 16 icon slots prewarm before the first pickup
+PASS Fly icons use a separate nested canvas without a raycaster
+PASS Pooled visuals cannot intercept swipes or clicks
+PASS Real pickup awards XP immediately and defers bar feedback until arrival
+PASS Visual paths do not consume gameplay random numbers
+PASS Zero elapsed time leaves flight unchanged
+PASS Flight still moves, rotates and scales along the arc
+PASS Arrival returns the icon to the pool and finishes at authoritative XP progress
+PASS Returned icon hides and releases its previous sprite reference
+PASS Shorter second flight can arrive before the first
+PASS Newer arrival shows the latest progress
+PASS Late older arrival never rolls the XP bar back
+PASS Frequent arrivals do not restart or stall the level-completion phase
+PASS Multi-level gain finishes at the newest remainder
+PASS 1000 simultaneous pickups stay within the same 16 prewarmed objects
+PASS Pool saturation loses no gameplay XP or level-ups (1001 total XP)
+PASS Saturated pool drains and displays the latest actual player progress
+PASS No pickup replaced or recreated any pooled icon
+PASS UI animation advances independently of gameplay time scale
+PASS Disabling UI cancels all active visuals
+PASS Re-enabled UI resynchronizes to actual XP without resurrecting old flights
+PASS Re-enable subscribes once and reuses the same pool
+PASS Missing sprite safely updates the bar without an icon
+PASS Sprite-free pickup still shows correct progress
+PASS Missing world camera safely falls back to the XP bar
+PASS Repeated cycles keep the pool bounded and reusable
+PASS Screen-space camera canvas supports flight conversion
+PASS Camera canvas flight reaches the expected XP value
+PASS Returning to overlay mode keeps the pool operational
+PASS Unconfigured HUD skips icon allocation and accepts gameplay events safely
+RESULT: 30/30 passed
+EXPERIENCE_REPORT_END
+UnityEngine.DebugLogHandler:Internal_Log_Injected(LogType, LogOption, ManagedSpanWrapper&, IntPtr)
+UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+UnityEngine.DebugLogHandler:LogFormat(LogType, Object, String, Object[])
+UnityEngine.Logger:Log(LogType, Object)
+UnityEngine.Debug:Log(Object)
+<Start>d__8:MoveNext()
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio

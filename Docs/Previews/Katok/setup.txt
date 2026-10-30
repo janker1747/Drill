@@ -1,0 +1,4 @@
+ChazerController settings and root pose unchanged.
+Player footprint: (2.94, 3.05, 0.00)
+Katok footprint: (2.93, 3.05, 0.00)
+Sprites: 4 left tracks + 4 right tracks + 4 roller + 3 beacon, 24 FPS drive.

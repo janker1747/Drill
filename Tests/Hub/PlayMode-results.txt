@@ -1,0 +1,42 @@
+PASS Legacy saves retain money and start with no invented run history
+PASS Coins and run statistics commit in the same single save
+PASS First deep run populates the last run and its record badge
+PASS Duplicate callbacks cannot pay or overwrite history
+PASS A shorter run updates last statistics while retaining the best depth
+PASS History survives reload without losing artifacts or permanent upgrades
+PASS Empty runs and invalid depth cannot corrupt the record
+PASS The real scene starts in the dock, not in an active run
+PASS The player starts exactly at a shared grid cell center
+PASS Launch cell 0 is open without excavating a rock
+PASS Launch cell 1 is open without excavating a rock
+PASS Launch cell 2 is open without excavating a rock
+PASS Launch cell 3 is open without excavating a rock
+PASS Launch cell 4 is open without excavating a rock
+PASS Launch cell 5 is open without excavating a rock
+PASS The first underground row begins exactly one cell beyond the launch exit
+PASS Preloaded underground rocks retain the fixed object budget
+PASS An opaque full-width overlay covers the entire preloaded rock area
+PASS The hub exposes all four required families and exactly four optional slots
+PASS The smooth pilot uses a separate replaceable definition and its real texture
+PASS Buttons and slots reference the real Pixel UI Pack 3 atlas
+PASS Every hub label uses the requested SDF font
+PASS Left swipe neither drives the docked vehicle nor opens upgrades
+PASS A hub stone slot opens its real research card and blocks launching behind the shop
+PASS The hub upgrade button opens the existing workshop and blocks departure
+PASS hub-portrait text fits in its labels
+PASS hub-landscape text fits in its labels
+PASS hub-populated text fits in its labels
+PASS Hub slots and wallet display the actual selected profile values
+PASS A real downward swipe begins the scripted departure
+PASS Departure is free, gives no loot or depth, and rejects duplicate or manual input
+PASS Departure ends in Playing with every move and a fresh depth origin
+PASS The exit lands on the center of its intended grid cell
+PASS Preparation UI and carrier leave the active run after launch
+PASS The free launch does not start the pursuer or advance its ten-rock threshold
+PASS Normal digging accepts input after the hub has gone
+PASS The first gameplay step spends one move and retains grid alignment
+PASS Actual death saves the earned coins and depth for the next hub
+PASS Reload returns to a docked hub with persisted last-run statistics
+PASS The reloaded hub displays the saved payout without settling it again
+PASS hub-after-run text fits in its labels
+RESULT: 41/41 passed

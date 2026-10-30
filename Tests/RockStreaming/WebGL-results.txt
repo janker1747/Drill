@@ -1,0 +1,29 @@
+PASS Per-frame prefab creation budget
+PASS Scene uses bounded object/cell budgets (loaded=275)
+PASS Scene is connected to the editable default rock catalog
+PASS History evicts the oldest cell at 51 entries
+PASS Repeated digs don't consume history slots
+PASS Scene retains exactly the last 50 underground digs
+PASS Above-ground moves don't occupy excavation history
+PASS Moving away unloads all cells and returns rocks to the pool
+PASS A forgotten old dig regenerates after unloading/revisiting
+PASS Pooled rocks share the original sprite asset
+PASS A remembered cell stays empty after revisiting
+PASS Expired history does not refill a hole that is still loaded
+PASS 1,000 steps reuse existing rocks with bounded cells/objects and no new prefab instances
+PASS Long travel keeps history at 50 entries
+PASS Per-frame prefab creation budget
+PASS Depth restrictions select only eligible types
+PASS Weighted generation produces both rock types
+PASS Per-frame prefab creation budget
+PASS Seed/coordinates keep types stable independently of catalog ordering
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Multiple type pools respect a shared 30-object cap without stalled loading
+PASS Reused rock lifecycle resets health and preserves the cell's type
+PASS Dug rock is deactivated and its lifecycle is returned to its type pool
+RESULT: 28/28 passed

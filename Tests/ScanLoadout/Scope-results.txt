@@ -1,0 +1,1 @@
+PASS: changes limited to shop, hub slot UI, selector and economy/launch/menu references. Other windows and gameplay scene objects preserved.

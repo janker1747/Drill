@@ -1,0 +1,16 @@
+PASS The complete carrier has one visual assembly
+PASS Floor, shell and airlock match the saved carrier prefab
+PASS The real downward swipe starts departure
+PASS Manual movement and duplicate starts are blocked during departure
+PASS The player reaches the grid exit before the carrier accelerates
+PASS The complete player vehicle clears the ramp before the hub moves sideways
+PASS The entire still-opaque carrier is outside the enlarged viewport before cleanup
+PASS No carrier renderer fades at any sampled animation frame
+PASS Deck and shell retain their exact relative positions throughout departure
+PASS The carrier stays intact until the player clears it, then moves right
+PASS The complete launch remains free of move cost, depth and loot
+PASS Gameplay begins after the carrier has left the viewport
+PASS The player ends exactly at the intended grid cell
+PASS Finalizing departure preserves moves, the fresh depth origin and wallet
+PASS The launch never advances the pursuer threshold
+RESULT: 15/15 passed

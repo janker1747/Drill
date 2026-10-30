@@ -1,0 +1,14 @@
+PASS Old saves start with the engineer and retain locked hires
+PASS Locked pilot cannot be selected or hired without enough coins
+PASS Hiring spends the correct balance and selects the pilot
+PASS Hiring twice does not charge twice
+PASS Pilot selection and ownership survive reload
+PASS A selected pilot generates usable panels
+PASS Two panels retain visible charge without starting a dash
+PASS Third panel consumes the charges and starts a piercing dash
+PASS The charged dash completes exactly five grid cells in the incoming direction
+PASS Piercing dash breaks the two-hit clay rock in one hit
+PASS Explosive panel damages adjacent rock by two without harming the player
+PASS The player can return to an owned pilot for free
+PASS Verification leaves the real profile unchanged
+RESULT: 13/13

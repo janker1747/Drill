@@ -1,0 +1,53 @@
+PASS All six catalog assets exist
+PASS Mixed catalog loads within shared object budget
+PASS Seed generates normal, XP and red rocks
+PASS Red rock starts with exactly 5 HP
+PASS Existing normal and XP rocks start with 1 HP
+PASS Zero damage cannot open a solid rock
+PASS First hit damages red rock without opening its cell
+PASS Surviving hit reveals crack sprite
+PASS Damage accumulates and cracks become stronger
+PASS Partial damage grants neither destroyed-block credit nor XP
+PASS Reused red rock objects do not carry damage into unrelated cells
+PASS Recent damage and cracks survive streaming out and back
+PASS Lethal hit destroys rock and opens cell
+PASS Destruction is counted once and empty cells cannot be hit again
+PASS XP rock awards experience only on destruction
+PASS Attacking a tough wall accepts one movement command
+PASS Failed attack uses Drill Damage and spends exactly one move
+PASS Impact lunge does not inflate depth
+PASS Camera does not descend into a surviving wall during impact
+PASS Rebound returns to previous cell without creating a chase waypoint
+PASS Second attack preserves the remaining 1 HP
+PASS Final attack enters destroyed rock cell and records one completed step
+PASS Find panel direction 4
+PASS Panel 4 produces entry plus exactly three automatic cells
+PASS Panel 4 spends only the entry move
+PASS Panel 4 emits every cardinal grid waypoint
+PASS Chazer records all four traversed cells for panel 4
+PASS Panel 4 remains open and reusable after activation
+PASS Panel 4 arrow rotation matches actual push direction
+PASS Find panel direction 5
+PASS Panel 5 produces entry plus exactly three automatic cells
+PASS Panel 5 spends only the entry move
+PASS Panel 5 emits every cardinal grid waypoint
+PASS Chazer records all four traversed cells for panel 5
+PASS Panel 5 remains open and reusable after activation
+PASS Panel 5 arrow rotation matches actual push direction
+PASS Find panel direction 6
+PASS Panel 6 produces entry plus exactly three automatic cells
+PASS Panel 6 spends only the entry move
+PASS Panel 6 emits every cardinal grid waypoint
+PASS Chazer records all four traversed cells for panel 6
+PASS Panel 6 remains open and reusable after activation
+PASS Panel 6 arrow rotation matches actual push direction
+PASS Find dash path into a 5 HP red rock
+PASS Surviving rock interrupts dash and rebounds to previous traversed cell
+PASS Interrupted dash deals normal damage without additional move spending
+PASS Interrupted dash records entry and cleared cell, never the surviving wall
+PASS Damage history stays bounded to 50 cells
+PASS Travel and damage never exceed the object cap
+PASS Consecutive panels stop after bounded activations instead of trapping player
+PASS Chained panels still spend only one manual move
+PASS Death cancels an active dash and all remaining forced steps
+RESULT: 52/52 passed

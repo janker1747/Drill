@@ -1,0 +1,155 @@
+PASS Pointer unlock spends exactly 250
+PASS Only the researched rock is instantiated; locked research has no card
+PASS Card explains the rock effect from the catalog
+PASS Pointer selects rock and closes popup
+PASS Pointer clears the slot
+PASS New research appears while the selector is open
+PASS All owned cards show their own effect
+PASS Fixture descriptions fit the portrait cards
+PASS device-3-Portrait design fits safe area (x:-489.50, y:-981.28, width:978.99, height:1932.82) viewport=(x:0.00, y:0.00, width:1284.00, height:2778.00)
+PASS device-3-Portrait uniform scale
+PASS device-3-Portrait authored stage survives orientation round trip
+PASS device-3-Portrait labels fit
+PASS device-3-Portrait real selector card receives pointer
+PASS device-3-Portrait selector displays only researched optional rocks
+PASS device-3-Portrait every card shows its effect
+PASS device-3-Portrait selector descriptions fit
+PASS device-3-Portrait complete effect text wraps inside its own card
+PASS device-3-Portrait real popup closes through pointer
+PASS device-3-LandscapeLeft design fits safe area (x:-951.54, y:-441.46, width:1903.09, height:930.96) viewport=(x:0.00, y:0.00, width:2778.00, height:1284.00)
+PASS device-3-LandscapeLeft uniform scale
+PASS device-3-LandscapeLeft labels fit
+PASS device-3-LandscapeLeft real selector card receives pointer
+PASS device-3-LandscapeLeft selector displays only researched optional rocks
+PASS device-3-LandscapeLeft every card shows its effect
+PASS device-3-LandscapeLeft selector descriptions fit
+PASS device-3-LandscapeLeft complete effect text wraps inside its own card
+PASS device-3-LandscapeLeft real popup closes through pointer
+PASS device-3-Portrait design fits safe area (x:-489.50, y:-981.28, width:978.99, height:1932.82) viewport=(x:0.00, y:0.00, width:1284.00, height:2778.00)
+PASS device-3-Portrait uniform scale
+PASS device-3-Portrait authored stage survives orientation round trip
+PASS device-3-Portrait labels fit
+PASS device-3-Portrait real selector card receives pointer
+PASS device-3-Portrait selector displays only researched optional rocks
+PASS device-3-Portrait every card shows its effect
+PASS device-3-Portrait selector descriptions fit
+PASS device-3-Portrait complete effect text wraps inside its own card
+PASS device-3-Portrait real popup closes through pointer
+PASS device-0-Portrait design fits safe area (x:-623.54, y:-831.38, width:1247.08, height:1662.77) viewport=(x:0.00, y:0.00, width:1536.00, height:2048.00)
+PASS device-0-Portrait uniform scale
+PASS device-0-Portrait authored stage survives orientation round trip
+PASS device-0-Portrait labels fit
+PASS device-0-Portrait real selector card receives pointer
+PASS device-0-Portrait selector displays only researched optional rocks
+PASS device-0-Portrait every card shows its effect
+PASS device-0-Portrait selector descriptions fit
+PASS device-0-Portrait complete effect text wraps inside its own card
+PASS device-0-Portrait real popup closes through pointer
+PASS device-0-LandscapeLeft design fits safe area (x:-831.38, y:-623.54, width:1662.77, height:1247.08) viewport=(x:0.00, y:0.00, width:2048.00, height:1536.00)
+PASS device-0-LandscapeLeft uniform scale
+PASS device-0-LandscapeLeft labels fit
+PASS device-0-LandscapeLeft real selector card receives pointer
+PASS device-0-LandscapeLeft selector displays only researched optional rocks
+PASS device-0-LandscapeLeft every card shows its effect
+PASS device-0-LandscapeLeft selector descriptions fit
+PASS device-0-LandscapeLeft complete effect text wraps inside its own card
+PASS device-0-LandscapeLeft real popup closes through pointer
+PASS device-0-Portrait design fits safe area (x:-623.54, y:-831.38, width:1247.08, height:1662.77) viewport=(x:0.00, y:0.00, width:1536.00, height:2048.00)
+PASS device-0-Portrait uniform scale
+PASS device-0-Portrait authored stage survives orientation round trip
+PASS device-0-Portrait labels fit
+PASS device-0-Portrait real selector card receives pointer
+PASS device-0-Portrait selector displays only researched optional rocks
+PASS device-0-Portrait every card shows its effect
+PASS device-0-Portrait selector descriptions fit
+PASS device-0-Portrait complete effect text wraps inside its own card
+PASS device-0-Portrait real popup closes through pointer
+PASS device-5-Portrait design fits safe area (x:-539.87, y:-960.24, width:1079.73, height:1920.48) viewport=(x:0.00, y:0.00, width:750.00, height:1334.00)
+PASS device-5-Portrait uniform scale
+PASS device-5-Portrait authored stage survives orientation round trip
+PASS device-5-Portrait labels fit
+PASS device-5-Portrait real selector card receives pointer
+PASS device-5-Portrait selector displays only researched optional rocks
+PASS device-5-Portrait every card shows its effect
+PASS device-5-Portrait selector descriptions fit
+PASS device-5-Portrait complete effect text wraps inside its own card
+PASS device-5-Portrait real popup closes through pointer
+PASS device-5-LandscapeLeft design fits safe area (x:-960.24, y:-539.87, width:1920.48, height:1079.73) viewport=(x:0.00, y:0.00, width:1334.00, height:750.00)
+PASS device-5-LandscapeLeft uniform scale
+PASS device-5-LandscapeLeft labels fit
+PASS device-5-LandscapeLeft real selector card receives pointer
+PASS device-5-LandscapeLeft selector displays only researched optional rocks
+PASS device-5-LandscapeLeft every card shows its effect
+PASS device-5-LandscapeLeft selector descriptions fit
+PASS device-5-LandscapeLeft complete effect text wraps inside its own card
+PASS device-5-LandscapeLeft real popup closes through pointer
+PASS device-5-Portrait design fits safe area (x:-539.87, y:-960.24, width:1079.73, height:1920.48) viewport=(x:0.00, y:0.00, width:750.00, height:1334.00)
+PASS device-5-Portrait uniform scale
+PASS device-5-Portrait authored stage survives orientation round trip
+PASS device-5-Portrait labels fit
+PASS device-5-Portrait real selector card receives pointer
+PASS device-5-Portrait selector displays only researched optional rocks
+PASS device-5-Portrait every card shows its effect
+PASS device-5-Portrait selector descriptions fit
+PASS device-5-Portrait complete effect text wraps inside its own card
+PASS device-5-Portrait real popup closes through pointer
+PASS device-6-Portrait design fits safe area (x:-489.14, y:-1059.81, width:978.29, height:1996.43) viewport=(x:0.00, y:0.00, width:1080.00, height:2340.00)
+PASS device-6-Portrait uniform scale
+PASS device-6-Portrait authored stage survives orientation round trip
+PASS device-6-Portrait labels fit
+PASS device-6-Portrait real selector card receives pointer
+PASS device-6-Portrait selector displays only researched optional rocks
+PASS device-6-Portrait every card shows its effect
+PASS device-6-Portrait selector descriptions fit
+PASS device-6-Portrait complete effect text wraps inside its own card
+PASS device-6-Portrait real popup closes through pointer
+PASS device-6-LandscapeLeft design fits safe area (x:-936.62, y:-489.14, width:1996.43, height:978.29) viewport=(x:0.00, y:0.00, width:2340.00, height:1080.00)
+PASS device-6-LandscapeLeft uniform scale
+PASS device-6-LandscapeLeft labels fit
+PASS device-6-LandscapeLeft real selector card receives pointer
+PASS device-6-LandscapeLeft selector displays only researched optional rocks
+PASS device-6-LandscapeLeft every card shows its effect
+PASS device-6-LandscapeLeft selector descriptions fit
+PASS device-6-LandscapeLeft complete effect text wraps inside its own card
+PASS device-6-LandscapeLeft real popup closes through pointer
+PASS device-6-Portrait design fits safe area (x:-489.14, y:-1059.81, width:978.29, height:1996.43) viewport=(x:0.00, y:0.00, width:1080.00, height:2340.00)
+PASS device-6-Portrait uniform scale
+PASS device-6-Portrait authored stage survives orientation round trip
+PASS device-6-Portrait labels fit
+PASS device-6-Portrait real selector card receives pointer
+PASS device-6-Portrait selector displays only researched optional rocks
+PASS device-6-Portrait every card shows its effect
+PASS device-6-Portrait selector descriptions fit
+PASS device-6-Portrait complete effect text wraps inside its own card
+PASS device-6-Portrait real popup closes through pointer
+PASS device-10-Portrait design fits safe area (x:-432.70, y:-1198.05, width:865.41, height:2313.16) viewport=(x:0.00, y:0.00, width:960.00, height:2658.00)
+PASS device-10-Portrait uniform scale
+PASS device-10-Portrait authored stage survives orientation round trip
+PASS device-10-Portrait labels fit
+PASS device-10-Portrait real selector card receives pointer
+PASS device-10-Portrait selector displays only researched optional rocks
+PASS device-10-Portrait every card shows its effect
+PASS device-10-Portrait selector descriptions fit
+PASS device-10-Portrait complete effect text wraps inside its own card
+PASS device-10-Portrait real popup closes through pointer
+PASS device-10-LandscapeLeft design fits safe area (x:-1115.11, y:-432.70, width:2313.16, height:865.41) viewport=(x:0.00, y:0.00, width:2658.00, height:960.00)
+PASS device-10-LandscapeLeft uniform scale
+PASS device-10-LandscapeLeft labels fit
+PASS device-10-LandscapeLeft real selector card receives pointer
+PASS device-10-LandscapeLeft selector displays only researched optional rocks
+PASS device-10-LandscapeLeft every card shows its effect
+PASS device-10-LandscapeLeft selector descriptions fit
+PASS device-10-LandscapeLeft complete effect text wraps inside its own card
+PASS device-10-LandscapeLeft real popup closes through pointer
+PASS device-10-Portrait design fits safe area (x:-432.70, y:-1198.05, width:865.41, height:2313.16) viewport=(x:0.00, y:0.00, width:960.00, height:2658.00)
+PASS device-10-Portrait uniform scale
+PASS device-10-Portrait authored stage survives orientation round trip
+PASS device-10-Portrait labels fit
+PASS device-10-Portrait real selector card receives pointer
+PASS device-10-Portrait selector displays only researched optional rocks
+PASS device-10-Portrait every card shows its effect
+PASS device-10-Portrait selector descriptions fit
+PASS device-10-Portrait complete effect text wraps inside its own card
+PASS device-10-Portrait real popup closes through pointer
+PASS Real wallet unchanged
+RESULT: 154 passed, 0 failed

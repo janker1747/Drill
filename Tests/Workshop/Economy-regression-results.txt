@@ -1,0 +1,73 @@
+PASS Catalog contains 18 stone families and three dash panel definitions
+PASS All 54 native pieces are available; 15 unconfigured families cannot spawn
+PASS Gray/gold/red coin values match 1/3/5
+PASS New profile starts with a free gray stone and locked paid stones
+PASS Cannot disable the last available starting stone
+PASS Insufficient funds cannot buy a stone or create negative currency
+PASS Inventory records variant counts and exact mixed 1/3/5/zero-value reward
+PASS Unknown IDs, invalid variants and panels cannot enter stone inventory
+PASS Loot entries contain only numeric IDs, variants, counts and reward totals
+PASS Recording loot performs no saves and unfinished runs cannot be claimed
+PASS Death freezes the inventory and commits currency exactly once
+PASS Repeated death or animation callback cannot pay twice
+PASS An older completed run cannot be replayed after a newer payout
+PASS Buying gold spends its configured 25 coins and unlocks it
+PASS Owned stone cannot be charged twice
+PASS Owned stones can replace the default in next-run selection
+PASS Selection rejects empty pools, locked stones and unconfigured families
+PASS Single saved record restores wallet, purchases and toggles
+PASS Empty run settles safely with no currency change
+PASS Invalid negative balance and empty saved selection recover to a playable profile
+PASS Reward values are clamped to the supported 0–5 range
+PASS 10000 warmed inventory records allocate 0 managed bytes
+PASS Long runs keep a fixed-size numeric inventory
+PASS Unowned gold is absent from the actual spawner selection
+PASS Buying and toggling do not mutate the already prepared run
+PASS Beginning the next run applies the purchased and enabled stone set
+PASS A nonlethal or zero-damage hit grants no salvage or coins
+PASS Lethal gold hit records one variant and exactly three coins
+PASS Artifact catalog contains the eight proposed items
+PASS Artifact IDs are unique and all native icons use point filtering
+PASS Legacy v1 save preserves wallet, stone research and scan selection without an artifacts field
+PASS Previously purchased rock research cannot charge again
+PASS Researching red spends its configured 60 coins exactly once
+PASS Artifact purchase atomically saves both wallet and permanent unlock
+PASS Duplicate and unknown artifact purchases leave save and wallet untouched
+PASS Migrated profile keeps the run sequence and paid-run protection
+PASS Saved profile restores research and artifact ownership together
+PASS Artifact purchase rejects insufficient funds
+PASS Rock research exposes its configured geological signature
+PASS Open shop blocks programmatic movement as well as UI input
+PASS Shop builds three research cards and eight artifact cards once
+PASS Shop point-filtered pixel font includes percent and hyphen without runtime glyph generation
+PASS Clicking a research card updates the selected sample details
+PASS Repeated shop opening and tab switching create no new GameObjects
+PASS Artifact tab switches to eight native item icons
+PASS Artifact list scrolls beyond the viewport and last item remains selectable
+PASS Artifact details explain that run acquisition is still a future system
+PASS Research button spends coins, marks the card and reveals its scan toggle
+PASS Scan checkbox updates the saved selection and research card status
+PASS Artifact button spends from the shared wallet and blocks repeat purchases
+PASS Permanent artifact unlock does not prematurely apply a run effect
+PASS Shop wallet refreshes immediately after a purchase
+PASS Shop fits portrait and landscape screens with separate list and action areas; artifact scrollbar is visible
+PASS Actual rock destruction events record every destroyed stone once
+PASS Revisiting an open cell cannot mint coins twice
+PASS Death effects prewarm a fixed 32-piece and 24-coin pool
+PASS Death screen exposes all 54 original pieces for manual editing
+PASS Crusher body has a valid UI mesh renderer
+PASS Death window contains only the Continue button
+PASS Crusher preserves the chosen Pixeloid font and renders its Cyrillic wallet caption
+PASS Opaque crusher sprite covers both particle pools and uses point filtering
+PASS Real death saves the complete reward before starting its presentation
+PASS Death screen starts the crusher presentation
+PASS Falling stone pieces use the fixed particle pool
+PASS Responsive portrait and landscape window stay inside the canvas without overlapping action and reward
+PASS Crusher drains all batches and ends at the exact saved coin total
+PASS Entire crushing sequence creates no additional GameObjects
+PASS Repeating completion never changes an already saved payout
+PASS Reopening and completing the death animation neither loses nor duplicates currency
+PASS Coin emission inside the closed outlet is completely invisible in actual rendered pixels
+PASS Coin becomes visible only after emerging below the outlet hood
+PASS Continue during processing reloads a fresh run and preserves exactly one saved payout
+RESULT: 72/72 passed

@@ -1,0 +1,16 @@
+PASS carrier-pixel-portrait content stays inside the safe area
+PASS carrier-pixel-portrait uses uniform scaling
+PASS carrier-pixel-portrait labels fit
+PASS carrier-pixel-portrait completely covers the underlying stone grid
+PASS carrier-pixel-portrait all eight slots and icons retain square proportions
+PASS carrier-pixel-portrait section labels clear the rock slots and statistics
+PASS carrier-pixel-portrait key controls do not overlap
+PASS carrier-pixel-portrait pilot and badge clear the menu and screen insets
+PASS carrier-pixel-landscape content stays inside the safe area
+PASS carrier-pixel-landscape uses uniform scaling
+PASS carrier-pixel-landscape labels fit
+PASS carrier-pixel-landscape completely covers the underlying stone grid
+PASS carrier-pixel-landscape all eight slots and icons retain square proportions
+PASS carrier-pixel-landscape section labels clear the rock slots and statistics
+PASS carrier-pixel-landscape key controls do not overlap
+PASS carrier-pixel-landscape pilot and badge clear the menu and screen insets

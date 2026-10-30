@@ -1,0 +1,30 @@
+{
+  "reference": "RedRock.prefab",
+  "sheetSprites": [
+    597,
+    597,
+    598,
+    599
+  ],
+  "updatedPrefabs": [
+    "EffectRock10.prefab",
+    "EffectRock11.prefab",
+    "EffectRock12.prefab",
+    "EffectRock13.prefab",
+    "EffectRock14.prefab",
+    "EffectRock15.prefab",
+    "EffectRock16.prefab",
+    "EffectRock17.prefab",
+    "EffectRock18.prefab",
+    "EffectRock19.prefab",
+    "EffectRock20.prefab",
+    "EffectRock21.prefab",
+    "EffectRock7.prefab",
+    "EffectRock8.prefab",
+    "EffectRock9.prefab",
+    "ExpRock.prefab",
+    "SimpleRock.prefab"
+  ],
+  "otherComponentsPreserved": true,
+  "redRockPreserved": true
+}

@@ -1,0 +1,24 @@
+PASS A fresh run waits with both menus closed
+PASS Chazer is hidden while its controller stays active to collect the trail
+PASS Left swipe does not open the workshop before the first step
+PASS Sideways and upward commands do not start the run
+PASS Ignored startup gestures spend no moves and do not move the player
+PASS The workshop button still opens the upgrade window
+PASS A left swipe does not toggle the already open workshop
+PASS An open workshop blocks the start gesture without spending a move
+PASS A right swipe can still close the open workshop
+PASS Closing the workshop returns to the waiting state
+PASS The rock shop also blocks a downward start swipe
+PASS The first downward swipe starts the run
+PASS The starting animation completes with a free departure from the hub
+PASS Shop and upgrade entry buttons disappear during the run
+PASS Chazer remains hidden during the head start
+PASS An empty-cell step does not advance chase activation
+PASS Chazer is still hidden one destruction before its configured threshold
+PASS Reaching the chase threshold reveals the originally visible renderers
+PASS Authored disabled visual parts remain disabled
+PASS Revealing Chazer creates no additional objects
+PASS Re-enabling the controller preserves an already active chase
+PASS Reloading the scene resets the head start and hides Chazer again
+PASS Reloading starts with menus closed again
+RESULT: 23/23 passed

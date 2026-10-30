@@ -1,0 +1,33 @@
+PASS Surface viewport fills within creation, activation and object budgets
+PASS Underground window fills within the existing 768-object cap
+PASS Camera top remains populated beyond the old five-row cutoff behind the player
+PASS Previously disappearing rock at camera top is active
+PASS Three-cell dash with a lagging stationary camera retains the same visible rock instance
+PASS Horizontal dash cannot unload visible rocks on the opposite camera edge
+PASS Visible rock can retain partial damage
+PASS Additional camera lag keeps visible terrain and its HP loaded
+PASS Buffered terrain covers the next camera step before the load queue drains
+PASS Moving camera replenishes its buffer within frame budgets
+PASS Old terrain is released after it moves outside the camera buffer
+PASS Later viewport remains covered without accumulating the old world
+PASS Viewport remains covered after resize, aspect 0,563
+PASS Resize respects the shared object cap, aspect 0,563
+PASS Viewport remains covered after resize, aspect 1,000
+PASS Resize respects the shared object cap, aspect 1,000
+PASS Viewport remains covered after resize, aspect 1,778
+PASS Resize respects the shared object cap, aspect 1,778
+PASS Viewport remains covered after resize, aspect 3,556
+PASS Resize respects the shared object cap, aspect 3,556
+PASS Tight budget trims off-screen reserves before touching visible terrain
+PASS Tight camera window respects its 512-object cap
+PASS Small fallback grid radii cannot clip an enabled camera viewport
+PASS Disabling camera bounds preserves the explicit player-relative grid settings
+PASS Perspective camera safely uses the player-relative fallback
+PASS Missing camera safely uses the player-relative fallback
+PASS Viewport larger than the budget remains bounded even when the player is far outside it
+PASS Insufficient budget prioritizes the camera over a distant off-screen player
+PASS Camera entirely above ground still respects a tiny budget without pinning an empty viewport
+PASS 1000 warmed camera streaming steps allocate 0 managed bytes (spawner only)
+PASS 1000 camera steps reuse the same bounded rock pool
+PASS Camera viewport stays covered after the long streaming route
+RESULT: 32/32 passed

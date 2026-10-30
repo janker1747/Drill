@@ -1,0 +1,16 @@
+{
+  "beforeReload": {
+    "version": 1,
+    "balance": 42,
+    "runSequence": 2,
+    "paidRunNumber": 2,
+    "rocks": []
+  },
+  "afterReload": {
+    "version": 1,
+    "balance": 84,
+    "runSequence": 4,
+    "paidRunNumber": 4,
+    "rocks": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "component": "592585885",
+      "kind": "Transform:",
+      "fields": [
+        "m_LocalPosition",
+        "m_LocalScale"
+      ]
+    }
+  ],
+  "other_scene_objects_preserved": true
+}

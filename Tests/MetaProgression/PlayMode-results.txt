@@ -1,0 +1,47 @@
+PASS Scene menu references all four existing upgrade buttons
+PASS Clean save uses Inspector starting characteristics
+PASS Fresh run waits for the first step with the entire menu outside the screen
+PASS First movement rejects left, right and up without spending moves
+PASS Small gestures do not open the menu
+PASS Hidden menu buttons cannot buy upgrades
+PASS Camera stays still before the run starts
+PASS Left swipe opens the menu without moving or spending a move
+PASS Buttons remain disabled during the opening animation
+PASS Opening animation enables the panel and its buttons
+PASS Open menu blocks the first downward movement
+PASS Pre-run move upgrade increases capacity, current moves and HUD once
+PASS Re-enabling the menu keeps it hidden and non-interactive
+PASS Reopening menu does not duplicate listeners or remove unrelated listeners
+PASS Health upgrade grants a second full heart and disables the capped button
+PASS Repeated health upgrade cannot exceed the existing cap
+PASS Damage stops at five and menu displays MAX
+PASS Speed button increases movement speed by one cell per second
+PASS Menu labels display upgraded characteristic values using the current locale
+PASS Invalid upgrade amounts are rejected
+PASS UI swipe right cancels button clicking and disables interaction immediately while closing
+PASS Repeated CloseMenu does not restart the closing animation
+PASS CloseMenu hides every child graphic without spending moves
+PASS Rapid open-close-open safely reverses the animation
+PASS Closed menu buttons remain blocked after buying upgrades
+PASS First accepted downward step spends one move and enters Starting
+PASS First step locks menu, upgrades and other moves immediately
+PASS Recovery and camera remain paused until the first step completes
+PASS Upgraded speed shortens the actual first grid movement tween
+PASS Completing the first downward step starts the game and camera following
+PASS During the run, left swipe moves the player instead of opening the menu
+PASS Upward movement becomes available after the first step
+PASS Rightward movement becomes available after the first step
+PASS Move recovery fills the upgraded capacity
+PASS Restart finishes loading a new scene
+PASS Scene reload restores each saved upgrade exactly once with full resources
+PASS Restart resets the run phase and hides the menu while keeping upgrades
+PASS Restarted menu opens again and reflects saved upgrade caps
+PASS Restarted run requires another first downward step
+PASS Upgraded health survives one hit
+PASS Death disables upgrades and button invocation cannot resurrect or change the player
+PASS Finished run cannot reopen the menu before Restart
+PASS Restart finishes loading a new scene
+PASS Restart after death restores the waiting state and hidden menu
+PASS All four upgrade APIs reject purchases during the first step, below their caps
+PASS All four upgrades stay locked during active gameplay even through direct public methods
+Checks: 46; failures: 0

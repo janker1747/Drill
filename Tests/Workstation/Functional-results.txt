@@ -1,0 +1,16 @@
+PASS Real card button selects sample
+PASS Horizontal scroll replaces vertical grid
+PASS Stencil clipping supports selected hologram
+PASS Selection centered in horizontal viewport
+PASS Arrow button advances to adjacent specimen
+PASS Only selected visible icon receives hologram
+PASS Mouse wheel scrolls without changing selected sample
+PASS Repeated opening/tab changes do not create new objects
+PASS Character, lamp, clipboard, mug and three stones animate separately
+PASS Floor, chair, desk, character and each prop are distinct scene layers
+PASS 100 seconds of bumps stay within configured height without drift
+PASS Decorative bumps do not move UI controls
+PASS 10,000 animation advances allocate no managed memory
+PASS Closing restores all decorative positions
+PASS Viewing/selecting/animation do not change wallet
+RESULT: 15/15 passed; animation allocations=0

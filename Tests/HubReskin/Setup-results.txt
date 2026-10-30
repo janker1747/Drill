@@ -1,0 +1,2 @@
+PASS 20 authored outer rectangles and grid cells preserved.
+PASS in-place scanner skin saved.

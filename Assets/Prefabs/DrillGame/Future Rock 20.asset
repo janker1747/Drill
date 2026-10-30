@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26e4a47f1f44aef9a7f5013f7d64101, type: 3}
+  m_Name: Future Rock 20
+  m_EditorClassIdentifier: 
+  typeId: 20
+  prefab: {fileID: 2620748201681382302, guid: f7d5c5b0bf8808540a9fc5faee587bee, type: 3}
+  spawnWeight: 0.06
+  minimumDepth: 1
+  maximumDepth: 0
+  kind: 0
+  maxHealth: 3
+  hitsToBreak: 0
+  dashDirection: 0
+  destructionFragments:
+  - {fileID: 511010310, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: -573899603, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 698357853, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  displayName: "\u041C\u0430\u044F\u0447\u043A\u043E\u043C\u0435\u043D\u044C"
+  coinValue: 0
+  unlockPrice: 1100
+  unlockedByDefault: 0
+  enabledByDefault: 0
+  purchasable: 1
+  requiredInPool: 0
+  rockSprites:
+  - {fileID: -399295947, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 1781897951, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 1966876353, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  crusherFragments:
+  - {fileID: 511010310, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: -573899603, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 698357853, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  researchSignature: "\u041C\u0430\u044F\u0447\u043A\u043E\u043C\u0435\u043D\u044C"
+  scanLabel: "\u041C\u0430\u044F\u0447\u043A\u043E\u043C\u0435\u043D\u044C"
+  effect: 13
+  effectDescription: "\u0414\u0430\u0451\u0442 5 \u0431\u0430\u0437\u043E\u0432\u043E\u0433\u043E
+    \u043E\u043F\u044B\u0442\u0430. \u0420\u0435\u0430\u043A\u0446\u0438\u044F \u043F\u0440\u0435\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044F
+    \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u043F\u043E\u0437\u0436\u0435."
+  baseExperience: 5
+  useDefinitionExperience: 1
+  effectsSetupVersion: 1

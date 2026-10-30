@@ -1,0 +1,29 @@
+PASS One free empty slot on a new profile
+PASS All four base rocks remain mandatory
+PASS Unowned stones, insufficient funds and invalid indices are rejected
+PASS Base stones cannot be removed
+PASS Research charges once and does not auto-select a rock
+PASS Repeated research cannot charge twice
+PASS Owned rock can be assigned to free slot
+PASS Same selection does not rewrite the save
+PASS Locked slot, mandatory and unknown rock assignments are rejected
+PASS Free slot and out-of-order purchase cannot spend money
+PASS Second slot costs 250 and starts empty
+PASS Already opened slot cannot charge twice
+PASS Second researched rock can occupy second slot
+PASS Choosing an assigned rock swaps slots without duplicates
+PASS Clearing a slot retains research but removes the rock from the pool
+PASS Third slot costs 500
+PASS Fourth slot costs 1000
+PASS Four-slot hard limit is enforced
+PASS Four opened slots support four different optional rocks
+PASS Capacity, ordered selections and balance survive reload
+PASS Insufficient slot funds do not save or spend
+PASS Exact funds atomically save balance and capacity
+PASS Migration preserves money, rock purchases, artifacts and meta upgrades
+PASS Migration retains first old selection in the free slot
+PASS Migrated capacity does not reset or lose research after saving
+PASS Corrupt capacity, duplicate/unknown/base assignments and negative balance recover safely
+PASS Configured slot prices are used by both model and UI
+PASS Run rewards still settle exactly once
+RESULT: 28 passed, 0 failed

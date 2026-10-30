@@ -1,0 +1,60 @@
+PASS Common textured wall is visible without blocking input
+PASS Common wall fills the entire shop Canvas
+PASS Old bright cyan pipe backdrop is disabled
+PASS Old opaque design fill does not cover the common wall
+PASS Nine cutout layers remain active; the old wall patch is hidden
+PASS No cropped floor patch inside workstation
+PASS All foreground regions remove old wall pixels through shared alpha
+PASS The illustrated room backdrop is used throughout the shop
+PASS No separate wall rectangle behind the character
+PASS All decoration renders without intercepting clicks
+PASS Each baked mesh fits UI vertex limit; total=3132
+PASS Foreground layers share the original illustration texture
+PASS Default rocks do not appear in the research carousel
+PASS Seven separately animated foreground pieces
+PASS (540, 960) text overflow: none
+PASS (540, 960) illustration aspect preserved
+PASS (540, 960) floor spans full Canvas width
+PASS (540, 960) floor crops uniformly without mirroring
+PASS (540, 960) room wall/floor registered to furniture
+PASS (540, 960) complete design inside safe bounds
+PASS (1080, 2400) text overflow: none
+PASS (1080, 2400) illustration aspect preserved
+PASS (1080, 2400) floor spans full Canvas width
+PASS (1080, 2400) floor crops uniformly without mirroring
+PASS (1080, 2400) room wall/floor registered to furniture
+PASS (1080, 2400) complete design inside safe bounds
+PASS (768, 1024) text overflow: none
+PASS (768, 1024) illustration aspect preserved
+PASS (768, 1024) floor spans full Canvas width
+PASS (768, 1024) floor crops uniformly without mirroring
+PASS (768, 1024) room wall/floor registered to furniture
+PASS (768, 1024) complete design inside safe bounds
+PASS (1920, 1080) text overflow: none
+PASS (1920, 1080) illustration aspect preserved
+PASS (1920, 1080) floor spans full Canvas width
+PASS (1920, 1080) floor crops uniformly without mirroring
+PASS (1920, 1080) room wall/floor registered to furniture
+PASS (1920, 1080) complete design inside safe bounds
+PASS (2560, 1080) text overflow: none
+PASS (2560, 1080) illustration aspect preserved
+PASS (2560, 1080) floor spans full Canvas width
+PASS (2560, 1080) floor crops uniformly without mirroring
+PASS (2560, 1080) room wall/floor registered to furniture
+PASS (2560, 1080) complete design inside safe bounds
+PASS (800, 800) text overflow: none
+PASS (800, 800) illustration aspect preserved
+PASS (800, 800) floor spans full Canvas width
+PASS (800, 800) floor crops uniformly without mirroring
+PASS (800, 800) room wall/floor registered to furniture
+PASS (800, 800) complete design inside safe bounds
+PASS All rock descriptions and titles fit
+PASS Simulated safe insets 1080x2400 keep all controls inside
+PASS Simulated safe insets 1920x1080 keep all controls inside
+PASS 30 reopen/selection cycles create no UI objects
+PASS 10,000 motion updates allocate 0 managed bytes
+PASS Motion remains bounded
+PASS Disabling motion restores the exact source positions
+PASS Decoration does not move controls
+PASS Viewing and verification preserve wallet
+RESULT: 59 passed, 0 failed

@@ -1,0 +1,20 @@
+PASS Shop scan toggle is hidden
+PASS All stone icons use the normal UI material
+PASS Shop has no scan-management labels
+PASS Four base hub cells cannot be reassigned
+PASS Actual first hub cell opens the separate selector
+PASS Launching is blocked while slot selection is open
+PASS hub-540x960 text fits 
+PASS hub-1920x1080 text fits 
+PASS Locked cell shows its configured purchase
+PASS Actual unlock button spends 250 once and opens selection
+PASS Actual rock button assigns the clicked hub slot and closes
+PASS Clear button removes the optional choice
+PASS Future locked slots cannot bypass progression
+PASS 30 selector opens create no new UI objects
+PASS selector-540x960 text fits 
+PASS unlock-540x960 text fits 
+PASS selector-1920x1080 text fits 
+PASS unlock-1920x1080 text fits 
+PASS All purchase/selection UI tests use memory storage and preserve real wallet
+RESULT: 19 passed, 0 failed

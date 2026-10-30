@@ -1,0 +1,32 @@
+PASS Schedule provides 17 spins by 5000m
+PASS Four confirmed failures increase the next chance: 55, 70, 85, 100 percent
+PASS A resolved result cannot add pity twice
+PASS The fifth spin is guaranteed after four misses
+PASS A real upgrade resets luck to the base 40 percent
+PASS Unsettled previews and new runs cannot inherit or farm luck
+PASS Guaranteed successes all change rank or salvo size; no empty duplicate rewards
+PASS Only rockets gain up to five shots; movement-speed systems do not stack
+PASS A fully upgraded pursuer does not build impossible guaranteed rewards
+PASS 2000 seeded 5000m runs: all wins useful, at least three awards, never more than four consecutive failures
+INFO 5000m awards: min=4, max=14, average=8,48
+PASS Actual bonus controller processes every queued milestone through 5000m
+PASS Queued spins award real upgrades and restore normal time after completion
+PASS Three-stack weapon launches one rocket and queues two
+PASS Salvo rocket 2 has its own fresh warning before launch
+PASS Salvo rocket 3 has its own fresh warning before launch
+PASS Mid-salvo acquisition does not add shots to the already-started three-rocket volley
+PASS All rockets retain the original payload rank instead of upgrading mid-volley
+PASS Full weapon cooldown starts after the last impact
+PASS The next volley uses the new five-shot stack
+PASS Stopping Katok cancels unlaunched salvo rockets but preserves the flying one and its marker
+PASS Death clears the entire volley
+PASS The 51st step relocates to the exact oldest discarded route cell
+PASS Relocation preserves stops, existing cooldown and speed buffs
+PASS No old collision sweep or backtrack survives the relocation
+PASS Relocation across the player does not apply swept contact damage
+PASS Rapid subsequent relocations cannot renew contact protection indefinitely
+PASS Retreat replay cannot overflow the fixed 50-step budget
+PASS An unfinished forward target is not overwritten by bounded retreat handling
+PASS Relocation preserves the announced rocket and its queued salvo
+PASS Live profile and health unchanged
+RESULT: 30 passed, 0 failed

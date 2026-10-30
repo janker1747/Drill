@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 8aa0aca35dede36428c2b3599ceef700
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4053917010029322221
+    second: Desk-Lamp_0
+  - first:
+      213: -3976989348492664850
+    second: Desk-Lamp_1
+  - first:
+      213: 7532212032418953845
+    second: Desk-Lamp_2
+  - first:
+      213: -6823499829959646667
+    second: Desk-Lamp_3
+  - first:
+      213: -5228397169041912972
+    second: Desk-Lamp_4
+  - first:
+      213: -8706199827105402729
+    second: Desk-Lamp_5
+  - first:
+      213: 6269646976457302007
+    second: Desk-Lamp_6
+  - first:
+      213: 8629985153833516299
+    second: Desk-Lamp_7
+  - first:
+      213: 8688436400237888615
+    second: Desk-Lamp_8
+  - first:
+      213: -1725824675095523186
+    second: Desk-Lamp_9
+  - first:
+      213: -3155612821363315476
+    second: Desk-Lamp_10
+  - first:
+      213: -7348638284294431967
+    second: Desk-Lamp_11
+  - first:
+      213: 1711489924611094400
+    second: Desk-Lamp_12
+  - first:
+      213: 4735717043175804768
+    second: Desk-Lamp_13
+  - first:
+      213: -5044323610536411969
+    second: Desk-Lamp_14
+  - first:
+      213: -8997550709402378577
+    second: Desk-Lamp_15
+  - first:
+      213: -8110116048298329267
+    second: Desk-Lamp_16
+  - first:
+      213: 6845028263506010748
+    second: Desk-Lamp_17
+  - first:
+      213: -4746907921537400376
+    second: Desk-Lamp_18
+  - first:
+      213: -7123954918197015055
+    second: Desk-Lamp_19
+  - first:
+      213: -3888601843583614961
+    second: Desk-Lamp_20
+  - first:
+      213: 1161856964883079233
+    second: Desk-Lamp_21
+  - first:
+      213: 3814654016911280417
+    second: Desk-Lamp_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Desk-Lamp_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 16
+        width: 1325
+        height: 1076
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310e94c35f79db7c0800000000000000
+      internalID: -4053917010029322221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_1
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1074
+        width: 78
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef159f2245eec8c0800000000000000
+      internalID: -3976989348492664850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_2
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 1058
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a3145afeac78860800000000000000
+      internalID: 7532212032418953845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_3
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 1057
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532215e9e0f0e41a0800000000000000
+      internalID: -6823499829959646667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 945
+        width: 52
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b499ad9700177b0800000000000000
+      internalID: -5228397169041912972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_5
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 866
+        width: 39
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790b0d9726d5d2780800000000000000
+      internalID: -8706199827105402729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_6
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 851
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ffd6d205b2420750800000000000000
+      internalID: 6269646976457302007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_7
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 842
+        width: 34
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d342716cdd3c770800000000000000
+      internalID: 8629985153833516299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_8
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 848
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 764c0c96fd6839870800000000000000
+      internalID: 8688436400237888615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 838
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80d3501a93ac08e0800000000000000
+      internalID: -1725824675095523186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_10
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 832
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceca8fdabd20534d0800000000000000
+      internalID: -3155612821363315476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_11
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 638
+        width: 24
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b5bc94a64640a90800000000000000
+      internalID: -7348638284294431967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_12
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 640
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087ba11c40f60c710800000000000000
+      internalID: 1711489924611094400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_13
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 488
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fc1435f85a8b140800000000000000
+      internalID: 4735717043175804768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_14
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 470
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc7cd5f666fef9b0800000000000000
+      internalID: -5044323610536411969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_15
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 370
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faed1850d47422380800000000000000
+      internalID: -8997550709402378577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_16
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 311
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4bbbfd5c64137f80800000000000000
+      internalID: -8110116048298329267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_17
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 295
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72e8cb60fc6efe50800000000000000
+      internalID: 6845028263506010748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_18
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 263
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1864345689f1eb0800000000000000
+      internalID: -4746907921537400376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_19
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 50
+        width: 14
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd48f80fb0a22d90800000000000000
+      internalID: -7123954918197015055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_20
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 57
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f000548d939e80ac0800000000000000
+      internalID: -3888601843583614961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_21
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 45
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1406ba7f0cebf1010800000000000000
+      internalID: 1161856964883079233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Lamp_22
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 39
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12983031e9f50f430800000000000000
+      internalID: 3814654016911280417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Desk-Lamp_0: -4053917010029322221
+      Desk-Lamp_1: -3976989348492664850
+      Desk-Lamp_10: -3155612821363315476
+      Desk-Lamp_11: -7348638284294431967
+      Desk-Lamp_12: 1711489924611094400
+      Desk-Lamp_13: 4735717043175804768
+      Desk-Lamp_14: -5044323610536411969
+      Desk-Lamp_15: -8997550709402378577
+      Desk-Lamp_16: -8110116048298329267
+      Desk-Lamp_17: 6845028263506010748
+      Desk-Lamp_18: -4746907921537400376
+      Desk-Lamp_19: -7123954918197015055
+      Desk-Lamp_2: 7532212032418953845
+      Desk-Lamp_20: -3888601843583614961
+      Desk-Lamp_21: 1161856964883079233
+      Desk-Lamp_22: 3814654016911280417
+      Desk-Lamp_3: -6823499829959646667
+      Desk-Lamp_4: -5228397169041912972
+      Desk-Lamp_5: -8706199827105402729
+      Desk-Lamp_6: 6269646976457302007
+      Desk-Lamp_7: 8629985153833516299
+      Desk-Lamp_8: 8688436400237888615
+      Desk-Lamp_9: -1725824675095523186
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

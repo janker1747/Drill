@@ -1,0 +1,476 @@
+fileFormatVersion: 2
+guid: 098ff561291d9104cbb88964d86a0734
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4379053995869546416
+    second: Roller-Frames_0
+  - first:
+      213: -2561606967217563924
+    second: Roller-Frames_1
+  - first:
+      213: 1558502572968450545
+    second: Roller-Frames_2
+  - first:
+      213: -985593995195993874
+    second: Roller-Frames_3
+  - first:
+      213: 8151461230678112898
+    second: Roller-Frames_4
+  - first:
+      213: 2719319008780872310
+    second: Roller-Frames_5
+  - first:
+      213: 6161238319091431203
+    second: Roller-Frames_6
+  - first:
+      213: -8368352742806872914
+    second: Roller-Frames_7
+  - first:
+      213: 2430103085257161455
+    second: Roller-Frames_8
+  - first:
+      213: 5164947843688407416
+    second: Roller-Frames_9
+  - first:
+      213: 5965787299302205255
+    second: Roller-Frames_10
+  - first:
+      213: -811930281725287228
+    second: Roller-Frames_11
+  - first:
+      213: -8596313536866582709
+    second: Roller-Frames_12
+  - first:
+      213: 5044919597458103197
+    second: Roller-Frames_13
+  - first:
+      213: -495622616552599865
+    second: Roller-Frames_14
+  - first:
+      213: -6720206245207582900
+    second: Roller-Frames_15
+  - first:
+      213: -6598764715139303424
+    second: Roller-Frames_16
+  - first:
+      213: -8287764038335564230
+    second: Roller-Frames_17
+  - first:
+      213: 5407598340369679945
+    second: Roller-Frames_18
+  - first:
+      213: 1363912341306897670
+    second: Roller-Frames_19
+  - first:
+      213: -2664623121259096854
+    second: Roller-Frames_20
+  - first:
+      213: -5544823350469300885
+    second: Roller-Frames_21
+  - first:
+      213: 8095820603604569995
+    second: Roller-Frames_22
+  - first:
+      213: -959326054987303349
+    second: Roller-Frames_23
+  - first:
+      213: 3471872092953392035
+    second: Roller-Frames_24
+  - first:
+      213: -6438373549314848909
+    second: Roller-Frames_25
+  - first:
+      213: 1905368919800215290
+    second: Roller-Frames_26
+  - first:
+      213: 8648652757730871704
+    second: Roller-Frames_27
+  - first:
+      213: -4391805996002988034
+    second: Roller-Frames_28
+  - first:
+      213: 10698762640225684
+    second: Roller-Frames_29
+  - first:
+      213: 4230814915888862240
+    second: Roller-Frames_30
+  - first:
+      213: 4415541375054443953
+    second: Roller-Frames_31
+  - first:
+      213: -3319640558763321139
+    second: Roller-Frames_32
+  - first:
+      213: 6661954876179640424
+    second: Roller-Frames_33
+  - first:
+      213: 125911671531248542
+    second: Roller-Frames_34
+  - first:
+      213: -4592885022438665595
+    second: Roller-Frames_35
+  - first:
+      213: 5576097011209532422
+    second: Roller-Frames_36
+  - first:
+      213: 749459436540316881
+    second: Roller-Frames_37
+  - first:
+      213: -7862497817522475166
+    second: Roller-Frames_38
+  - first:
+      213: -1623747893502541954
+    second: Roller-Frames_39
+  - first:
+      213: -3705238003285496434
+    second: Roller-Frames_40
+  - first:
+      213: 2590851156178669914
+    second: Roller-Frames_41
+  - first:
+      213: -1043068066141444889
+    second: Roller-Frames_42
+  - first:
+      213: -3746238159766680052
+    second: Roller-Frames_43
+  - first:
+      213: 7453377391327060118
+    second: Roller-Frames_44
+  - first:
+      213: 5937400802259794153
+    second: Roller-Frames_45
+  - first:
+      213: -6248093025818662621
+    second: Roller-Frames_46
+  - first:
+      213: -7616427858199452598
+    second: Roller-Frames_47
+  - first:
+      213: -3850637977832262604
+    second: Roller-Frames_48
+  - first:
+      213: -5432584219158504282
+    second: Roller-Frames_49
+  - first:
+      213: -8298614275660797818
+    second: Roller-Frames_50
+  - first:
+      213: 8693568748243144633
+    second: Roller-Frames_51
+  - first:
+      213: 5235650194119768579
+    second: Roller-Frames_52
+  - first:
+      213: -2761391666211381230
+    second: Roller-Frames_53
+  - first:
+      213: -1550119723891272856
+    second: Roller-Frames-0
+  - first:
+      213: -3379997282037110253
+    second: Roller-Frames-1
+  - first:
+      213: 8682025280766725598
+    second: Roller-Frames-2
+  - first:
+      213: 9133241208171885725
+    second: Roller-Frames-3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Roller-Frames-0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 680
+        width: 538
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8635222f25edc7ae0800000000000000
+      internalID: -1550119723891272856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roller-Frames-1
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 680
+        width: 538
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a64664166d711d0800000000000000
+      internalID: -3379997282037110253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roller-Frames-2
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 188
+        width: 538
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eddcf075effbc7870800000000000000
+      internalID: 8682025280766725598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roller-Frames-3
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 188
+        width: 538
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d947b052d7acfbe70800000000000000
+      internalID: 9133241208171885725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Roller-Frames-0: -1550119723891272856
+      Roller-Frames-1: -3379997282037110253
+      Roller-Frames-2: 8682025280766725598
+      Roller-Frames-3: 9133241208171885725
+      Roller-Frames_0: -4379053995869546416
+      Roller-Frames_1: -2561606967217563924
+      Roller-Frames_10: 5965787299302205255
+      Roller-Frames_11: -811930281725287228
+      Roller-Frames_12: -8596313536866582709
+      Roller-Frames_13: 5044919597458103197
+      Roller-Frames_14: -495622616552599865
+      Roller-Frames_15: -6720206245207582900
+      Roller-Frames_16: -6598764715139303424
+      Roller-Frames_17: -8287764038335564230
+      Roller-Frames_18: 5407598340369679945
+      Roller-Frames_19: 1363912341306897670
+      Roller-Frames_2: 1558502572968450545
+      Roller-Frames_20: -2664623121259096854
+      Roller-Frames_21: -5544823350469300885
+      Roller-Frames_22: 8095820603604569995
+      Roller-Frames_23: -959326054987303349
+      Roller-Frames_24: 3471872092953392035
+      Roller-Frames_25: -6438373549314848909
+      Roller-Frames_26: 1905368919800215290
+      Roller-Frames_27: 8648652757730871704
+      Roller-Frames_28: -4391805996002988034
+      Roller-Frames_29: 10698762640225684
+      Roller-Frames_3: -985593995195993874
+      Roller-Frames_30: 4230814915888862240
+      Roller-Frames_31: 4415541375054443953
+      Roller-Frames_32: -3319640558763321139
+      Roller-Frames_33: 6661954876179640424
+      Roller-Frames_34: 125911671531248542
+      Roller-Frames_35: -4592885022438665595
+      Roller-Frames_36: 5576097011209532422
+      Roller-Frames_37: 749459436540316881
+      Roller-Frames_38: -7862497817522475166
+      Roller-Frames_39: -1623747893502541954
+      Roller-Frames_4: 8151461230678112898
+      Roller-Frames_40: -3705238003285496434
+      Roller-Frames_41: 2590851156178669914
+      Roller-Frames_42: -1043068066141444889
+      Roller-Frames_43: -3746238159766680052
+      Roller-Frames_44: 7453377391327060118
+      Roller-Frames_45: 5937400802259794153
+      Roller-Frames_46: -6248093025818662621
+      Roller-Frames_47: -7616427858199452598
+      Roller-Frames_48: -3850637977832262604
+      Roller-Frames_49: -5432584219158504282
+      Roller-Frames_5: 2719319008780872310
+      Roller-Frames_50: -8298614275660797818
+      Roller-Frames_51: 8693568748243144633
+      Roller-Frames_52: 5235650194119768579
+      Roller-Frames_53: -2761391666211381230
+      Roller-Frames_6: 6161238319091431203
+      Roller-Frames_7: -8368352742806872914
+      Roller-Frames_8: 2430103085257161455
+      Roller-Frames_9: 5164947843688407416
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

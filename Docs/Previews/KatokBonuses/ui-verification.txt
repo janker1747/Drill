@@ -1,0 +1,115 @@
+PASS Reels and explanation are hidden between milestones
+PASS 3-Portrait-1284x2778 cabinet begins completely beyond left screen edge
+PASS 3-Portrait-1284x2778 complete cabinet fits safe area
+PASS 3-Portrait-1284x2778 reel geometry keeps aspect
+PASS 3-Portrait-1284x2778 hostile status fits within safe area
+PASS 3-Portrait-1284x2778 hostile status remains visible after reels hide
+PASS 3-Portrait-1284x2778 all seven enhanced descriptions fit 
+PASS 3-Portrait-1284x2778 explanation stays on screen
+PASS 3-Portrait-1284x2778 guaranteed-next-spin explanation fits
+PASS 3-Portrait-1284x2778 result explanation leaves central gameplay clear
+PASS 3-Portrait-1284x2778 symbols move inside stationary masks
+PASS 3-Portrait-1284x2778 three final symbols match awarded bonus
+PASS 3-Portrait-1284x2778 enhanced result text fits
+PASS 3-Portrait-1284x2778 pixel impact renders using a reusable non-blocking mesh
+PASS 3-Portrait-1284x2778 explanation and cabinet slide fully offscreen on exit
+PASS 3-LandscapeLeft-2778x1284 cabinet begins completely beyond left screen edge
+PASS 3-LandscapeLeft-2778x1284 complete cabinet fits safe area
+PASS 3-LandscapeLeft-2778x1284 reel geometry keeps aspect
+PASS 3-LandscapeLeft-2778x1284 hostile status fits within safe area
+PASS 3-LandscapeLeft-2778x1284 hostile status remains visible after reels hide
+PASS 3-LandscapeLeft-2778x1284 all seven enhanced descriptions fit 
+PASS 3-LandscapeLeft-2778x1284 explanation stays on screen
+PASS 3-LandscapeLeft-2778x1284 guaranteed-next-spin explanation fits
+PASS 3-LandscapeLeft-2778x1284 result explanation leaves central gameplay clear
+PASS 3-LandscapeLeft-2778x1284 symbols move inside stationary masks
+PASS 3-LandscapeLeft-2778x1284 three final symbols match awarded bonus
+PASS 3-LandscapeLeft-2778x1284 enhanced result text fits
+PASS 3-LandscapeLeft-2778x1284 pixel impact renders using a reusable non-blocking mesh
+PASS 3-LandscapeLeft-2778x1284 explanation and cabinet slide fully offscreen on exit
+PASS 0-Portrait-1536x2048 cabinet begins completely beyond left screen edge
+PASS 0-Portrait-1536x2048 complete cabinet fits safe area
+PASS 0-Portrait-1536x2048 reel geometry keeps aspect
+PASS 0-Portrait-1536x2048 hostile status fits within safe area
+PASS 0-Portrait-1536x2048 hostile status remains visible after reels hide
+PASS 0-Portrait-1536x2048 all seven enhanced descriptions fit 
+PASS 0-Portrait-1536x2048 explanation stays on screen
+PASS 0-Portrait-1536x2048 guaranteed-next-spin explanation fits
+PASS 0-Portrait-1536x2048 result explanation leaves central gameplay clear
+PASS 0-Portrait-1536x2048 symbols move inside stationary masks
+PASS 0-Portrait-1536x2048 three final symbols match awarded bonus
+PASS 0-Portrait-1536x2048 enhanced result text fits
+PASS 0-Portrait-1536x2048 pixel impact renders using a reusable non-blocking mesh
+PASS 0-Portrait-1536x2048 explanation and cabinet slide fully offscreen on exit
+PASS 0-LandscapeLeft-2048x1536 cabinet begins completely beyond left screen edge
+PASS 0-LandscapeLeft-2048x1536 complete cabinet fits safe area
+PASS 0-LandscapeLeft-2048x1536 reel geometry keeps aspect
+PASS 0-LandscapeLeft-2048x1536 hostile status fits within safe area
+PASS 0-LandscapeLeft-2048x1536 hostile status remains visible after reels hide
+PASS 0-LandscapeLeft-2048x1536 all seven enhanced descriptions fit 
+PASS 0-LandscapeLeft-2048x1536 explanation stays on screen
+PASS 0-LandscapeLeft-2048x1536 guaranteed-next-spin explanation fits
+PASS 0-LandscapeLeft-2048x1536 result explanation leaves central gameplay clear
+PASS 0-LandscapeLeft-2048x1536 symbols move inside stationary masks
+PASS 0-LandscapeLeft-2048x1536 three final symbols match awarded bonus
+PASS 0-LandscapeLeft-2048x1536 enhanced result text fits
+PASS 0-LandscapeLeft-2048x1536 pixel impact renders using a reusable non-blocking mesh
+PASS 0-LandscapeLeft-2048x1536 explanation and cabinet slide fully offscreen on exit
+PASS 5-Portrait-750x1334 cabinet begins completely beyond left screen edge
+PASS 5-Portrait-750x1334 complete cabinet fits safe area
+PASS 5-Portrait-750x1334 reel geometry keeps aspect
+PASS 5-Portrait-750x1334 hostile status fits within safe area
+PASS 5-Portrait-750x1334 hostile status remains visible after reels hide
+PASS 5-Portrait-750x1334 all seven enhanced descriptions fit 
+PASS 5-Portrait-750x1334 explanation stays on screen
+PASS 5-Portrait-750x1334 guaranteed-next-spin explanation fits
+PASS 5-Portrait-750x1334 result explanation leaves central gameplay clear
+PASS 5-Portrait-750x1334 symbols move inside stationary masks
+PASS 5-Portrait-750x1334 three final symbols match awarded bonus
+PASS 5-Portrait-750x1334 enhanced result text fits
+PASS 5-Portrait-750x1334 pixel impact renders using a reusable non-blocking mesh
+PASS 5-Portrait-750x1334 explanation and cabinet slide fully offscreen on exit
+PASS 5-LandscapeLeft-1334x750 cabinet begins completely beyond left screen edge
+PASS 5-LandscapeLeft-1334x750 complete cabinet fits safe area
+PASS 5-LandscapeLeft-1334x750 reel geometry keeps aspect
+PASS 5-LandscapeLeft-1334x750 hostile status fits within safe area
+PASS 5-LandscapeLeft-1334x750 hostile status remains visible after reels hide
+PASS 5-LandscapeLeft-1334x750 all seven enhanced descriptions fit 
+PASS 5-LandscapeLeft-1334x750 explanation stays on screen
+PASS 5-LandscapeLeft-1334x750 guaranteed-next-spin explanation fits
+PASS 5-LandscapeLeft-1334x750 result explanation leaves central gameplay clear
+PASS 5-LandscapeLeft-1334x750 symbols move inside stationary masks
+PASS 5-LandscapeLeft-1334x750 three final symbols match awarded bonus
+PASS 5-LandscapeLeft-1334x750 enhanced result text fits
+PASS 5-LandscapeLeft-1334x750 pixel impact renders using a reusable non-blocking mesh
+PASS 5-LandscapeLeft-1334x750 explanation and cabinet slide fully offscreen on exit
+PASS 10-Portrait-960x2658 cabinet begins completely beyond left screen edge
+PASS 10-Portrait-960x2658 complete cabinet fits safe area
+PASS 10-Portrait-960x2658 reel geometry keeps aspect
+PASS 10-Portrait-960x2658 hostile status fits within safe area
+PASS 10-Portrait-960x2658 hostile status remains visible after reels hide
+PASS 10-Portrait-960x2658 all seven enhanced descriptions fit 
+PASS 10-Portrait-960x2658 explanation stays on screen
+PASS 10-Portrait-960x2658 guaranteed-next-spin explanation fits
+PASS 10-Portrait-960x2658 result explanation leaves central gameplay clear
+PASS 10-Portrait-960x2658 symbols move inside stationary masks
+PASS 10-Portrait-960x2658 three final symbols match awarded bonus
+PASS 10-Portrait-960x2658 enhanced result text fits
+PASS 10-Portrait-960x2658 pixel impact renders using a reusable non-blocking mesh
+PASS 10-Portrait-960x2658 explanation and cabinet slide fully offscreen on exit
+PASS 10-LandscapeLeft-2658x960 cabinet begins completely beyond left screen edge
+PASS 10-LandscapeLeft-2658x960 complete cabinet fits safe area
+PASS 10-LandscapeLeft-2658x960 reel geometry keeps aspect
+PASS 10-LandscapeLeft-2658x960 hostile status fits within safe area
+PASS 10-LandscapeLeft-2658x960 hostile status remains visible after reels hide
+PASS 10-LandscapeLeft-2658x960 all seven enhanced descriptions fit 
+PASS 10-LandscapeLeft-2658x960 explanation stays on screen
+PASS 10-LandscapeLeft-2658x960 guaranteed-next-spin explanation fits
+PASS 10-LandscapeLeft-2658x960 result explanation leaves central gameplay clear
+PASS 10-LandscapeLeft-2658x960 symbols move inside stationary masks
+PASS 10-LandscapeLeft-2658x960 three final symbols match awarded bonus
+PASS 10-LandscapeLeft-2658x960 enhanced result text fits
+PASS 10-LandscapeLeft-2658x960 pixel impact renders using a reusable non-blocking mesh
+PASS 10-LandscapeLeft-2658x960 explanation and cabinet slide fully offscreen on exit
+PASS Device previews preserve real save
+RESULT: 114 passed, 0 failed

@@ -1,0 +1,291 @@
+// C# method body for Unity MCP execute_code, in Play Mode. Fixtures do not write PlayerPrefs.
+var passed = new System.Collections.Generic.List<string>();
+var failed = new System.Collections.Generic.List<string>();
+System.Action<bool, string> check = (ok, name) => { (ok ? passed : failed).Add(name); };
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+System.Action<object, string, object> set = (obj, name, value) => obj.GetType().GetField(name, flags).SetValue(obj, value);
+System.Func<object, string, object> get = (obj, name) => obj.GetType().GetField(name, flags).GetValue(obj);
+System.Func<object, string, object[], object> call = (obj, name, args) => obj.GetType().GetMethod(name, flags).Invoke(obj, args);
+var owned = new System.Collections.Generic.List<UnityEngine.Object>();
+GameObject player = null;
+RockGridSpawner grid = null;
+PlayerMovement movement = null;
+PlayerSystem state = null;
+System.Action tick = null;
+System.Action finish = () =>
+{
+    var sequence = (DG.Tweening.Sequence)get(movement, "moveSequence");
+    if (sequence == null) throw new System.Exception("Expected active movement sequence");
+    DG.Tweening.TweenExtensions.Complete(sequence, true);
+};
+var names = new[] { "Default Rock Type", "XP Rock Type", "Red Rock Type", "Dash Down Type", "Dash Left Type", "Dash Right Type" };
+var sourceTypes = names.Select(name => AssetDatabase.LoadAssetAtPath<RockTypeDefinition>("Assets/Prefabs/DrillGame/" + name + ".asset")).ToArray();
+System.Action<RockTypeDefinition[]> create = types =>
+{
+    player = new GameObject("__TerrainVerificationPlayer");
+    owned.Add(player);
+    player.SetActive(false);
+    player.transform.position = new Vector3(1500f, 1500f, 0f);
+    movement = player.AddComponent<PlayerMovement>();
+    state = player.AddComponent<PlayerSystem>();
+    set(state, "maxMoves", 100);
+    set(state, "startingExperienceRequirement", 100000);
+    var gridRoot = new GameObject("__TerrainVerificationGrid");
+    owned.Add(gridRoot);
+    gridRoot.SetActive(false);
+    grid = gridRoot.AddComponent<RockGridSpawner>();
+    set(grid, "player", player.transform);
+    set(grid, "rockTypes", types);
+    set(grid, "useCameraBounds", false);
+    set(grid, "horizontalRadius", 5);
+    set(grid, "rowsAhead", 10);
+    set(grid, "rowsBehind", 3);
+    set(grid, "maxRockObjects", 180);
+    set(grid, "warmPoolPerType", 0);
+    set(state, "rockSpawner", grid);
+    set(movement, "rockSpawner", grid);
+    set(movement, "playerSystem", state);
+    set(movement, "limitToCameraTop", false);
+    player.SetActive(true);
+    set(state, "extraDamage", 0);
+    set(state, "extraHealth", 0);
+    set(state, "extraMoves", 0);
+    set(state, "extraMovementSpeed", 0f);
+    set(state, "<CurrentMoves>k__BackingField", 100);
+    set(state, "<CurrentHealth>k__BackingField", 2);
+    set(state, "<Phase>k__BackingField", RunPhase.Playing);
+    set(movement, "metaProgressionMenu", null);
+    gridRoot.SetActive(true);
+    call(grid, "Start", null);
+    grid.enabled = false;
+    tick = () => call(grid, "LateUpdate", null);
+};
+System.Action load = () => { for (int i = 0; i < 200 && grid.PendingCellCount > 0; i++) tick(); };
+System.Func<Vector3, GameObject> find = point =>
+{
+    foreach (Transform child in grid.transform)
+        if (child.gameObject.activeSelf && (new Vector2(child.position.x, child.position.y) - new Vector2(point.x, point.y)).sqrMagnitude < 0.01f)
+            return child.gameObject;
+    return null;
+};
+try
+{
+    check(sourceTypes.All(type => type != null), "All six catalog assets exist");
+    create(sourceTypes);
+    Vector3 origin = player.transform.position;
+    System.Func<int, int, Vector3> cell = (x, y) => origin + new Vector3(x * 3f, y * 3f, 0f);
+    load();
+    check(grid.TotalRockCount <= 180 && grid.LoadedCellCount <= 180 && grid.PendingCellCount == 0, "Mixed catalog loads within shared object budget");
+    var points = new System.Collections.Generic.Dictionary<int, Vector3>();
+    for (int x = -4; x <= 4; x++)
+    for (int y = -1; y >= -9; y--)
+    {
+        Vector3 p = cell(x, y);
+        int id = grid.GetRockTypeIdAt(p);
+        if (!points.ContainsKey(id)) points[id] = p;
+    }
+    check(points.ContainsKey(1) && points.ContainsKey(2) && points.ContainsKey(3), "Seed generates normal, XP and red rocks");
+    Vector3 red = points[3];
+    check(grid.GetRockHealthAt(red) == 5, "Red rock starts with exactly 5 HP");
+    check(grid.GetRockHealthAt(points[1]) == 1 && grid.GetRockHealthAt(points[2]) == 1, "Existing normal and XP rocks start with 1 HP");
+    int destroyed = grid.DestroyedRockCount;
+    int experience = state.CurrentExperience;
+    check(!grid.HitRockAt(red, 0).CanEnter && grid.GetRockHealthAt(red) == 5, "Zero damage cannot open a solid rock");
+    var hit = grid.HitRockAt(red, 1);
+    check(!hit.CanEnter && hit.RemainingHealth == 4 && !grid.IsCellOpen(red), "First hit damages red rock without opening its cell");
+    GameObject rock = find(red);
+    var cracks = rock.GetComponentInChildren<RockDamageVisual>().GetComponentInChildren<SpriteRenderer>();
+    var crackRenderer = rock.transform.Find("Damage Cracks").GetComponent<SpriteRenderer>();
+    Sprite firstCrack = crackRenderer.sprite;
+    check(crackRenderer.enabled, "Surviving hit reveals crack sprite");
+    hit = grid.HitRockAt(red, 2);
+    check(hit.RemainingHealth == 2 && crackRenderer.sprite != firstCrack, "Damage accumulates and cracks become stronger");
+    check(grid.DestroyedRockCount == destroyed && state.CurrentExperience == experience, "Partial damage grants neither destroyed-block credit nor XP");
+    player.transform.position = cell(80, -80);
+    tick(); load();
+    bool pooledReset = true;
+    foreach (Transform child in grid.transform)
+    {
+        if (!child.gameObject.activeSelf || grid.GetRockTypeIdAt(child.position) != 3) continue;
+        pooledReset &= grid.GetRockHealthAt(child.position) == 5 && !child.Find("Damage Cracks").GetComponent<SpriteRenderer>().enabled;
+    }
+    check(pooledReset, "Reused red rock objects do not carry damage into unrelated cells");
+    player.transform.position = origin;
+    tick(); load();
+    check(grid.GetRockHealthAt(red) == 2 && find(red).transform.Find("Damage Cracks").GetComponent<SpriteRenderer>().enabled,
+        "Recent damage and cracks survive streaming out and back");
+    hit = grid.HitRockAt(red, 2);
+    check(hit.Destroyed && grid.GetRockHealthAt(red) == 0 && grid.IsCellOpen(red), "Lethal hit destroys rock and opens cell");
+    check(grid.DestroyedRockCount == destroyed + 1 && !grid.HitRockAt(red, 5).HadRock, "Destruction is counted once and empty cells cannot be hit again");
+    hit = grid.HitRockAt(points[2], 1);
+    check(hit.Destroyed && state.CurrentExperience == experience + 1, "XP rock awards experience only on destruction");
+
+    // Move into a fresh red wall. Failed attacks must return to the prior cell.
+    Vector3 wall = Vector3.zero;
+    for (int x = -4; x <= 4 && wall == Vector3.zero; x++)
+    for (int y = -1; y >= -9; y--)
+        if (grid.GetRockTypeIdAt(cell(x, y)) == 3 && grid.GetRockHealthAt(cell(x, y)) == 5) { wall = cell(x, y); break; }
+    Vector3 before = wall + Vector3.up * 3f;
+    grid.TryDestroyRockAt(before);
+    player.transform.position = before;
+    set(state, "drillDamage", 2);
+    set(state, "<MaximumDepth>k__BackingField", 0f);
+    set(state, "startY", before.y);
+    int completed = 0;
+    movement.StepCompleted += (from, to, drilled) => completed++;
+    int moves = state.CurrentMoves;
+    check(movement.TryMove(Vector2Int.down), "Attacking a tough wall accepts one movement command");
+    check(grid.GetRockHealthAt(wall) == 3 && state.CurrentMoves == moves - 1, "Failed attack uses Drill Damage and spends exactly one move");
+    var sequence = (DG.Tweening.Sequence)get(movement, "moveSequence");
+    DG.Tweening.TweenExtensions.Goto(sequence, 0.05f, false);
+    call(state, "UpdateDepth", null);
+    check(movement.ProgressPosition == before && state.MaximumDepth == 0f, "Impact lunge does not inflate depth");
+    var cameraRoot = new GameObject("__TerrainVerificationCamera");
+    owned.Add(cameraRoot);
+    cameraRoot.SetActive(false);
+    cameraRoot.transform.position = before + Vector3.back * 10f;
+    var follow = cameraRoot.AddComponent<CameraFollow>();
+    set(follow, "target", player.transform);
+    set(follow, "smoothTime", 0f);
+    cameraRoot.SetActive(true);
+    call(follow, "LateUpdate", null);
+    check(cameraRoot.transform.position == before + Vector3.back * 10f, "Camera does not descend into a surviving wall during impact");
+    finish();
+    check(player.transform.position == before && completed == 0 && !movement.IsDashing, "Rebound returns to previous cell without creating a chase waypoint");
+    movement.TryMove(Vector2Int.down); finish();
+    check(grid.GetRockHealthAt(wall) == 1 && player.transform.position == before, "Second attack preserves the remaining 1 HP");
+    movement.TryMove(Vector2Int.down); finish();
+    check(player.transform.position == wall && completed == 1, "Final attack enters destroyed rock cell and records one completed step");
+
+    var chaseRoot = new GameObject("__TerrainVerificationChazer");
+    owned.Add(chaseRoot);
+    chaseRoot.SetActive(false);
+    chaseRoot.transform.position = wall + Vector3.up * 3f;
+    var chazer = chaseRoot.AddComponent<ChazerController>();
+    set(chazer, "playerMovement", movement);
+    set(chazer, "playerSystem", state);
+    set(chazer, "rockSpawner", grid);
+    set(chazer, "drilledCellsToStart", 50);
+    chaseRoot.SetActive(true);
+    chazer.enabled = false;
+    call(chazer, "OnEnable", null);
+    call(chazer, "Start", null);
+    call(chazer, "RecordStep", new object[] { wall + Vector3.up * 3f, wall, true });
+
+    // Every panel direction must move exactly three additional cells for free.
+    for (int typeId = 4; typeId <= 6; typeId++)
+    {
+        Vector3 panel = Vector3.zero;
+        Vector2Int direction = Vector2Int.zero;
+        for (int x = -20; x <= 20 && panel == Vector3.zero; x++)
+        for (int y = -2; y >= -30; y--)
+        {
+            Vector3 candidate = cell(x, y);
+            if (grid.GetRockTypeIdAt(candidate) != typeId) continue;
+            Vector2Int d;
+            grid.TryGetDashDirectionAt(candidate, out d);
+            bool clear = true;
+            for (int i = 1; i <= 3; i++)
+            {
+                Vector2Int ignored;
+                if (grid.TryGetDashDirectionAt(candidate + new Vector3(d.x, d.y, 0) * 3f * i, out ignored)) clear = false;
+            }
+            if (!clear) continue;
+            panel = candidate; direction = d; break;
+        }
+        check(panel != Vector3.zero, "Find panel direction " + typeId);
+        player.transform.position = panel + Vector3.up * 3f;
+        grid.TryDestroyRockAt(player.transform.position);
+        tick(); load();
+        set(state, "drillDamage", 5);
+        set(state, "<CurrentMoves>k__BackingField", 100);
+        int countBefore = completed;
+        int trailBefore = chazer.PendingStepCount;
+        var path = new System.Collections.Generic.List<Vector3>();
+        System.Action<Vector3, Vector3, bool> record = (from, to, drilled) => path.Add(to - from);
+        movement.StepCompleted += record;
+        movement.TryMove(Vector2Int.down);
+        int animations = 0;
+        while ((bool)get(movement, "isMoving") && animations++ < 30) finish();
+        movement.StepCompleted -= record;
+        check(animations == 4 && completed == countBefore + 4 && player.transform.position == panel + new Vector3(direction.x, direction.y, 0) * 9f,
+            "Panel " + typeId + " produces entry plus exactly three automatic cells");
+        check(state.CurrentMoves == 99, "Panel " + typeId + " spends only the entry move");
+        check(path.All(delta => Mathf.Abs(delta.x) + Mathf.Abs(delta.y) == 3f), "Panel " + typeId + " emits every cardinal grid waypoint");
+        check(chazer.PendingStepCount == trailBefore + 4, "Chazer records all four traversed cells for panel " + typeId);
+        Vector2Int repeat;
+        check(grid.IsCellOpen(panel) && grid.TryGetDashDirectionAt(panel, out repeat) && repeat == direction,
+            "Panel " + typeId + " remains open and reusable after activation");
+        GameObject panelObject = find(panel);
+        if (panelObject != null)
+            check(Vector2.Dot((Vector2)(panelObject.transform.rotation * Vector3.down), (Vector2)direction) > 0.99f,
+                "Panel " + typeId + " arrow rotation matches actual push direction");
+    }
+
+    // Find a panel followed by a normal/XP rock then a fresh red rock.
+    Vector3 collisionPanel = Vector3.zero;
+    Vector2Int collisionDirection = Vector2Int.zero;
+    for (int x = -30; x <= 30 && collisionPanel == Vector3.zero; x++)
+    for (int y = -2; y >= -40; y--)
+    {
+        Vector3 p = cell(x, y);
+        Vector2Int d;
+        if (!grid.TryGetDashDirectionAt(p, out d)) continue;
+        Vector3 delta = new Vector3(d.x, d.y, 0) * 3f;
+        int first = grid.GetRockTypeIdAt(p + delta);
+        if ((first == 1 || first == 2) && grid.GetRockTypeIdAt(p + delta * 2) == 3 && grid.GetRockHealthAt(p + delta * 2) == 5)
+        { collisionPanel = p; collisionDirection = d; break; }
+    }
+    check(collisionPanel != Vector3.zero, "Find dash path into a 5 HP red rock");
+    player.transform.position = collisionPanel + Vector3.up * 3f;
+    grid.TryDestroyRockAt(player.transform.position);
+    tick(); load();
+    set(state, "drillDamage", 1);
+    set(state, "<CurrentMoves>k__BackingField", 100);
+    movement.TryMove(Vector2Int.down);
+    int collisionTrail = chazer.PendingStepCount;
+    int collisionAnimations = 0;
+    while ((bool)get(movement, "isMoving") && collisionAnimations++ < 30) finish();
+    Vector3 collisionDelta = new Vector3(collisionDirection.x, collisionDirection.y, 0) * 3f;
+    check(player.transform.position == collisionPanel + collisionDelta && !movement.IsDashing,
+        "Surviving rock interrupts dash and rebounds to previous traversed cell");
+    check(grid.GetRockHealthAt(collisionPanel + collisionDelta * 2) == 4 && state.CurrentMoves == 99,
+        "Interrupted dash deals normal damage without additional move spending");
+    check(chazer.PendingStepCount == collisionTrail + 2, "Interrupted dash records entry and cleared cell, never the surviving wall");
+
+    // Remembered damage remains bounded even on a very long route.
+    int damaged = 0;
+    for (int x = 200; x < 500 && damaged < 75; x++)
+    {
+        Vector3 p = cell(x, -50);
+        if (grid.GetRockTypeIdAt(p) == 3) { grid.HitRockAt(p, 1); damaged++; }
+    }
+    check(((System.Collections.IDictionary)get(grid, "damagedCells")).Count <= 50,
+        "Damage history stays bounded to 50 cells");
+    check(grid.TotalRockCount <= grid.RockObjectLimit, "Travel and damage never exceed the object cap");
+
+    // A whole field of panels cannot create an infinite forced-movement chain.
+    var chainType = UnityEngine.Object.Instantiate(sourceTypes[5]);
+    owned.Add(chainType);
+    create(new[] { chainType });
+    set(state, "<CurrentMoves>k__BackingField", 100);
+    movement.TryMove(Vector2Int.down);
+    int chained = 0;
+    while ((bool)get(movement, "isMoving") && chained++ < 100) finish();
+    check(chained == 11 && !(bool)get(movement, "isMoving"), "Consecutive panels stop after bounded activations instead of trapping player");
+    check(state.CurrentMoves == 99, "Chained panels still spend only one manual move");
+    movement.TryMove(Vector2Int.down);
+    finish();
+    state.TakeDamage(100);
+    call(movement, "Update", null);
+    check(!(bool)get(movement, "isMoving") && !movement.IsDashing && (int)get(movement, "dashStepsRemaining") == 0,
+        "Death cancels an active dash and all remaining forced steps");
+}
+finally
+{
+    for (int i = owned.Count - 1; i >= 0; i--) if (owned[i] != null) UnityEngine.Object.DestroyImmediate(owned[i]);
+}
+var report = string.Join("\n", passed.Select(name => "PASS " + name).Concat(failed.Select(name => "FAIL " + name)).ToArray());
+System.IO.Directory.CreateDirectory("Tests/TerrainInteraction");
+System.IO.File.WriteAllText("Tests/TerrainInteraction/PlayMode-results.txt", report + "\nRESULT: " + passed.Count + "/" + (passed.Count + failed.Count) + " passed\n");
+return new { passed = passed.Count, failed = failed.Count, failures = failed.ToArray(), checks = passed.ToArray() };

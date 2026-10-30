@@ -1,0 +1,89 @@
+PASS Opening animation prevents purchases
+PASS Moves pointer selects its own catalog price
+PASS Moves selection does not buy anything
+PASS Recovery pointer selects its own catalog price
+PASS Recovery selection does not buy anything
+PASS Damage pointer selects its own catalog price
+PASS Damage selection does not buy anything
+PASS Health pointer selects its own catalog price
+PASS Health selection does not buy anything
+PASS Speed pointer selects its own catalog price
+PASS Speed selection does not buy anything
+PASS Pointer purchase charges once and applies actual extra move
+PASS Purchase displays the next configured price
+PASS Recovery purchases reduce the real interval and show seconds
+PASS Health cap disables purchases and keeps accurate values
+PASS Purchased levels and wallet restore from the existing save format
+PASS Repeated opening creates no UI objects
+PASS Repeated opening does not duplicate purchase callbacks
+PASS Closed window rejects direct purchase callbacks
+PASS Insufficient funds are clearly displayed and block purchase
+PASS Insufficient funds cannot charge or grant an upgrade
+PASS device-3-Portrait fits safe area
+PASS device-3-Portrait art scales uniformly
+PASS device-3-Portrait complete labels fit 
+PASS device-3-Portrait all selectors and purchase receive pointer
+PASS device-3-LandscapeLeft fits safe area
+PASS device-3-LandscapeLeft art scales uniformly
+PASS device-3-LandscapeLeft complete labels fit 
+PASS device-3-LandscapeLeft all selectors and purchase receive pointer
+PASS device-3-Portrait fits safe area
+PASS device-3-Portrait art scales uniformly
+PASS device-3-Portrait complete labels fit 
+PASS device-3-Portrait all selectors and purchase receive pointer
+PASS device-0-Portrait fits safe area
+PASS device-0-Portrait art scales uniformly
+PASS device-0-Portrait complete labels fit 
+PASS device-0-Portrait all selectors and purchase receive pointer
+PASS device-0-LandscapeLeft fits safe area
+PASS device-0-LandscapeLeft art scales uniformly
+PASS device-0-LandscapeLeft complete labels fit 
+PASS device-0-LandscapeLeft all selectors and purchase receive pointer
+PASS device-0-Portrait fits safe area
+PASS device-0-Portrait art scales uniformly
+PASS device-0-Portrait complete labels fit 
+PASS device-0-Portrait all selectors and purchase receive pointer
+PASS device-5-Portrait fits safe area
+PASS device-5-Portrait art scales uniformly
+PASS device-5-Portrait complete labels fit 
+PASS device-5-Portrait all selectors and purchase receive pointer
+PASS device-5-LandscapeLeft fits safe area
+PASS device-5-LandscapeLeft art scales uniformly
+PASS device-5-LandscapeLeft complete labels fit 
+PASS device-5-LandscapeLeft all selectors and purchase receive pointer
+PASS device-5-Portrait fits safe area
+PASS device-5-Portrait art scales uniformly
+PASS device-5-Portrait complete labels fit 
+PASS device-5-Portrait all selectors and purchase receive pointer
+PASS device-6-Portrait fits safe area
+PASS device-6-Portrait art scales uniformly
+PASS device-6-Portrait complete labels fit 
+PASS device-6-Portrait all selectors and purchase receive pointer
+PASS device-6-LandscapeLeft fits safe area
+PASS device-6-LandscapeLeft art scales uniformly
+PASS device-6-LandscapeLeft complete labels fit 
+PASS device-6-LandscapeLeft all selectors and purchase receive pointer
+PASS device-6-Portrait fits safe area
+PASS device-6-Portrait art scales uniformly
+PASS device-6-Portrait complete labels fit 
+PASS device-6-Portrait all selectors and purchase receive pointer
+PASS device-10-Portrait fits safe area
+PASS device-10-Portrait art scales uniformly
+PASS device-10-Portrait complete labels fit 
+PASS device-10-Portrait all selectors and purchase receive pointer
+PASS device-10-LandscapeLeft fits safe area
+PASS device-10-LandscapeLeft art scales uniformly
+PASS device-10-LandscapeLeft complete labels fit 
+PASS device-10-LandscapeLeft all selectors and purchase receive pointer
+PASS device-10-Portrait fits safe area
+PASS device-10-Portrait art scales uniformly
+PASS device-10-Portrait complete labels fit 
+PASS device-10-Portrait all selectors and purchase receive pointer
+PASS Five independent RGBA art layers use the shared UI material and do not intercept clicks
+PASS Foreground has no moving/shared clipping masks
+PASS Run phase rejects upgrades
+PASS Real save and wallet remain unchanged
+PASS Actual workshop close button returns control to hub
+PASS Actual hub button opens the workshop through pointer
+PASS Hub open/close leaves the real save unchanged
+RESULT: 88 passed, 0 failed

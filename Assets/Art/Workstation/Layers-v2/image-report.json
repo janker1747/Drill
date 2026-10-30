@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "count": 13,
+  "images": [
+    {
+      "file": "Background.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "alpha": null
+    },
+    {
+      "file": "Chair.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        254
+      ]
+    },
+    {
+      "file": "Clipboard.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Desk.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Floor.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Geologist.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Lamp.png",
+      "width": 1408,
+      "height": 1117,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Monitor-Frame.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Mug.png",
+      "width": 1332,
+      "height": 1181,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Rock-Gray.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Rock-Pink.png",
+      "width": 1303,
+      "height": 1207,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Rock-Small.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Specimen-Base.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  ]
+}

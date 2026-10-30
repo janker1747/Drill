@@ -1,0 +1,77 @@
+PASS Sprite shader is available in verification editor
+PASS Default Rock Type uses three shared original-sheet fragments
+PASS Default Rock Type needs no burst objects before destruction
+PASS Default Rock Type loads its actual rock prefab
+PASS Default Rock Type frees the cell immediately on the lethal hit
+PASS Default Rock Type returns terrain object to its pool while the independent burst plays
+PASS Default Rock Type awards exactly one destruction and the correct XP
+PASS Default Rock Type burst contains six fragments from its own color family
+PASS Default Rock Type preserves tint, shared material, size and sorting
+PASS Default Rock Type centers off-center sheet fragments on the destroyed cell
+PASS Default Rock Type burst pauses at zero delta time
+PASS Default Rock Type fragments fly, rotate, shrink and fade
+PASS Default Rock Type revisiting the empty cell never repeats the burst or reward
+PASS Default Rock Type burst deactivates after its lifetime
+PASS Default Rock Type destroyed cell remains traversable
+PASS Default Rock Type destruction does not delay the next grid step
+PASS Default Rock Type rapid destruction stays within the fixed 16-burst pool
+PASS Default Rock Type effect pooling does not grow the terrain-object budget
+PASS Default Rock Type all reused bursts expire cleanly
+PASS Default Rock Type visual randomness does not change gameplay Random state
+PASS Default Rock Type reused burst resets its previous alpha and appearance
+PASS Default Rock Type disabling effects hides all active fragments
+PASS Default Rock Type effects resume by reusing the same objects
+PASS Default Rock Type absent fragment configuration safely skips the effect
+PASS Default Rock Type 1000 warmed bursts allocate 0 managed bytes
+PASS XP Rock Type uses three shared original-sheet fragments
+PASS XP Rock Type needs no burst objects before destruction
+PASS XP Rock Type loads its actual rock prefab
+PASS XP Rock Type frees the cell immediately on the lethal hit
+PASS XP Rock Type returns terrain object to its pool while the independent burst plays
+PASS XP Rock Type awards exactly one destruction and the correct XP
+PASS XP Rock Type burst contains six fragments from its own color family
+PASS XP Rock Type preserves tint, shared material, size and sorting
+PASS XP Rock Type centers off-center sheet fragments on the destroyed cell
+PASS XP Rock Type burst pauses at zero delta time
+PASS XP Rock Type fragments fly, rotate, shrink and fade
+PASS XP Rock Type revisiting the empty cell never repeats the burst or reward
+PASS XP Rock Type burst deactivates after its lifetime
+PASS XP Rock Type destroyed cell remains traversable
+PASS XP Rock Type destruction does not delay the next grid step
+PASS XP Rock Type rapid destruction stays within the fixed 16-burst pool
+PASS XP Rock Type effect pooling does not grow the terrain-object budget
+PASS XP Rock Type all reused bursts expire cleanly
+PASS XP Rock Type visual randomness does not change gameplay Random state
+PASS XP Rock Type reused burst resets its previous alpha and appearance
+PASS XP Rock Type disabling effects hides all active fragments
+PASS XP Rock Type effects resume by reusing the same objects
+PASS XP Rock Type absent fragment configuration safely skips the effect
+PASS XP Rock Type 1000 warmed bursts allocate 0 managed bytes
+PASS Red Rock Type uses three shared original-sheet fragments
+PASS Red Rock Type needs no burst objects before destruction
+PASS Red Rock Type loads its actual rock prefab
+PASS A surviving 5 HP red rock cracks without playing destruction or awarding XP
+PASS Red Rock Type frees the cell immediately on the lethal hit
+PASS Red Rock Type returns terrain object to its pool while the independent burst plays
+PASS Red Rock Type awards exactly one destruction and the correct XP
+PASS Red Rock Type burst contains six fragments from its own color family
+PASS Red Rock Type preserves tint, shared material, size and sorting
+PASS Red Rock Type centers off-center sheet fragments on the destroyed cell
+PASS Red Rock Type burst pauses at zero delta time
+PASS Red Rock Type fragments fly, rotate, shrink and fade
+PASS Red Rock Type revisiting the empty cell never repeats the burst or reward
+PASS Red Rock Type burst deactivates after its lifetime
+PASS Red Rock Type destroyed cell remains traversable
+PASS Red Rock Type destruction does not delay the next grid step
+PASS Red Rock Type rapid destruction stays within the fixed 16-burst pool
+PASS Red Rock Type effect pooling does not grow the terrain-object budget
+PASS Red Rock Type all reused bursts expire cleanly
+PASS Red Rock Type visual randomness does not change gameplay Random state
+PASS Red Rock Type reused burst resets its previous alpha and appearance
+PASS Red Rock Type disabling effects hides all active fragments
+PASS Red Rock Type effects resume by reusing the same objects
+PASS Red Rock Type absent fragment configuration safely skips the effect
+PASS Red Rock Type 1000 warmed bursts allocate 0 managed bytes
+PASS Dash panels remain reusable and never emit rock destruction effects
+PASS DrillGame scene exposes configured destruction pool and lifetime on Grid
+RESULT: 76/76 passed

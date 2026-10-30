@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-24",
+  "status": "Succeeded",
+  "configuration": "Development",
+  "compression": "Disabled",
+  "outputPath": "C:\\Users\\kin4e\\Desktop\\Rep\\Drill\\Temp\\RunItemsWebGL",
+  "outputBytes": 198166374.0,
+  "outputMB": 198.17,
+  "outputMiB": 188.99,
+  "buildReportBytes": 244844466,
+  "duration": "00:14:11.2194792",
+  "files": [
+    {
+      "name": "Build\\RunItemsWebGL.wasm",
+      "bytes": 177054887
+    },
+    {
+      "name": "Build\\RunItemsWebGL.data",
+      "bytes": 20128435
+    },
+    {
+      "name": "Build\\RunItemsWebGL.framework.js",
+      "bytes": 903853
+    },
+    {
+      "name": "Build\\RunItemsWebGL.loader.js",
+      "bytes": 57636
+    },
+    {
+      "name": "index.html",
+      "bytes": 7667
+    },
+    {
+      "name": "TemplateData\\unity-logo-light.png",
+      "bytes": 3077
+    },
+    {
+      "name": "TemplateData\\unity-logo-dark.png",
+      "bytes": 3042
+    },
+    {
+      "name": "TemplateData\\favicon.ico",
+      "bytes": 2305
+    },
+    {
+      "name": "TemplateData\\webmemd-icon.png",
+      "bytes": 1670
+    },
+    {
+      "name": "TemplateData\\style.css",
+      "bytes": 1448
+    },
+    {
+      "name": "TemplateData\\unity-logo-title-footer.png",
+      "bytes": 1151
+    },
+    {
+      "name": "TemplateData\\MemoryProfiler.png",
+      "bytes": 665
+    },
+    {
+      "name": "TemplateData\\fullscreen-button.png",
+      "bytes": 175
+    },
+    {
+      "name": "TemplateData\\progress-bar-empty-light.png",
+      "bytes": 109
+    },
+    {
+      "name": "TemplateData\\progress-bar-empty-dark.png",
+      "bytes": 96
+    },
+    {
+      "name": "TemplateData\\progress-bar-full-light.png",
+      "bytes": 84
+    },
+    {
+      "name": "TemplateData\\progress-bar-full-dark.png",
+      "bytes": 74
+    }
+  ],
+  "outputDeleted": true,
+  "intermediateProjectDeleted": true
+}

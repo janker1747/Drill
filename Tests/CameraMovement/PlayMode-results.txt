@@ -1,0 +1,19 @@
+PASS Camera follows down and sideways, preserving Z
+PASS Upward player movement keeps camera Y and follows X
+PASS Camera does not climb when returning inside the current view
+PASS Descending beyond the held camera position resumes following
+PASS Smooth following moves the camera down
+PASS Reversing upward clears vertical smoothing inertia immediately
+PASS Inspector toggle restores two-way camera following
+PASS Upward step within the camera top is accepted
+PASS Camera freezes on the first frame of an upward step, before position changes
+PASS A second command cannot spend a move during an active step
+PASS Accepted step stays on the grid and spends exactly one move
+PASS Step past camera top is blocked without spending a move or rotating
+PASS Upper boundary follows the current camera position
+PASS Changing camera size updates the boundary without rebuilding it
+PASS Inspector padding keeps player clearance below the top
+PASS A step exactly at the top is accepted with zero padding
+PASS Inspector toggle disables the upper boundary
+PASS Invalid directions do not spend moves
+RESULT: 18/18 passed

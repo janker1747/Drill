@@ -1,0 +1,56 @@
+PASS Moving Desk Rock 3 excludes reflection below pink rock
+PASS Stationary table retains reflection below pink rock
+PASS Moving Desk Rock 3 excludes table beside pink rock
+PASS Stationary table retains table beside pink rock
+PASS Moving Desk Rock 1 excludes shadow below large gray rock
+PASS Stationary table retains shadow below large gray rock
+PASS Moving Desk Rock 2 excludes shadow below small gray rock
+PASS Stationary table retains shadow below small gray rock
+PASS Moving Mug excludes table inside mug handle
+PASS Stationary table retains table inside mug handle
+PASS Moving Geologist excludes table below boots
+PASS Stationary table retains table below boots
+PASS Moving Lamp excludes table below lamp base
+PASS Stationary table retains table below lamp base
+PASS Clean character excludes old desk/chair sliver (363.00, 1414.00)
+PASS Restored plate does not reintroduce old furniture sliver (363.00, 1414.00)
+PASS Clean character excludes old desk/chair sliver (380.00, 1408.00)
+PASS Restored plate does not reintroduce old furniture sliver (380.00, 1408.00)
+PASS Clean character excludes old desk/chair sliver (400.00, 1403.00)
+PASS Restored plate does not reintroduce old furniture sliver (400.00, 1403.00)
+PASS Clean character excludes old desk/chair sliver (420.00, 1397.00)
+PASS Restored plate does not reintroduce old furniture sliver (420.00, 1397.00)
+PASS Clean character excludes old desk/chair sliver (435.00, 1393.00)
+PASS Restored plate does not reintroduce old furniture sliver (435.00, 1393.00)
+PASS Clean character excludes old desk/chair sliver (320.00, 1450.00)
+PASS Restored plate does not reintroduce old furniture sliver (320.00, 1450.00)
+PASS Desk Rock 3 retains its own source pixels
+PASS Desk Rock 1 retains its own source pixels
+PASS Desk Rock 2 retains its own source pixels
+PASS Mug retains its own source pixels
+PASS Clipboard retains its own source pixels
+PASS Character excludes stationary monitor pixels
+PASS Character excludes wall cable beside boots
+PASS Character excludes blue chair behind jacket
+PASS Table and revealed surfaces share a continuous clean plate
+PASS Original chair matches the authored seated pose
+PASS Character retains hip/leg/boot pixel (340.00, 1430.00)
+PASS Character retains hip/leg/boot pixel (348.00, 1430.00)
+PASS Character retains hip/leg/boot pixel (300.00, 1435.00)
+PASS Character retains hip/leg/boot pixel (281.00, 1440.00)
+PASS Character retains hip/leg/boot pixel (320.00, 1442.00)
+PASS Character retains hip/leg/boot pixel (355.00, 1311.00)
+PASS Character retains hip/leg/boot pixel (440.00, 1252.00)
+PASS Character retains hip/leg/boot pixel (667.00, 1364.00)
+PASS Complete connected leg-skin region: 23757/23768 source pixels retained
+PASS Complete hip/shorts region: 5014/5018 source pixels retained
+PASS Seven animated parts and the paired chair lift in the exaggerated preview
+PASS Background, table and monitor remain still
+PASS Six soft contact shadows stay on the tabletop
+PASS Only the stationary parent clips the stage
+PASS Character and chair keep their seating contact at peak lift
+PASS Seat and backrest contact survive common rotation
+PASS Seating survives adaptive parent resize while rocking
+PASS 1,000 paired-seat animation updates allocate 0 managed bytes
+PASS Closing restores source poses
+RESULT: 55 passed, 0 failed

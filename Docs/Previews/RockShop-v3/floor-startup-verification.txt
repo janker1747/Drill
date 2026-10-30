@@ -1,0 +1,1 @@
+Normal startup, no forced layout: floor=10,9747%, fullWidth=True

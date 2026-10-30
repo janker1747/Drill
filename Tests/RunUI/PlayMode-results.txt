@@ -1,0 +1,27 @@
+PASS HUD shows two full heart images for two HP
+PASS Fresh run starts at zero depth with death screen hidden
+PASS Scene has event system and raycaster for the restart button
+PASS Heart images are anchored to the upper right
+PASS Grid step accepted: (0, -1)
+PASS Grid step accepted: (0, -1)
+PASS Grid step accepted: (0, -1)
+PASS Grid step accepted: (0, -1)
+PASS Depth tracks 3 meters per cell and updates the HUD
+PASS Only four actual rock destructions count
+PASS Grid step accepted: (0, 1)
+PASS Grid step accepted: (0, 1)
+PASS Climbing and revisiting empty cells preserve maximum depth and block count
+PASS Nonfatal damage empties exactly one heart and keeps the run active
+PASS Zero and negative damage do not change HP
+PASS Start a step for a fatal hit during interpolation
+PASS Fatal damage opens the death screen immediately and empties hearts
+PASS Death screen displays actual depth, destroyed blocks and final level
+PASS Death blocks every movement direction
+PASS Death stops an unfinished step without spending more moves
+PASS Repeated damage emits the death event only once
+PASS Moves do not regenerate after death
+PASS Final depth freezes after death
+PASS Restart is interactable and selected for keyboard navigation
+PASS Actual restart reloads the scene with full HP, level one, zero depth and zero blocks
+PASS Restart hides death screen and restores the move budget
+RESULT: 26/26 passed

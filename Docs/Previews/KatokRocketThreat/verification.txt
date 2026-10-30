@@ -1,0 +1,19 @@
+PASS 2000 seeds: the first earned bonus is an ice or slime rocket by 1000m
+PASS A real successful spin installs a movement-hindering weapon
+PASS Newly unlocked rocket is ready after at most the configured short delay
+PASS New weapon gives the player a brief delay before warning
+PASS Offscreen Katok announces a visible landing area before firing
+PASS The incoming rocket icon is visible at the camera edge
+PASS Rocket enters from just beyond the screen edge and retains its marker
+PASS A player remaining in the marked cell is actually frozen or slowed
+PASS Rocket effect does not remove health
+PASS Slowdown status stays readable when the reels are hidden
+PASS The status indicator disappears when the effect expires
+PASS Fast-moving player receives a marked target ahead within the viewport
+PASS Repeated 50-cell relocations no longer cancel an announced shot
+PASS Continuing straight at ten cells per second enters the predicted landing and is slowed
+PASS Changing to an adjacent route avoids an offscreen launch
+PASS A rock stun still interrupts offscreen preparation
+PASS Offscreen pursuer still does not start turbo visuals
+PASS The live profile and player health remain unchanged
+RESULT: 18 passed, 0 failed

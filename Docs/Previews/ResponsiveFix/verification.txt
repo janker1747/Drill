@@ -1,0 +1,139 @@
+PASS Camera stationary inside dead zone
+PASS Camera follows outside zone
+PASS Upward reversal immediately stops vertical follow
+PASS Two-way inspector option remains available
+PASS High-speed hard limits at 30 FPS
+PASS No camera tail drift at 30 FPS
+PASS High-speed hard limits at 60 FPS
+PASS No camera tail drift at 60 FPS
+PASS High-speed hard limits at 120 FPS
+PASS No camera tail drift at 120 FPS
+PASS Pause freezes follow
+PASS Camera aligns to rendered pixel grid
+PASS 3-Portrait-1284x2778 shop fits safe area
+PASS 3-Portrait-1284x2778 shop uniform scale
+PASS 3-Portrait-1284x2778 complete table fits stage
+PASS 3-Portrait-1284x2778 room uses nonstretch ceiling extension
+PASS 3-Portrait-1284x2778 stage anchored to bottom
+PASS 3-Portrait-1284x2778 all rock/artifact names and descriptions fit 
+PASS 3-Portrait-1284x2778 pointer Close Shop
+PASS 3-Portrait-1284x2778 workshop fits safe area
+PASS 3-Portrait-1284x2778 workshop ceiling keeps texel scale
+PASS 3-Portrait-1284x2778 workshop labels fit 
+PASS 3-Portrait-1284x2778 hub console fills width without black side strips
+PASS 3-Portrait-1284x2778 authored cyan hub style preserved
+PASS 3-Portrait-1284x2778 pointer Shop
+PASS 3-LandscapeLeft-2778x1284 shop fits safe area
+PASS 3-LandscapeLeft-2778x1284 shop uniform scale
+PASS 3-LandscapeLeft-2778x1284 complete table fits stage
+PASS 3-LandscapeLeft-2778x1284 room uses nonstretch ceiling extension
+PASS 3-LandscapeLeft-2778x1284 all rock/artifact names and descriptions fit 
+PASS 3-LandscapeLeft-2778x1284 pointer Close Shop
+PASS 3-LandscapeLeft-2778x1284 workshop fits safe area
+PASS 3-LandscapeLeft-2778x1284 workshop ceiling keeps texel scale
+PASS 3-LandscapeLeft-2778x1284 workshop labels fit 
+PASS 3-LandscapeLeft-2778x1284 hub console fills width without black side strips
+PASS 3-LandscapeLeft-2778x1284 authored cyan hub style preserved
+PASS 3-LandscapeLeft-2778x1284 pointer Shop
+PASS 0-Portrait-1536x2048 shop fits safe area
+PASS 0-Portrait-1536x2048 shop uniform scale
+PASS 0-Portrait-1536x2048 complete table fits stage
+PASS 0-Portrait-1536x2048 room uses nonstretch ceiling extension
+PASS 0-Portrait-1536x2048 stage anchored to bottom
+PASS 0-Portrait-1536x2048 all rock/artifact names and descriptions fit 
+PASS 0-Portrait-1536x2048 pointer Close Shop
+PASS 0-Portrait-1536x2048 workshop fits safe area
+PASS 0-Portrait-1536x2048 workshop ceiling keeps texel scale
+PASS 0-Portrait-1536x2048 workshop labels fit 
+PASS 0-Portrait-1536x2048 hub console fills width without black side strips
+PASS 0-Portrait-1536x2048 authored cyan hub style preserved
+PASS 0-Portrait-1536x2048 pointer Shop
+PASS 0-LandscapeLeft-2048x1536 shop fits safe area
+PASS 0-LandscapeLeft-2048x1536 shop uniform scale
+PASS 0-LandscapeLeft-2048x1536 complete table fits stage
+PASS 0-LandscapeLeft-2048x1536 room uses nonstretch ceiling extension
+PASS 0-LandscapeLeft-2048x1536 all rock/artifact names and descriptions fit 
+PASS 0-LandscapeLeft-2048x1536 pointer Close Shop
+PASS 0-LandscapeLeft-2048x1536 workshop fits safe area
+PASS 0-LandscapeLeft-2048x1536 workshop ceiling keeps texel scale
+PASS 0-LandscapeLeft-2048x1536 workshop labels fit 
+PASS 0-LandscapeLeft-2048x1536 hub console fills width without black side strips
+PASS 0-LandscapeLeft-2048x1536 authored cyan hub style preserved
+PASS 0-LandscapeLeft-2048x1536 pointer Shop
+PASS 5-Portrait-750x1334 shop fits safe area
+PASS 5-Portrait-750x1334 shop uniform scale
+PASS 5-Portrait-750x1334 complete table fits stage
+PASS 5-Portrait-750x1334 room uses nonstretch ceiling extension
+PASS 5-Portrait-750x1334 stage anchored to bottom
+PASS 5-Portrait-750x1334 all rock/artifact names and descriptions fit 
+PASS 5-Portrait-750x1334 pointer Close Shop
+PASS 5-Portrait-750x1334 workshop fits safe area
+PASS 5-Portrait-750x1334 workshop ceiling keeps texel scale
+PASS 5-Portrait-750x1334 workshop labels fit 
+PASS 5-Portrait-750x1334 hub console fills width without black side strips
+PASS 5-Portrait-750x1334 authored cyan hub style preserved
+PASS 5-Portrait-750x1334 pointer Shop
+PASS 5-LandscapeLeft-507x1277 shop fits safe area
+PASS 5-LandscapeLeft-507x1277 shop uniform scale
+PASS 5-LandscapeLeft-507x1277 complete table fits stage
+PASS 5-LandscapeLeft-507x1277 room uses nonstretch ceiling extension
+PASS 5-LandscapeLeft-507x1277 all rock/artifact names and descriptions fit 
+PASS 5-LandscapeLeft-507x1277 pointer Close Shop
+PASS 5-LandscapeLeft-507x1277 workshop fits safe area
+PASS 5-LandscapeLeft-507x1277 workshop ceiling keeps texel scale
+PASS 5-LandscapeLeft-507x1277 workshop labels fit 
+PASS 5-LandscapeLeft-507x1277 hub console fills width without black side strips
+PASS 5-LandscapeLeft-507x1277 authored cyan hub style preserved
+PASS 5-LandscapeLeft-507x1277 pointer Shop
+PASS 6-Portrait-1080x2340 shop fits safe area
+PASS 6-Portrait-1080x2340 shop uniform scale
+PASS 6-Portrait-1080x2340 complete table fits stage
+PASS 6-Portrait-1080x2340 room uses nonstretch ceiling extension
+PASS 6-Portrait-1080x2340 stage anchored to bottom
+PASS 6-Portrait-1080x2340 all rock/artifact names and descriptions fit 
+PASS 6-Portrait-1080x2340 pointer Close Shop
+PASS 6-Portrait-1080x2340 workshop fits safe area
+PASS 6-Portrait-1080x2340 workshop ceiling keeps texel scale
+PASS 6-Portrait-1080x2340 workshop labels fit 
+PASS 6-Portrait-1080x2340 hub console fills width without black side strips
+PASS 6-Portrait-1080x2340 authored cyan hub style preserved
+PASS 6-Portrait-1080x2340 pointer Shop
+PASS 6-LandscapeLeft-507x1277 shop fits safe area
+PASS 6-LandscapeLeft-507x1277 shop uniform scale
+PASS 6-LandscapeLeft-507x1277 complete table fits stage
+PASS 6-LandscapeLeft-507x1277 room uses nonstretch ceiling extension
+PASS 6-LandscapeLeft-507x1277 all rock/artifact names and descriptions fit 
+PASS 6-LandscapeLeft-507x1277 pointer Close Shop
+PASS 6-LandscapeLeft-507x1277 workshop fits safe area
+PASS 6-LandscapeLeft-507x1277 workshop ceiling keeps texel scale
+PASS 6-LandscapeLeft-507x1277 workshop labels fit 
+PASS 6-LandscapeLeft-507x1277 hub console fills width without black side strips
+PASS 6-LandscapeLeft-507x1277 authored cyan hub style preserved
+PASS 6-LandscapeLeft-507x1277 pointer Shop
+PASS 10-Portrait-960x2658 shop fits safe area
+PASS 10-Portrait-960x2658 shop uniform scale
+PASS 10-Portrait-960x2658 complete table fits stage
+PASS 10-Portrait-960x2658 room uses nonstretch ceiling extension
+PASS 10-Portrait-960x2658 stage anchored to bottom
+PASS 10-Portrait-960x2658 all rock/artifact names and descriptions fit 
+PASS 10-Portrait-960x2658 pointer Close Shop
+PASS 10-Portrait-960x2658 workshop fits safe area
+PASS 10-Portrait-960x2658 workshop ceiling keeps texel scale
+PASS 10-Portrait-960x2658 workshop labels fit 
+PASS 10-Portrait-960x2658 hub console fills width without black side strips
+PASS 10-Portrait-960x2658 authored cyan hub style preserved
+PASS 10-Portrait-960x2658 pointer Shop
+PASS 10-LandscapeLeft-2658x960 shop fits safe area
+PASS 10-LandscapeLeft-2658x960 shop uniform scale
+PASS 10-LandscapeLeft-2658x960 complete table fits stage
+PASS 10-LandscapeLeft-2658x960 room uses nonstretch ceiling extension
+PASS 10-LandscapeLeft-2658x960 all rock/artifact names and descriptions fit 
+PASS 10-LandscapeLeft-2658x960 pointer Close Shop
+PASS 10-LandscapeLeft-2658x960 workshop fits safe area
+PASS 10-LandscapeLeft-2658x960 workshop ceiling keeps texel scale
+PASS 10-LandscapeLeft-2658x960 workshop labels fit 
+PASS 10-LandscapeLeft-2658x960 hub console fills width without black side strips
+PASS 10-LandscapeLeft-2658x960 authored cyan hub style preserved
+PASS 10-LandscapeLeft-2658x960 pointer Shop
+PASS Real wallet/save unchanged
+RESULT: 138 passed, 0 failed

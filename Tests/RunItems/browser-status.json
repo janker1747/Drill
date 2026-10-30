@@ -1,0 +1,12 @@
+{
+  "elapsedSeconds": 316.926,
+  "logs": [
+    "Input Manager initialize...\n",
+    "Input System initialize...\n",
+    "The referenced script on this Behaviour (Game Object 'Main Camera') is missing!\n",
+    "UnloadTime: 0.230000 ms\n",
+    "Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.",
+    "Audio context resumed after 0.974 seconds."
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,1 @@
+PASS: alpha and full-width floor update changes only Rock Shop scene objects.

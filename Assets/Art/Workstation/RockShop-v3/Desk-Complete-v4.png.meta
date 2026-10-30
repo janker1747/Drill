@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: e20954d8a9590a44fa774b1e2e046937
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7456824078023345725
+    second: Desk-Complete-v4_0
+  - first:
+      213: 433975786236620620
+    second: Desk-Complete-v4_1
+  - first:
+      213: -283880938704588983
+    second: Desk-Complete-v4_2
+  - first:
+      213: 7585876184427779374
+    second: Desk-Complete-v4_3
+  - first:
+      213: 4393723387968146842
+    second: Desk-Complete-v4_4
+  - first:
+      213: 6947656728388407807
+    second: Desk-Complete-v4_5
+  - first:
+      213: -7669440884266552304
+    second: Desk-Complete-v4_6
+  - first:
+      213: -5363706905754009257
+    second: Desk-Complete-v4_7
+  - first:
+      213: 4057944610886293028
+    second: Desk-Complete-v4_8
+  - first:
+      213: -3747492075440431729
+    second: Desk-Complete-v4_9
+  - first:
+      213: 3707054504919395260
+    second: Desk-Complete-v4_10
+  - first:
+      213: -311690431353779618
+    second: Desk-Complete-v4_11
+  - first:
+      213: -9060727399699059249
+    second: Desk-Complete-v4_12
+  - first:
+      213: -2135533034155735537
+    second: Desk-Complete-v4_13
+  - first:
+      213: 3036490359485871501
+    second: Desk-Complete-v4_14
+  - first:
+      213: -2037357671584010266
+    second: Desk-Complete-v4_15
+  - first:
+      213: 4397695226224798026
+    second: Desk-Complete-v4_16
+  - first:
+      213: 1680543535551293788
+    second: Desk-Complete-v4_17
+  - first:
+      213: -8664538016579418955
+    second: Desk-Complete-v4_18
+  - first:
+      213: -604272711283047651
+    second: Desk-Complete-v4_19
+  - first:
+      213: 3265009073682397596
+    second: Desk-Complete-v4_20
+  - first:
+      213: 1615471410512271249
+    second: Desk-Complete-v4_21
+  - first:
+      213: 2788217711143536559
+    second: Desk-Complete-v4_22
+  - first:
+      213: 1606110121688594145
+    second: Desk-Complete-v4_23
+  - first:
+      213: 1590907779147618121
+    second: Desk-Complete-v4_24
+  - first:
+      213: 3135824784606425337
+    second: Desk-Complete-v4_25
+  - first:
+      213: 1669184981889014101
+    second: Desk-Complete-v4_26
+  - first:
+      213: 1519988637686855924
+    second: Desk-Complete-v4_27
+  - first:
+      213: -120070795293830249
+    second: Desk-Complete-v4_28
+  - first:
+      213: 1919742488426205971
+    second: Desk-Complete-v4_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Desk-Complete-v4_0
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 911
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d364923bdf5fb7760800000000000000
+      internalID: 7456824078023345725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_1
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 923
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f21c3adaac50600800000000000000
+      internalID: 433975786236620620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 897
+        width: 90
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f22025ac37f0cf0800000000000000
+      internalID: -283880938704588983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_3
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 887
+        width: 42
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25d9e2b232764960800000000000000
+      internalID: 7585876184427779374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_4
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 911
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9dca257424a9fc30800000000000000
+      internalID: 4393723387968146842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_5
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 899
+        width: 59
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff191f4fbf80b6060800000000000000
+      internalID: 6947656728388407807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_6
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 911
+        width: 27
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0143f63762ca09590800000000000000
+      internalID: -7669440884266552304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_7
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 901
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7510933ccf84095b0800000000000000
+      internalID: -5363706905754009257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_8
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 915
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426961aaf17b05830800000000000000
+      internalID: 4057944610886293028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_9
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 911
+        width: 104
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d18ccffcb3efbc0800000000000000
+      internalID: -3747492075440431729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1636
+        height: 916
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb6bb07e6a127330800000000000000
+      internalID: 3707054504919395260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_11
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 889
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a054f3437acabf0800000000000000
+      internalID: -311690431353779618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_12
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 899
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcde94e8f64d14280800000000000000
+      internalID: -9060727399699059249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_13
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 912
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06090d15001d52e0800000000000000
+      internalID: -2135533034155735537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_14
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 905
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85bd09d4e7c32a20800000000000000
+      internalID: 3036490359485871501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_15
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 895
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef61d8fdf9d9b3e0800000000000000
+      internalID: -2037357671584010266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_16
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 899
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a496f8d1280c70d30800000000000000
+      internalID: 4397695226224798026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_17
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 895
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c592d12117d725710800000000000000
+      internalID: 1680543535551293788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_18
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 901
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b48ae2a49061c780800000000000000
+      internalID: -8664538016579418955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_19
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 891
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d130380bb213d97f0800000000000000
+      internalID: -604272711283047651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_20
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 885
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9934492474af4d20800000000000000
+      internalID: 3265009073682397596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_21
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 853
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197126050be4b6610800000000000000
+      internalID: 1615471410512271249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 377
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7c9255c3db1b620800000000000000
+      internalID: 2788217711143536559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_23
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 81
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e6786965ac0a4610800000000000000
+      internalID: 1606110121688594145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_24
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 64
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947df76323a041610800000000000000
+      internalID: 1590907779147618121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_25
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 65
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0f45cf600b48b20800000000000000
+      internalID: 3135824784606425337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_26
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 38
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55959e5b5e22a2710800000000000000
+      internalID: 1669184981889014101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_27
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 23
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f874fbdc95181510800000000000000
+      internalID: 1519988637686855924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_28
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793dc927f3c655ef0800000000000000
+      internalID: -120070795293830249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk-Complete-v4_29
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 21
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3135eda3f9b44aa10800000000000000
+      internalID: 1919742488426205971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Desk-Complete-v4_0: 7456824078023345725
+      Desk-Complete-v4_1: 433975786236620620
+      Desk-Complete-v4_10: 3707054504919395260
+      Desk-Complete-v4_11: -311690431353779618
+      Desk-Complete-v4_12: -9060727399699059249
+      Desk-Complete-v4_13: -2135533034155735537
+      Desk-Complete-v4_14: 3036490359485871501
+      Desk-Complete-v4_15: -2037357671584010266
+      Desk-Complete-v4_16: 4397695226224798026
+      Desk-Complete-v4_17: 1680543535551293788
+      Desk-Complete-v4_18: -8664538016579418955
+      Desk-Complete-v4_19: -604272711283047651
+      Desk-Complete-v4_2: -283880938704588983
+      Desk-Complete-v4_20: 3265009073682397596
+      Desk-Complete-v4_21: 1615471410512271249
+      Desk-Complete-v4_22: 2788217711143536559
+      Desk-Complete-v4_23: 1606110121688594145
+      Desk-Complete-v4_24: 1590907779147618121
+      Desk-Complete-v4_25: 3135824784606425337
+      Desk-Complete-v4_26: 1669184981889014101
+      Desk-Complete-v4_27: 1519988637686855924
+      Desk-Complete-v4_28: -120070795293830249
+      Desk-Complete-v4_29: 1919742488426205971
+      Desk-Complete-v4_3: 7585876184427779374
+      Desk-Complete-v4_4: 4393723387968146842
+      Desk-Complete-v4_5: 6947656728388407807
+      Desk-Complete-v4_6: -7669440884266552304
+      Desk-Complete-v4_7: -5363706905754009257
+      Desk-Complete-v4_8: 4057944610886293028
+      Desk-Complete-v4_9: -3747492075440431729
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

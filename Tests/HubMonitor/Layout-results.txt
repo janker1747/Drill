@@ -1,0 +1,109 @@
+PASS monitor-320x568 content stays inside the safe area
+PASS monitor-320x568 uses uniform scaling
+PASS monitor-320x568 labels fit
+PASS monitor-320x568 completely covers the underlying stone grid
+PASS monitor-320x568 all eight slots and icons retain square proportions
+PASS monitor-320x568 section labels clear the rock slots and statistics
+PASS monitor-320x568 key controls do not overlap
+PASS monitor-320x568 pilot and badge clear the menu and screen insets
+PASS monitor-320x568 monitor preserves sliced corners and fills the screen
+PASS monitor-320x568 monitor and its content fit the safe area
+PASS monitor-320x568 controls stay inside the monitor bezel
+PASS monitor-320x568 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-540x960 content stays inside the safe area
+PASS monitor-540x960 uses uniform scaling
+PASS monitor-540x960 labels fit
+PASS monitor-540x960 completely covers the underlying stone grid
+PASS monitor-540x960 all eight slots and icons retain square proportions
+PASS monitor-540x960 section labels clear the rock slots and statistics
+PASS monitor-540x960 key controls do not overlap
+PASS monitor-540x960 pilot and badge clear the menu and screen insets
+PASS monitor-540x960 monitor preserves sliced corners and fills the screen
+PASS monitor-540x960 monitor and its content fit the safe area
+PASS monitor-540x960 controls stay inside the monitor bezel
+PASS monitor-540x960 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-768x1024 content stays inside the safe area
+PASS monitor-768x1024 uses uniform scaling
+PASS monitor-768x1024 labels fit
+PASS monitor-768x1024 completely covers the underlying stone grid
+PASS monitor-768x1024 all eight slots and icons retain square proportions
+PASS monitor-768x1024 section labels clear the rock slots and statistics
+PASS monitor-768x1024 key controls do not overlap
+PASS monitor-768x1024 pilot and badge clear the menu and screen insets
+PASS monitor-768x1024 monitor preserves sliced corners and fills the screen
+PASS monitor-768x1024 monitor and its content fit the safe area
+PASS monitor-768x1024 controls stay inside the monitor bezel
+PASS monitor-768x1024 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-1024x768 content stays inside the safe area
+PASS monitor-1024x768 uses uniform scaling
+PASS monitor-1024x768 labels fit
+PASS monitor-1024x768 completely covers the underlying stone grid
+PASS monitor-1024x768 all eight slots and icons retain square proportions
+PASS monitor-1024x768 section labels clear the rock slots and statistics
+PASS monitor-1024x768 key controls do not overlap
+PASS monitor-1024x768 pilot and badge clear the menu and screen insets
+PASS monitor-1024x768 monitor preserves sliced corners and fills the screen
+PASS monitor-1024x768 monitor and its content fit the safe area
+PASS monitor-1024x768 controls stay inside the monitor bezel
+PASS monitor-1024x768 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-1280x720 content stays inside the safe area
+PASS monitor-1280x720 uses uniform scaling
+PASS monitor-1280x720 labels fit
+PASS monitor-1280x720 completely covers the underlying stone grid
+PASS monitor-1280x720 all eight slots and icons retain square proportions
+PASS monitor-1280x720 section labels clear the rock slots and statistics
+PASS monitor-1280x720 key controls do not overlap
+PASS monitor-1280x720 pilot and badge clear the menu and screen insets
+PASS monitor-1280x720 monitor preserves sliced corners and fills the screen
+PASS monitor-1280x720 monitor and its content fit the safe area
+PASS monitor-1280x720 controls stay inside the monitor bezel
+PASS monitor-1280x720 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-2560x1080 content stays inside the safe area
+PASS monitor-2560x1080 uses uniform scaling
+PASS monitor-2560x1080 labels fit
+PASS monitor-2560x1080 completely covers the underlying stone grid
+PASS monitor-2560x1080 all eight slots and icons retain square proportions
+PASS monitor-2560x1080 section labels clear the rock slots and statistics
+PASS monitor-2560x1080 key controls do not overlap
+PASS monitor-2560x1080 pilot and badge clear the menu and screen insets
+PASS monitor-2560x1080 monitor preserves sliced corners and fills the screen
+PASS monitor-2560x1080 monitor and its content fit the safe area
+PASS monitor-2560x1080 controls stay inside the monitor bezel
+PASS monitor-2560x1080 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-640x360 content stays inside the safe area
+PASS monitor-640x360 uses uniform scaling
+PASS monitor-640x360 labels fit
+PASS monitor-640x360 completely covers the underlying stone grid
+PASS monitor-640x360 all eight slots and icons retain square proportions
+PASS monitor-640x360 section labels clear the rock slots and statistics
+PASS monitor-640x360 key controls do not overlap
+PASS monitor-640x360 pilot and badge clear the menu and screen insets
+PASS monitor-640x360 monitor preserves sliced corners and fills the screen
+PASS monitor-640x360 monitor and its content fit the safe area
+PASS monitor-640x360 controls stay inside the monitor bezel
+PASS monitor-640x360 contoured upper shoulders retain their shape inside the safe area
+PASS monitor-notch-portrait content stays inside the safe area
+PASS monitor-notch-portrait uses uniform scaling
+PASS monitor-notch-portrait labels fit
+PASS monitor-notch-portrait completely covers the underlying stone grid
+PASS monitor-notch-portrait all eight slots and icons retain square proportions
+PASS monitor-notch-portrait section labels clear the rock slots and statistics
+PASS monitor-notch-portrait key controls do not overlap
+PASS monitor-notch-portrait pilot and badge clear the menu and screen insets
+PASS monitor-notch-portrait monitor preserves sliced corners and fills the screen
+PASS monitor-notch-portrait monitor and its content fit the safe area
+PASS monitor-notch-portrait controls stay inside the monitor bezel
+PASS monitor-notch-portrait contoured upper shoulders retain their shape inside the safe area
+PASS monitor-notch-landscape content stays inside the safe area
+PASS monitor-notch-landscape uses uniform scaling
+PASS monitor-notch-landscape labels fit
+PASS monitor-notch-landscape completely covers the underlying stone grid
+PASS monitor-notch-landscape all eight slots and icons retain square proportions
+PASS monitor-notch-landscape section labels clear the rock slots and statistics
+PASS monitor-notch-landscape key controls do not overlap
+PASS monitor-notch-landscape pilot and badge clear the menu and screen insets
+PASS monitor-notch-landscape monitor preserves sliced corners and fills the screen
+PASS monitor-notch-landscape monitor and its content fit the safe area
+PASS monitor-notch-landscape controls stay inside the monitor bezel
+PASS monitor-notch-landscape contoured upper shoulders retain their shape inside the safe area
+RESULT: 108/108 passed

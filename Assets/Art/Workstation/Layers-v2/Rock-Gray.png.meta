@@ -1,0 +1,1326 @@
+fileFormatVersion: 2
+guid: 0c82ccc5cfe6bbe4bad051f2ea721721
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7666643467143343781
+    second: Rock-Gray_0
+  - first:
+      213: 3019472572466216339
+    second: Rock-Gray_1
+  - first:
+      213: 4610492419851709986
+    second: Rock-Gray_2
+  - first:
+      213: 2956419996809030072
+    second: Rock-Gray_3
+  - first:
+      213: 1836795638366236084
+    second: Rock-Gray_4
+  - first:
+      213: 5551802862251763643
+    second: Rock-Gray_5
+  - first:
+      213: 7690240740294618162
+    second: Rock-Gray_6
+  - first:
+      213: 7258211826103939320
+    second: Rock-Gray_7
+  - first:
+      213: 3546073809917098152
+    second: Rock-Gray_8
+  - first:
+      213: 6738253706326772790
+    second: Rock-Gray_9
+  - first:
+      213: -7381702603065987555
+    second: Rock-Gray_10
+  - first:
+      213: 8267322164050796741
+    second: Rock-Gray_11
+  - first:
+      213: 7366112018004836415
+    second: Rock-Gray_12
+  - first:
+      213: 8245111581906519567
+    second: Rock-Gray_13
+  - first:
+      213: 2364556846158792701
+    second: Rock-Gray_14
+  - first:
+      213: -2970497264592080949
+    second: Rock-Gray_15
+  - first:
+      213: -5170257498545972483
+    second: Rock-Gray_16
+  - first:
+      213: -4961249573548535384
+    second: Rock-Gray_17
+  - first:
+      213: -8314103898711122721
+    second: Rock-Gray_18
+  - first:
+      213: 6821757938869851448
+    second: Rock-Gray_19
+  - first:
+      213: 2883323620006997312
+    second: Rock-Gray_20
+  - first:
+      213: 7727685755920033096
+    second: Rock-Gray_21
+  - first:
+      213: 7245467782238723734
+    second: Rock-Gray_22
+  - first:
+      213: 2893540801342134978
+    second: Rock-Gray_23
+  - first:
+      213: 7932246216402523458
+    second: Rock-Gray_24
+  - first:
+      213: -7353760108638213410
+    second: Rock-Gray_25
+  - first:
+      213: -631984496474200018
+    second: Rock-Gray_26
+  - first:
+      213: -7829865796539193773
+    second: Rock-Gray_27
+  - first:
+      213: 2475033516936596939
+    second: Rock-Gray_28
+  - first:
+      213: -249403416256090348
+    second: Rock-Gray_29
+  - first:
+      213: 8166976374661864457
+    second: Rock-Gray_30
+  - first:
+      213: -5566953060246539320
+    second: Rock-Gray_31
+  - first:
+      213: -8560979736942797439
+    second: Rock-Gray_32
+  - first:
+      213: 1318689516005225207
+    second: Rock-Gray_33
+  - first:
+      213: 6416859305535973530
+    second: Rock-Gray_34
+  - first:
+      213: 6303839265293736556
+    second: Rock-Gray_35
+  - first:
+      213: -1273788006585785248
+    second: Rock-Gray_36
+  - first:
+      213: -6811823692441589694
+    second: Rock-Gray_37
+  - first:
+      213: -9104836978533465199
+    second: Rock-Gray_38
+  - first:
+      213: 7198346889077681738
+    second: Rock-Gray_39
+  - first:
+      213: -4076943364898397822
+    second: Rock-Gray_40
+  - first:
+      213: 3505509217233697731
+    second: Rock-Gray_41
+  - first:
+      213: 3061832852795246682
+    second: Rock-Gray_42
+  - first:
+      213: 8129055361470850143
+    second: Rock-Gray_43
+  - first:
+      213: 3818021311834552790
+    second: Rock-Gray_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rock-Gray_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1239
+        height: 1174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aee5ae1d93656a60800000000000000
+      internalID: 7666643467143343781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1171
+        width: 231
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d32ea8e4257e920800000000000000
+      internalID: 3019472572466216339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_2
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 1134
+        width: 57
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e64ecad62cbff30800000000000000
+      internalID: 4610492419851709986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_3
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1084
+        width: 206
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9e9a4c250570920800000000000000
+      internalID: 2956419996809030072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_4
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1098
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd6ecdb6eb9d7910800000000000000
+      internalID: 1836795638366236084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_5
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 1048
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7638bd947fb0d40800000000000000
+      internalID: 5551802862251763643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_6
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 694
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c6f7a653939ba60800000000000000
+      internalID: 7690240740294618162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_7
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 571
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0f67f33395ab460800000000000000
+      internalID: 7258211826103939320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_8
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 210
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8bc6b975f263130800000000000000
+      internalID: 3546073809917098152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_9
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 174
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c011c8b06138d50800000000000000
+      internalID: 6738253706326772790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_10
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 144
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1eecaaa79cee8990800000000000000
+      internalID: -7381702603065987555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 102
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c026ffb4bd6bb270800000000000000
+      internalID: 8267322164050796741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_12
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 87
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f300ae06adfa93660800000000000000
+      internalID: 7366112018004836415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_13
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 85
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f064ffc9c458c6270800000000000000
+      internalID: 8245111581906519567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_14
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 95
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df743827ce790d020800000000000000
+      internalID: 2364556846158792701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_15
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 79
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf28b9e97ca6c6d0800000000000000
+      internalID: -2970497264592080949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_16
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa1ed1c23e8f38b0800000000000000
+      internalID: -5170257498545972483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_17
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 45
+        width: 73
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1d4967cc9162bb0800000000000000
+      internalID: -4961249573548535384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_18
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 85
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc12abdd8e5e9c80800000000000000
+      internalID: -8314103898711122721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_19
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 37
+        width: 86
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 835d902c3b0cbae50800000000000000
+      internalID: 6821757938869851448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_20
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 77
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04da20f4e8f930820800000000000000
+      internalID: 2883323620006997312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_21
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 57
+        width: 69
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845a57180414e3b60800000000000000
+      internalID: 7727685755920033096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_22
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 77
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e50ef4f821d8460800000000000000
+      internalID: 7245467782238723734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_23
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 89
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cad817370ce72820800000000000000
+      internalID: 2893540801342134978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_24
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 69
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245db9f28eff41e60800000000000000
+      internalID: 7932246216402523458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_25
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 55
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda6e21a42232f990800000000000000
+      internalID: -7353760108638213410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_26
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 62
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28e918e27dba37f0800000000000000
+      internalID: -631984496474200018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_27
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 69
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356ec4eda8ab65390800000000000000
+      internalID: -7829865796539193773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_28
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 41
+        width: 96
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd0130ded5195220800000000000000
+      internalID: 2475033516936596939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_29
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 62
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f69401ae0f98cf0800000000000000
+      internalID: -249403416256090348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_30
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 55
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c5ab40ebde65170800000000000000
+      internalID: 8166976374661864457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_31
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 49
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c33bbacfa53eb2b0800000000000000
+      internalID: -5566953060246539320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_32
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 47
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d153a894a413980800000000000000
+      internalID: -8560979736942797439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 50
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2f58ac02dec4210800000000000000
+      internalID: 1318689516005225207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_34
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98a1285a834d0950800000000000000
+      internalID: 6416859305535973530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_35
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 14
+        width: 37
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a1ef0a96cbb7750800000000000000
+      internalID: 6303839265293736556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_36
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 49
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0642d4c8e88925ee0800000000000000
+      internalID: -1273788006585785248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_37
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 31
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248ed6b317a8771a0800000000000000
+      internalID: -6811823692441589694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_38
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 15
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1930cace10f15a180800000000000000
+      internalID: -9104836978533465199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_39
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 31
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e638d6b5aa5e360800000000000000
+      internalID: 7198346889077681738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_40
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 33
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28168d53c99cb67c0800000000000000
+      internalID: -4076943364898397822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_41
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 17
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb72126f0216a030800000000000000
+      internalID: 3505509217233697731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_42
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 11
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a584b70e1c0dd7a20800000000000000
+      internalID: 3061832852795246682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_43
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 13
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5464fb18c430d070800000000000000
+      internalID: 8129055361470850143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock-Gray_44
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 2
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9f4c487265cf430800000000000000
+      internalID: 3818021311834552790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rock-Gray_0: 7666643467143343781
+      Rock-Gray_1: 3019472572466216339
+      Rock-Gray_10: -7381702603065987555
+      Rock-Gray_11: 8267322164050796741
+      Rock-Gray_12: 7366112018004836415
+      Rock-Gray_13: 8245111581906519567
+      Rock-Gray_14: 2364556846158792701
+      Rock-Gray_15: -2970497264592080949
+      Rock-Gray_16: -5170257498545972483
+      Rock-Gray_17: -4961249573548535384
+      Rock-Gray_18: -8314103898711122721
+      Rock-Gray_19: 6821757938869851448
+      Rock-Gray_2: 4610492419851709986
+      Rock-Gray_20: 2883323620006997312
+      Rock-Gray_21: 7727685755920033096
+      Rock-Gray_22: 7245467782238723734
+      Rock-Gray_23: 2893540801342134978
+      Rock-Gray_24: 7932246216402523458
+      Rock-Gray_25: -7353760108638213410
+      Rock-Gray_26: -631984496474200018
+      Rock-Gray_27: -7829865796539193773
+      Rock-Gray_28: 2475033516936596939
+      Rock-Gray_29: -249403416256090348
+      Rock-Gray_3: 2956419996809030072
+      Rock-Gray_30: 8166976374661864457
+      Rock-Gray_31: -5566953060246539320
+      Rock-Gray_32: -8560979736942797439
+      Rock-Gray_33: 1318689516005225207
+      Rock-Gray_34: 6416859305535973530
+      Rock-Gray_35: 6303839265293736556
+      Rock-Gray_36: -1273788006585785248
+      Rock-Gray_37: -6811823692441589694
+      Rock-Gray_38: -9104836978533465199
+      Rock-Gray_39: 7198346889077681738
+      Rock-Gray_4: 1836795638366236084
+      Rock-Gray_40: -4076943364898397822
+      Rock-Gray_41: 3505509217233697731
+      Rock-Gray_42: 3061832852795246682
+      Rock-Gray_43: 8129055361470850143
+      Rock-Gray_44: 3818021311834552790
+      Rock-Gray_5: 5551802862251763643
+      Rock-Gray_6: 7690240740294618162
+      Rock-Gray_7: 7258211826103939320
+      Rock-Gray_8: 3546073809917098152
+      Rock-Gray_9: 6738253706326772790
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

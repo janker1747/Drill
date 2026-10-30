@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26e4a47f1f44aef9a7f5013f7d64101, type: 3}
+  m_Name: XP Rock Type
+  m_EditorClassIdentifier: 
+  typeId: 2
+  prefab: {fileID: 861100001, guid: cecff23f9ab3b3240a04aecf066bc629, type: 3}
+  spawnWeight: 0.18
+  minimumDepth: 1
+  maximumDepth: 0
+  kind: 0
+  maxHealth: 1
+  dashDirection: 0
+  destructionFragments:
+  - {fileID: -7306965387248081603, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 4043662246053350996, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 8884759681286993658, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  displayName: "\u041E\u043F\u044B\u0442\u043D\u044F\u043A"
+  coinValue: 3
+  unlockPrice: 0
+  unlockedByDefault: 1
+  enabledByDefault: 1
+  purchasable: 0
+  rockSprites:
+  - {fileID: -672798647533656141, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 2615011106827374294, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: -9105338259212363637, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  crusherFragments:
+  - {fileID: -7306965387248081603, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 4043662246053350996, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  - {fileID: 8884759681286993658, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  researchSignature: "\u041E\u043F\u044B\u0442\u043D\u044F\u043A"
+  scanLabel: "\u041E\u043F\u044B\u0442\u043D\u044F\u043A"
+  effect: 0
+  effectDescription: "\u0414\u0430\u0451\u0442 1 \u0431\u0430\u0437\u043E\u0432\u043E\u0433\u043E
+    \u043E\u043F\u044B\u0442\u0430. \u0414\u043E\u0441\u0442\u0443\u043F\u0435\u043D
+    \u0441 \u043F\u0435\u0440\u0432\u043E\u0433\u043E \u0437\u0430\u0431\u0435\u0433\u0430."
+  baseExperience: 1
+  useDefinitionExperience: 1
+  effectsSetupVersion: 1

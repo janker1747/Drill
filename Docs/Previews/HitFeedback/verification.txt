@@ -1,0 +1,30 @@
+PASS Normal gameplay draws no flash overlays
+PASS Healing, zero and negative damage do not trigger feedback
+PASS Shield absorption does not fake health damage or slowdown
+PASS Invulnerability does not trigger feedback
+PASS An accepted health hit triggers one full white flash on all five vehicle parts
+PASS Hit immediately slows time to 25 percent
+PASS The hit frame remains completely white before fading, including at low FPS
+PASS Rendered player center is white, not just a brighter tint
+PASS Rendered flash respects sprite transparency instead of drawing rectangles
+PASS Flash and slow motion ease out using real time
+PASS White flash finishes after 75ms
+PASS Slow motion restores normal speed after 150ms
+PASS Final rendered appearance exactly matches the pre-hit image
+PASS Original sprite materials and colors never change
+PASS Feedback never moves or rotates the gameplay root
+PASS Flash follows changing animation sprites
+PASS A hidden body part cannot become visible through its overlay
+PASS Item choice immediately cancels the slowdown and pauses
+PASS Nested focus pause remains active after closing item choice
+PASS Closing all pauses restores full speed, not a captured slowed rate
+PASS A non-default original time scale is restored correctly
+PASS Repeated pulses cannot extend or stack the slowdown
+PASS An external pause is never accidentally released by the effect
+PASS Disabling feedback clears both effects without leaving white sprites or slow time
+PASS Re-enabling creates no duplicate hit subscriptions
+PASS 10000 active flash updates allocate 0 managed bytes
+PASS Fatal damage still flashes but does not delay death with slow motion
+PASS A fatal hit cannot leave the sprite permanently white
+PASS Live health and player save remain unchanged
+RESULT: 29 passed, 0 failed

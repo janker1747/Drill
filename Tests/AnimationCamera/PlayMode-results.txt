@@ -1,0 +1,33 @@
+PASS Original sheet sprites import with their preserved IDs
+PASS WheelAnimation/RightWheelRide uses all original sprite frames
+PASS WheelAnimation/RightWheelRide loops at 24 FPS
+PASS WheelAnimation/LeftWheelRide uses all original sprite frames
+PASS WheelAnimation/LeftWheelRide loops at 24 FPS
+PASS DrillAnimation/Drilling uses all original sprite frames
+PASS DrillAnimation/Drilling loops at 24 FPS
+PASS All parts start in idle
+PASS Idle sprites remain still instead of playing a ride cycle on startup
+PASS Manual step starts
+PASS Movement immediately starts both tracks without drilling empty space
+PASS Both tracks actually change sprite during movement
+PASS Short steps retain a brief visible animation coast
+PASS Tracks return to static idle after coasting
+PASS Nonlethal hit is recognized as drilling
+PASS Rock impact immediately starts drill animation
+PASS Drill actually changes through the six sheet frames
+PASS Dash boosts track playback speed
+PASS Drill returns to idle after rebound and coast
+PASS Death immediately stops all animation parameters
+PASS Camera defaults use softer damping and a bounded catch-up speed
+PASS At 30 FPS camera catches up within speed cap and without overshoot
+PASS At 60 FPS camera catches up within speed cap and without overshoot
+PASS At 120 FPS camera catches up within speed cap and without overshoot
+PASS Camera response stays consistent across 30/60/120 FPS
+PASS Upward player movement preserves the downward-only camera rule
+PASS Following preserves camera Z
+PASS Zero delta time leaves camera still
+PASS A large dash displacement cannot snap the camera
+PASS Two-way follow option still works
+PASS DrillGame scene connects the animation component to its actual child animators
+PASS DrillGame camera uses the new settings
+RESULT: 32/32 passed

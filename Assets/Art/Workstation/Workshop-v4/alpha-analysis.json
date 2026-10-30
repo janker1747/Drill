@@ -1,0 +1,122 @@
+{
+  "Drill-Stand": {
+    "size": [
+      1512,
+      1040
+    ],
+    "alpha_zero": 528400,
+    "alpha_full": 536,
+    "bounds": [
+      22,
+      18,
+      1493,
+      1031
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "Jacket": {
+    "size": [
+      1774,
+      887
+    ],
+    "alpha_zero": 739504,
+    "alpha_full": 668,
+    "bounds": [
+      52,
+      74,
+      1728,
+      798
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "Lamp": {
+    "size": [
+      1200,
+      1310
+    ],
+    "alpha_zero": 1326217,
+    "alpha_full": 489,
+    "bounds": [
+      152,
+      120,
+      1072,
+      1202
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "Mechanic": {
+    "size": [
+      1166,
+      1349
+    ],
+    "alpha_zero": 942754,
+    "alpha_full": 1253,
+    "bounds": [
+      84,
+      2,
+      1049,
+      1330
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "Room": {
+    "size": [
+      941,
+      1672
+    ],
+    "alpha_zero": 0,
+    "alpha_full": 1573352,
+    "bounds": [
+      0,
+      0,
+      941,
+      1672
+    ],
+    "corners": [
+      255,
+      255,
+      255,
+      255
+    ]
+  },
+  "Toolbox": {
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha_zero": 749612,
+    "alpha_full": 0,
+    "bounds": [
+      64,
+      68,
+      1505,
+      975
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

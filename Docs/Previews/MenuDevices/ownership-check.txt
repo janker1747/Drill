@@ -1,0 +1,4 @@
+PASS empty profile: no rock cards; empty-state message visible
+PASS researching a rock updates the open window immediately
+PASS researched rock includes its effect description
+PASS real wallet unchanged

@@ -1,0 +1,52 @@
+PASS Charger keeps permanent rock/effect IDs and has the new display name
+PASS Pursuer rocks 8 and 19 can be researched
+PASS First Charger starts a six-second one-coin combo
+PASS Second Charger increases reward to three and refreshes, rather than adding, six seconds
+PASS Three Chargers yield six coins
+PASS Four Chargers yield ten coins
+PASS Ordinary rocks, Stabilizer, copied effects and secondary destruction cannot extend the combo
+PASS HUD shows combo reward and shield timer with all other buffs without clipping
+PASS Only the separate speed stone changes movement speed
+PASS Combo collection neither saves nor pays before expiration
+PASS Expiration deposits ten coins as a run bonus, without the five-coin rock limit
+PASS Expired combo cannot pay twice
+PASS A new series starts from zero after cash-out
+PASS Shield lasts for six game seconds
+PASS Shield stone refreshes the clock without exceeding the one-hit cap
+PASS Expired shield removes all stored protection
+PASS Buffer of Protection remains eligible with shield rocks selected
+PASS Buffer of Protection caps shield storage at two hits
+PASS Absorbing damage consumes a charge without refreshing its timer
+PASS The remaining buffered charge also expires on the shared timer
+PASS Green Catalyst remains eligible for a selected speed stone
+PASS Duration modifiers and Stabilizer leave combo/shield at six seconds while extending ordinary speed
+PASS Shield overflow and effect-copy artifacts remain eligible
+PASS A full shield still grants overflow experience and refreshes its timer
+PASS Gray-rock copying can repeat a shield but cannot repeat or refresh Charger combo
+PASS Real destruction pipeline includes four stone values plus the ten-coin combo exactly once
+PASS Large combo reward arithmetic does not overflow
+PASS Scream does not bank a stun before the pursuer activates
+PASS Krikvartz immediately stops the active pursuer for one second
+PASS Stopping freezes a pending dash without losing the target cell
+PASS Stopped Katok immediately freezes its drive and beacon animations
+PASS A mid-dash stop preserves exact movement progress
+PASS After the stop the same dash resumes, without teleportation or lost path
+PASS A one-second scream never shortens or adds to a longer stop
+PASS A stopped pursuer cannot damage an overlapping player
+PASS Contact damage resumes only after the stop ends
+PASS Luzhnyak creates a hazard instead of stopping the enemy remotely
+PASS Entering a puddle cell stops Katok for three seconds and disarms that puddle
+PASS Standing in or revisiting the same spent puddle cannot stop the enemy forever
+PASS Unused puddles expire after ten seconds
+PASS A hundred puddles reuse exactly sixteen logical/visual slots
+PASS A long retreat frame cannot skip an intervening puddle
+PASS Retreat resumes to its original destination after a puddle stop
+PASS Offscreen status timers expire without enabling offscreen animation
+PASS Zero game time freezes combos, shields and enemy stops
+PASS 10000 active effect-timer updates allocate 0 managed bytes
+PASS Death settles an unfinished combo once, listener order effectsFirst=False
+PASS Final combo coins and owned research survive reloading
+PASS Death settles an unfinished combo once, listener order effectsFirst=True
+PASS Final combo coins and owned research survive reloading
+PASS Real save, wallet, health and pursuer position remain unchanged
+RESULT: 51 passed, 0 failed

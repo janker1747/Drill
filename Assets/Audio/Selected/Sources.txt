@@ -1,0 +1,30 @@
+Sources from user-provided packs; keep licensing records separately.
+Step1 = 400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_1.wav
+Step2 = 400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_2.wav
+Step3 = 400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_3.wav
+Step4 = 400 Sounds Pack/Footsteps/digital/digital_footstep_gravel_4.wav
+Dig1 = 400 Sounds Pack/Items/shovel_dig.wav
+Dig2 = 400 Sounds Pack/Materials/stone_push_short.wav
+Impact1 = 400 Sounds Pack/Weapons/harsh_thud.wav
+Impact2 = 400 Sounds Pack/Materials/metal_blunt_tap.wav
+Explosion1 = 400 Sounds Pack/Retro/explosion_quick.wav
+Explosion2 = 400 Sounds Pack/Retro/explosion_small.wav
+Boost = 400 Sounds Pack/Other/whoosh_1.wav
+Boost2 = 400 Sounds Pack/Other/whoosh_2.wav
+Hit = 400 Sounds Pack/Retro/hurt.wav
+Warning = 400 Sounds Pack/UI/synth_warning.wav
+LowHealth = 400 Sounds Pack/Musical Effects/8_bit_negative_quick.wav
+Click1 = 400 Sounds Pack/UI/select_1.wav
+Click2 = 400 Sounds Pack/UI/select_2.wav
+Click3 = 400 Sounds Pack/UI/select_3.wav
+Level = 400 Sounds Pack/Musical Effects/8_bit_chime_positive.wav
+Power = 400 Sounds Pack/Retro/power_up.wav
+Shield = 400 Sounds Pack/Materials/glass_ping_small.wav
+Machine1 = 400 Sounds Pack/Machines/hydraulic_down.wav
+Machine2 = 400 Sounds Pack/Machines/hydraulic_up.wav
+Ambient = 400 Sounds Pack/Environment/ambient_wind.wav
+JetCharge = !Ultimate NY Drill Kit / FX / Riser / Riser - Fast.wav
+Death = 400 Sounds Pack/Retro/lose.wav
+`nRun music: Black Diamond - Joth; CC0; https://opengameart.org/content/black-diamond
+
+Item choice music: Empacotatron (menu variation) - Fupi; CC0; https://opengameart.org/content/empacotatron

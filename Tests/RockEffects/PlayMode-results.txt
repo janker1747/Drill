@@ -1,0 +1,51 @@
+PASS Stable catalog retains all 21 IDs
+PASS Starting rocks have approved names and strong rock keeps 5 HP
+PASS Old profiles receive free enabled starting rocks without spending coins
+PASS Default-pool migration retains artifacts and purchased upgrades
+PASS Required experience stone cannot be disabled
+PASS Required rocks remain enabled after reloading a migrated profile
+PASS Pursuer stones stay deferred while clay is a required two-hit stone
+PASS Every new family has a native prefab and three original destruction pieces
+PASS Hodolite restores exactly one move
+PASS Charge does not overfill capacity
+PASS Speedforce collects two charges without accelerating
+PASS Third charge activates the configured maximum for 60 seconds
+PASS Speedforce expiration restores normal movement speed
+PASS Gran Nitro boosts movement by 30 percent
+PASS Repeated speed stones refresh rather than multiply the boost
+PASS Temporary speed restores automatically
+PASS Dash panels never slow down active speedforce
+PASS Meteor stores a one-hit charge without altering permanent damage
+PASS Meteor damage is exactly ten for one attack
+PASS Moving through empty cells preserves meteor damage
+PASS Actual movement can attack a strong stone
+PASS Actual impact spends the 10-damage charge and restores base damage
+PASS Clay survives an arbitrarily strong first hit and gives no loot
+PASS Clay breaks on its second positive hit exactly once
+PASS Zero and negative damage do not count as clay hits
+PASS Secondary hits also respect the two-hit clay rule
+PASS Meteor is spent on clay's first hit and the player bounces back
+PASS The second movement attack enters the destroyed clay cell
+PASS Single refreshed shield absorbs one hit of any strength
+PASS Second hit reaches health after shield consumption
+PASS Free steps enable empty budgets and invalid input does not spend them
+PASS Exactly two steps remain free with an empty move budget
+PASS Luck grants one base experience for exactly five gray stones
+PASS Gold adds one coin to five genuine destructions only
+PASS Gold cannot raise a strong rock above the five-coin cap
+PASS Beacon grants five base experience without changing the pursuer
+PASS Stabilizer extends active time and charge budgets with bounded caps
+PASS Repeated stabilizers cannot grow bonuses without a bound
+PASS Secondary destructions never activate special effects
+PASS Real explosion hits four neighbors for two damage without recursive chains
+PASS Actual beam follows the attack direction across exactly three cells
+PASS Repeated visits do not duplicate salvage or zero-value rewards
+PASS Death clears every run-only bonus
+PASS All special hits retain the existing terrain object budget
+PASS Puddles and flashes reuse 16 plus 12 prebuilt visual slots
+PASS HUD displays active shield and run bonuses once per frame
+PASS shield-hidden status text fits
+PASS effects-portrait status text fits
+PASS Shield aura is visible in actual rendered pixels
+PASS effects-landscape status text fits
+RESULT: 50/50 passed

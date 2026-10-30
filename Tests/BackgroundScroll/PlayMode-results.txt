@@ -1,0 +1,33 @@
+PASS Background detaches from rotating player
+PASS Real player step accepted: (1, 0)
+PASS Right step scrolls texture left by one cell
+PASS Real player step accepted: (-1, 0)
+PASS Left step scrolls texture right by one cell
+PASS Real player step accepted: (0, -1)
+PASS Down step scrolls texture up and wraps UV offset
+PASS Real player step accepted: (0, 1)
+PASS Up step does not scroll the texture
+PASS Up step leaves background fixed while player climbs relative to the grid
+PASS Background stays upright after all drill rotations
+PASS Shader receives actual scroll offset
+PASS Start interpolated upward step
+PASS Sprite and shader coordinates stay fixed during upward interpolation
+PASS Real player step accepted: (0, -1)
+PASS Returning down above the held depth keeps soil fixed with the held camera
+PASS Real player step accepted: (0, -1)
+PASS Up and down round trip does not shift grid or accumulate background drift
+PASS Real player step accepted: (0, -1)
+PASS Descending below the held depth resumes sprite following and UV scrolling together
+PASS Idle frame does not scroll
+PASS Start smooth step
+PASS Command during step is rejected
+PASS Rejected command and unstarted interpolation do not scroll
+PASS Background scrolls during smooth interpolation
+PASS Long travel keeps UV coordinates bounded
+PASS Negative horizontal wrap keeps the correct texture phase
+PASS One sprite covers resized landscape viewport and held camera offset
+PASS Background shader imports without diagnostics
+PASS Final sprite imports at full 2048 x 2048 resolution
+PASS Texture repeats without retaining a CPU pixel copy
+PASS Grid matches player cell dimensions
+RESULT: 32/32 passed

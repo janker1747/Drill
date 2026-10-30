@@ -1,0 +1,6 @@
+PASS Seven foreground objects move independently: 7
+PASS Stage RectMask2D remains stationary
+PASS Restored background, chair, table and wall monitor remain stationary
+PASS Every layer uses the cutout alpha and no LightGlow inheritance
+PASS Cutout shader compiles without messages
+PASS Closing restores all moving poses

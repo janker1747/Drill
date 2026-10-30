@@ -1,0 +1,1 @@
+PASS: real wallet, owned research, artifacts, upgrades and last-run statistics preserved.

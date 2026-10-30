@@ -1,0 +1,6 @@
+shop-rocks 540x960 overflow=0
+shop-rocks 960x540 overflow=0
+shop-artifacts 540x960 overflow=0
+shop-artifacts 960x540 overflow=0
+permanent-upgrades 540x960 overflow=0
+permanent-upgrades 960x540 overflow=0

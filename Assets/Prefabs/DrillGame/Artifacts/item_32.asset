@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d046eac253473f14a8ada43704633b8f, type: 3}
+  m_Name: item_32
+  m_EditorClassIdentifier: 
+  artifactId: item_32
+  displayName: "\u0424\u0443\u0433\u0430\u0441\u043D\u044B\u0435 \u043E\u0441\u043A\u043E\u043B\u043A\u0438"
+  description: "\u0412\u0437\u0440\u044B\u0432\u044B \u0437\u0430\u0434\u0435\u0432\u0430\u044E\u0442
+    \u0447\u0435\u0442\u044B\u0440\u0435 \u0434\u0438\u0430\u0433\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0435
+    \u043A\u043B\u0435\u0442\u043A\u0438: 1 \u0443\u0440\u043E\u043D\u0430."
+  icon: {fileID: 21300000, guid: 3cd492a0538a3594a99c3d3ec3d64d92, type: 3}
+  unlockPrice: 1450
+  purchasable: 1
+  effect: 0
+  magnitude: 1
+  triggerEvery: 0
+  itemNumber: 32
+  unlockedByDefault: 0
+  buildTags: 4
+  category: 2
+  requirements: 16
+  ranks:
+  - amount: 1
+    every: 0
+    cooldown: 0
+    duration: 0
+    auxiliary: 0
+  - amount: 2
+    every: 0
+    cooldown: 0
+    duration: 0
+    auxiliary: 0
+  - amount: 3
+    every: 0
+    cooldown: 0
+    duration: 0
+    auxiliary: 0
+  runItemsSetupVersion: 2

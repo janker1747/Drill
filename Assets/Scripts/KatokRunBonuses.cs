@@ -1,0 +1,437 @@
+using System;
+using UnityEngine;
+
+[DefaultExecutionOrder(-30),DisallowMultipleComponent]
+public sealed class KatokRunBonuses : MonoBehaviour
+{
+    [SerializeField] private KatokBonusCatalog catalog;
+    [SerializeField] private ChazerController controller;
+    [SerializeField] private PlayerSystem player;
+    [SerializeField] private PlayerMovement movement;
+    [SerializeField] private PlayerPursuitStatus statuses;
+    [SerializeField] private RunPauseController pause;
+    [SerializeField] private Camera gameCamera;
+    [SerializeField] private SpriteRenderer rocket,rocketExhaust,warningIcon,turboExhaust;
+    [SerializeField] private LineRenderer targetOutline,targetCountdown,impactOutline;
+    public KatokBonusRun Run {get;private set;}
+    public KatokBonusCatalog Catalog=>catalog;
+    public PlayerSystem Player=>player;
+    public bool IsSpinning {get;private set;}
+    public bool IsQuickSpin {get;private set;}
+    public float SpinElapsed {get;private set;}
+    public float SpinMilestoneDepth {get;private set;}
+    public float ReelElapsed=>Mathf.Max(0,SpinElapsed-catalog.entranceSeconds);
+    public float PresentationSeconds=>catalog.entranceSeconds+catalog.spinSeconds+catalog.resultSeconds+catalog.exitSeconds;
+    public bool ResultVisible=>IsSpinning&&ReelElapsed>=catalog.spinSeconds;
+    public bool IsWinding {get;private set;}
+    public bool HasProjectile {get;private set;}
+    public KatokBonusKind PreparingKind {get;private set;}
+    public Vector3 AimPosition {get;private set;}
+    public Vector3 ProjectilePosition=>projectilePosition;
+    public float FlightRemaining=>flight;
+    public int SalvoRemaining {get;private set;}
+    public float TurboSeconds {get;private set;}
+    public float MarkSeconds {get;private set;}
+    public int ShotsFired {get;private set;}
+    public int ProjectileHits {get;private set;}
+    public event Action Changed;
+    public event Action<Vector3> RocketImpact;
+    public event Action<bool> SpinStarted;
+    public event Action<int,bool> ReelStopped;
+    public event Action<int,bool> SpinResolved;
+    private RockMines mines;
+    private HubController hub;
+    private int quickThroughMilestone;
+    private float mineSpeedBonus;
+    float windup,warningDuration,rocketWait,turboWait,gap,markPower,flight,flightDuration,plannedFlight,impactSeconds,exhaustClock;
+    bool resolved;
+    int weaponCursor=2;
+    int projectileRank;
+    int salvoRank;
+    KatokBonusKind salvoKind;
+    KatokBonusKind projectileKind;
+    Vector3 projectilePosition,projectileVelocity,projectileStart,previousPlayer,impactPosition;
+    Vector3 previousAbilityPlayer;
+    bool hasPreviousAbilityPlayer;
+    Vector3 rocketScale=Vector3.one;
+    Color impactColor;
+    readonly Vector3[] corners=new Vector3[5];
+    public float SpeedMultiplier
+    {
+        get
+        {
+            if(catalog==null||Run==null)return 1;
+            int engine=Run.Rank(KatokBonusKind.Motor);
+            float bonus=engine>0?catalog.Get(KatokBonusKind.Motor).Power(engine):0;
+            if(TurboSeconds>0)bonus+=catalog.Get(KatokBonusKind.Turbo).Power(Run.Rank(KatokBonusKind.Turbo));
+            if(MarkSeconds>0)bonus+=markPower;
+            return Mathf.Clamp(1+bonus,1,Mathf.Max(1,catalog.maximumSpeedMultiplier))+mineSpeedBonus;
+        }
+    }
+    void Awake()
+    {
+        if(controller==null)controller=GetComponent<ChazerController>();
+        if(player==null)player=FindFirstObjectByType<PlayerSystem>();
+        if(player!=null)
+        {
+            if(movement==null)movement=player.GetComponent<PlayerMovement>();
+            if(statuses==null)statuses=player.GetComponent<PlayerPursuitStatus>();
+            if(pause==null)pause=player.GetComponent<RunPauseController>();
+            hub=player.GetComponent<HubController>();
+        }
+        if(gameCamera==null)gameCamera=Camera.main;
+        mines=FindFirstObjectByType<RockMines>();
+        if(rocket!=null)rocketScale=rocket.transform.localScale;
+        Run=new KatokBonusRun(unchecked(Environment.TickCount*397+GetInstanceID()));
+        rocketWait=catalog!=null?catalog.rocketCooldown:18;turboWait=catalog!=null?catalog.turboCooldown:14;
+        HideVisuals();
+    }
+    void OnEnable()
+    {
+        if(player!=null){player.DepthChanged+=ObserveDepth;player.Died+=EndRun;}
+        if(controller!=null)controller.Stopped+=Interrupt;
+    }
+    void OnDisable()
+    {
+        if(player!=null){player.DepthChanged-=ObserveDepth;player.Died-=EndRun;}
+        if(controller!=null)controller.Stopped-=Interrupt;
+        EndRun();
+    }
+    void ObserveDepth(float depth)
+    {
+        if(Run==null||catalog==null)return;
+        Run.ObserveDepth(depth,catalog);
+        if(hub!=null&&hub.IsReactiveBoosting)quickThroughMilestone=Mathf.Max(quickThroughMilestone,Run.ReachedMilestones);
+    }
+    void Update()
+    {
+        if(catalog==null||player==null||Run==null)return;
+        if(IsSpinning)
+        {
+            if(player.IsDead||!player.IsPlaying){EndRun();return;}
+            if(pause!=null&&pause.Reasons!=RunPauseReason.None||Time.timeScale<=0)return;
+            AdvanceSpin(Time.unscaledDeltaTime);
+        }
+        if(!player.IsPlaying||player.IsDead)return;
+        ObserveDepth(player.MaximumDepth);
+        if(!IsSpinning&&(!player.IsHubLaunching||(hub!=null&&hub.IsReactiveBoosting))&&Run.Pending>0&&Time.timeScale>0&&
+            (pause==null||pause.Reasons==RunPauseReason.None))
+            BeginSpin();
+        AdvanceAbilities(Time.deltaTime);
+    }
+    public bool BeginSpin()
+    {
+        if(IsSpinning||Run==null||Run.Pending<=0||catalog==null||player==null||!player.IsPlaying||player.IsDead||pause==null)return false;
+        if(player.IsHubLaunching&&(hub==null||!hub.IsReactiveBoosting))return false;
+        if(pause.Reasons!=RunPauseReason.None||Time.timeScale<=0)return false;
+        SpinMilestoneDepth=catalog.MilestoneAt(Run.CompletedMilestones);
+        Run.Roll(catalog);SpinElapsed=0;resolved=false;IsSpinning=true;
+        IsQuickSpin=Run.CompletedMilestones<quickThroughMilestone;
+        if(!IsQuickSpin)pause.SetKatokSlowdown(true,1);SpinStarted?.Invoke(IsQuickSpin);Changed?.Invoke();return true;
+    }
+    public bool TryBeginPendingSpin()
+    {
+        if(player==null||catalog==null||Run==null)return false;
+        ObserveDepth(player.MaximumDepth);return Run.Pending>0&&BeginSpin();
+    }
+    public void AdvanceSpin(float seconds)
+    {
+        if(!IsSpinning||seconds<=0)return;
+        if(pause!=null&&pause.Reasons!=RunPauseReason.None||Time.timeScale<=0)return;
+        float previousReel=ReelElapsed;
+        SpinElapsed+=seconds*(IsQuickSpin?4f:1f);
+        for(int i=0;i<3;i++)
+        {
+            float stop=catalog.spinSeconds*(.6f+i*.2f);
+            if(previousReel<stop&&ReelElapsed>=stop)ReelStopped?.Invoke(i,IsQuickSpin);
+        }
+        float enter=Mathf.SmoothStep(0,1,Mathf.Clamp01(SpinElapsed/Mathf.Max(.1f,catalog.entranceSeconds)));
+        float leave=Mathf.SmoothStep(0,1,Mathf.Clamp01((SpinElapsed-(PresentationSeconds-catalog.exitSeconds))/Mathf.Max(.1f,catalog.exitSeconds)));
+        if(!IsQuickSpin)pause?.SetKatokSlowdown(true,Mathf.Lerp(1,catalog.spinTimeScale,enter)*(1-leave)+leave);
+        if(!resolved&&ReelElapsed>=catalog.spinSeconds)
+        {
+            var kind=Run.ResultKind;int oldRank=Run.Rank(kind);
+            resolved=true;Run.Resolve();
+            if(Run.ResultChanged&&kind>=KatokBonusKind.Ice&&oldRank==0&&!HasProjectile&&!IsWinding&&SalvoRemaining==0)
+                rocketWait=Mathf.Min(rocketWait,Mathf.Max(0,catalog.firstRocketDelay));
+            SpinResolved?.Invoke(Run.ResultRank,IsQuickSpin);Changed?.Invoke();
+        }
+        if(SpinElapsed>=PresentationSeconds)
+        {IsSpinning=false;if(!IsQuickSpin)pause?.SetKatokSlowdown(false);IsQuickSpin=false;Changed?.Invoke();}
+    }
+    public void ApplyMark(int rank)
+    {
+        var e=catalog.Get(KatokBonusKind.Mark);markPower=Mathf.Max(MarkSeconds>0?markPower:0,e.Power(rank));
+        MarkSeconds=Mathf.Max(MarkSeconds,e.Duration(rank));
+    }
+    public void AdvanceAbilities(float dt)
+    {
+        if(dt<=0||catalog==null||player==null||!player.IsPlaying||player.IsDead)return;
+        Vector3 currentPlayer=player.transform.position;
+        Vector3 previousFramePlayer=hasPreviousAbilityPlayer?previousAbilityPlayer:currentPlayer;
+        previousAbilityPlayer=currentPlayer;hasPreviousAbilityPlayer=true;
+        TurboSeconds=Mathf.Max(0,TurboSeconds-dt);MarkSeconds=Mathf.Max(0,MarkSeconds-dt);
+        gap=Mathf.Max(0,gap-dt);rocketWait=Mathf.Max(0,rocketWait-dt);turboWait=Mathf.Max(0,turboWait-dt);
+        impactSeconds=Mathf.Max(0,impactSeconds-dt);
+        if(HasProjectile)AdvanceProjectile(dt);
+        if(controller==null||!controller.IsChasing||controller.IsStopped||controller.IsRetreating||controller.CooldownRemaining>0)
+        {if(IsWinding||SalvoRemaining>0)Interrupt();RenderVisuals(dt);return;}
+        if(IsWinding)
+        {
+            if(PreparingKind==KatokBonusKind.Turbo&&!InView(transform.position)){Interrupt();RenderVisuals(dt);return;}
+            float warningUsed=Mathf.Min(dt,Mathf.Max(0,windup));
+            windup=Mathf.Max(0,windup-dt);
+            if(windup<=.00001f)
+            {
+                IsWinding=false;gap=catalog.abilityGap;
+                if(PreparingKind==KatokBonusKind.Turbo)
+                {TurboSeconds=catalog.Get(PreparingKind).Duration(Run.Rank(PreparingKind));turboWait=catalog.turboCooldown;}
+                else
+                {
+                    LaunchProjectile();rocketWait=catalog.rocketCooldown;
+                    if(HasProjectile)
+                    {
+                        previousPlayer=Vector3.Lerp(previousFramePlayer,currentPlayer,warningUsed/dt);
+                        float remainder=dt-warningUsed;
+                        if(remainder>0)AdvanceProjectile(remainder);
+                    }
+                }
+            }
+        }
+        else if(!HasProjectile&&impactSeconds<=0&&gap<=0&&InView(player.transform.position))
+        {
+            if(SalvoRemaining>0){SalvoRemaining--;BeginWarning(salvoKind,true);RenderVisuals(dt);return;}
+            bool rocketReady=rocketWait<=0&&HasWeapons();
+            bool turboReady=turboWait<=0&&Run.Rank(KatokBonusKind.Turbo)>0&&TurboSeconds<=0&&InView(transform.position);
+            // Shared warning/attack slot: several systems never attack together.
+            if(rocketReady)BeginWarning(NextWeapon());
+            else if(turboReady)BeginWarning(KatokBonusKind.Turbo);
+        }
+        RenderVisuals(dt);
+    }
+    bool HasWeapons(){for(int i=2;i<7;i++)if(Run.Rank((KatokBonusKind)i)>0)return true;return false;}
+    KatokBonusKind NextWeapon()
+    {
+        for(int i=0;i<5;i++){int n=2+(weaponCursor-2+i)%5;if(Run.Rank((KatokBonusKind)n)>0){weaponCursor=2+(n-1)%5;return (KatokBonusKind)n;}}
+        return KatokBonusKind.Ice;
+    }
+    void BeginWarning(KatokBonusKind kind,bool continuation=false)
+    {
+        PreparingKind=kind;IsWinding=true;
+        if(kind>=KatokBonusKind.Ice&&!continuation)
+        {salvoKind=kind;salvoRank=Run.Rank(kind);SalvoRemaining=Mathf.Max(0,Run.RocketCount(kind)-1);}
+        // Predict once before the telegraph. The announced landing cell never
+        // follows a dodge, even after launch or after the pursuer leaves view.
+        AimPosition=kind==KatokBonusKind.Turbo?transform.position:PredictLanding();
+        // If a mine is close to the predicted landing point, aim at it so the
+        // area attack can actually threaten the player's route. The warning
+        // remains fixed and shows the full area before launch.
+        if(kind!=KatokBonusKind.Turbo&&mines!=null&&movement!=null&&!mines.HasMine(AimPosition))
+        {
+            Vector3 predicted=AimPosition;Vector2 size=movement.CellSize;
+            bool found=false;
+            for(int y=-1;y<=1&&!found;y++)for(int x=-1;x<=1&&!found;x++)
+            {
+                if(x==0&&y==0)continue;
+                Vector3 candidate=predicted+new Vector3(x*size.x,y*size.y,0);
+                if(InView(candidate)&&mines.HasMine(candidate)){AimPosition=candidate;found=true;}
+            }
+        }
+        warningDuration=kind==KatokBonusKind.Turbo?Mathf.Max(.3f,catalog.warningSeconds):Mathf.Max(.2f,catalog.rocketWarningSeconds);
+        plannedFlight=PreferredFlightTime(Vector3.Distance(ShotOrigin(AimPosition),AimPosition));
+        if(kind!=KatokBonusKind.Turbo&&movement!=null&&movement.PredictionDirection!=Vector2Int.zero)
+        {
+            var d=movement.PredictionDirection;var current=movement.ProgressPosition;
+            float cells=d.x!=0?(AimPosition.x-current.x)/(d.x*movement.CellSize.x):(AimPosition.y-current.y)/(d.y*movement.CellSize.y);
+            if(cells>0)
+            {
+                float arrival=cells/Mathf.Max(.1f,movement.PredictionStepRate);
+                float minWarning=Mathf.Clamp(catalog.rocketMinWarning,.2f,warningDuration);
+                plannedFlight=Mathf.Min(plannedFlight,Mathf.Max(Mathf.Max(.1f,catalog.rocketMinimumFlight),arrival-minWarning));
+                warningDuration=Mathf.Clamp(arrival-plannedFlight,minWarning,warningDuration);
+            }
+        }
+        windup=warningDuration;
+        Changed?.Invoke();
+    }
+    float PreferredFlightTime(float distance)=>Mathf.Clamp(distance/Mathf.Max(1,catalog.rocketSpeed),
+        Mathf.Max(.1f,Mathf.Max(catalog.rocketMinimumFlight,catalog.rocketPreferredFlight)),Mathf.Max(catalog.rocketPreferredFlight,catalog.rocketLifetime));
+    Vector3 ShotOrigin(Vector3 target)
+    {
+        Vector3 start=transform.position,delta=target-start;delta.z=0;
+        if(gameCamera==null||!gameCamera.isActiveAndEnabled)return start;
+        Vector3 from=gameCamera.WorldToViewportPoint(start),to=gameCamera.WorldToViewportPoint(target);
+        if(from.x>=0&&from.x<=1&&from.y>=0&&from.y<=1)
+            return start+(delta.sqrMagnitude>.001f?delta.normalized:Vector3.down)*1.2f;
+        // Clip the physical launcher-to-target ray to just outside the camera.
+        // This is only the projectile's visual origin; the pursuer never moves.
+        float entry=0;const float edge=.06f;
+        if(from.x< -edge&&to.x>from.x)entry=Mathf.Max(entry,(-edge-from.x)/(to.x-from.x));
+        if(from.x>1+edge&&to.x<from.x)entry=Mathf.Max(entry,(1+edge-from.x)/(to.x-from.x));
+        if(from.y< -edge&&to.y>from.y)entry=Mathf.Max(entry,(-edge-from.y)/(to.y-from.y));
+        if(from.y>1+edge&&to.y<from.y)entry=Mathf.Max(entry,(1+edge-from.y)/(to.y-from.y));
+        return Vector3.Lerp(start,target,Mathf.Clamp01(entry));
+    }
+    Vector3 PredictLanding()
+    {
+        Vector3 current=movement!=null?movement.ProgressPosition:player.transform.position;
+        Vector3 aligned=movement!=null?movement.SnapToCell(current):current;
+        if(movement==null)return current;
+        var direction=movement.PredictionDirection;
+        if(direction==Vector2Int.zero)return InView(aligned)?aligned:current;
+        float flightTime=PreferredFlightTime(Vector3.Distance(ShotOrigin(current),current));
+        int cells=Mathf.Clamp(Mathf.RoundToInt(movement.PredictionStepRate*(catalog.rocketWarningSeconds+flightTime)),1,Mathf.Max(1,catalog.rocketLeadCells));
+        if(catalog.rocketLeadCells<=0)cells=0;
+        Vector3 step=new(direction.x*movement.CellSize.x,direction.y*movement.CellSize.y,0);
+        for(int lead=cells;lead>=0;lead--)
+        {
+            Vector3 candidate=aligned+step*lead;
+            if(InView(candidate))return candidate;
+        }
+        return current;
+    }
+    void LaunchProjectile()
+    {
+        projectileStart=projectilePosition=ShotOrigin(AimPosition);
+        Vector3 delta=AimPosition-projectilePosition;delta.z=0;
+        if(delta.sqrMagnitude<.001f)delta=Vector3.down;
+        Vector3 direction=delta.normalized;
+        projectileVelocity=direction*catalog.rocketSpeed;
+        previousPlayer=player.transform.position;
+        flight=flightDuration=plannedFlight;
+        HasProjectile=true;ShotsFired++;
+        projectileKind=PreparingKind;projectileRank=salvoRank;
+        if(rocket!=null){rocket.sprite=catalog.Get(PreparingKind).icon;rocket.transform.rotation=Quaternion.FromToRotation(Vector3.down,direction);}
+    }
+    void AdvanceProjectile(float dt)
+    {
+        float used=Mathf.Min(dt,flight);flight=Mathf.Max(0,flight-used);
+        float t=1-flight/Mathf.Max(.001f,flightDuration);
+        projectilePosition=Vector3.Lerp(projectileStart,AimPosition,t)+Vector3.up*(Mathf.Sin(t*Mathf.PI)*catalog.rocketArcHeight);
+        projectileVelocity=(AimPosition-projectileStart+Vector3.up*(Mathf.PI*catalog.rocketArcHeight*Mathf.Cos(t*Mathf.PI)))/Mathf.Max(.001f,flightDuration);
+        if(flight<=0)
+        {
+            // Only the announced ground area hits, at landing time. Passing
+            // beneath the flying sprite is safe; low-FPS overshoot is sampled
+            // at the actual landing fraction of this frame.
+            Vector3 atImpact=Vector3.Lerp(previousPlayer,player.transform.position,used/Mathf.Max(.0001f,dt));
+            var mineKind=mines!=null?mines.DetonateKind(AimPosition):RockMineKind.None;
+            bool mine=mineKind==RockMineKind.Area;
+            if(mineKind==RockMineKind.PursuerSpeed)mineSpeedBonus+=.001f;
+            Vector2 cell=movement!=null?movement.CellSize:new Vector2(3,3);
+            float radiusX=mine?cell.x*1.5f:ImpactRadius;
+            float radiusY=mine?cell.y*1.5f:ImpactRadius;
+            if(Mathf.Abs(atImpact.x-AimPosition.x)<radiusX&&Mathf.Abs(atImpact.y-AimPosition.y)<radiusY)
+            {ProjectileHits++;statuses?.ApplyRocket(projectileKind,projectileRank);}
+            projectilePosition=AimPosition;HasProjectile=false;
+            gap=SalvoRemaining>0?Mathf.Max(.05f,catalog.salvoGap):catalog.abilityGap;
+            if(SalvoRemaining<=0)rocketWait=catalog.rocketCooldown;
+            Impact(AimPosition,catalog.Get(projectileKind).color);
+            gameCamera?.GetComponent<CameraFollow>()?.Shake(mine ? .32f : .16f,mine ? .25f : .16f);
+            RocketImpact?.Invoke(AimPosition);
+        }
+        previousPlayer=player.transform.position;
+    }
+    float ImpactRadius=>(movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y):3)*Mathf.Clamp(catalog.rocketImpactRadiusCells,.15f,.49f);
+    void Impact(Vector3 position,Color color){impactPosition=position;impactColor=color;impactSeconds=.25f;}
+    public void Interrupt()
+    {
+        IsWinding=false;SalvoRemaining=0;TurboSeconds=0;windup=0;gap=catalog!=null?catalog.abilityGap:3;
+        rocketWait=Mathf.Max(rocketWait,3);turboWait=Mathf.Max(turboWait,3);
+        if(!HasProjectile){if(targetOutline!=null)targetOutline.enabled=false;if(targetCountdown!=null)targetCountdown.enabled=false;}
+        if(warningIcon!=null)warningIcon.enabled=false;
+        if(turboExhaust!=null)turboExhaust.enabled=false;
+        Changed?.Invoke();
+    }
+    public void OnTrailRelocated()
+    {
+        // Keep the already announced rocket and its salvo through route rebases.
+        // Only an offscreen turbo animation is cancelled; real stuns interrupt
+        // attacks separately through Interrupt().
+        if(IsWinding&&PreparingKind==KatokBonusKind.Turbo&&!InView(transform.position))
+        {IsWinding=false;windup=0;if(warningIcon!=null)warningIcon.enabled=false;if(targetOutline!=null)targetOutline.enabled=false;}
+        Changed?.Invoke();
+    }
+    bool InView(Vector3 position)
+    {
+        if(gameCamera==null||!gameCamera.isActiveAndEnabled)return false;
+        var p=gameCamera.WorldToViewportPoint(position);
+        return p.z>=gameCamera.nearClipPlane&&p.z<=gameCamera.farClipPlane&&p.x>=.03f&&p.x<=.97f&&p.y>=.04f&&p.y<=.96f;
+    }
+    void RenderVisuals(float dt)
+    {
+        bool warning=IsWinding&&(PreparingKind!=KatokBonusKind.Turbo||InView(transform.position));
+        Vector3 marker=PreparingKind==KatokBonusKind.Turbo?transform.position:AimPosition;
+        bool landing=HasProjectile||(warning&&PreparingKind!=KatokBonusKind.Turbo);
+        var markerKind=HasProjectile?projectileKind:PreparingKind;
+        bool marked=(landing||warning)&&InView(marker);
+        Color tint=catalog.Get(markerKind).color;
+        float remaining=HasProjectile?flight:windup+plannedFlight;
+        float fraction=Mathf.Clamp01(remaining/Mathf.Max(.1f,warningDuration+(HasProjectile?flightDuration:plannedFlight)));
+        if(targetOutline!=null)
+        {
+            targetOutline.enabled=marked;
+            if(marked){var c=Color.Lerp(tint,Color.white,.2f+.2f*Mathf.Sin((1-fraction)*28));float danger=landing&&mines!=null&&mines.KindAt(marker)==RockMineKind.Area&&movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y)*1.5f:ImpactRadius;Square(targetOutline,marker,landing?danger:1.28f,c);}
+        }
+        if(targetCountdown!=null)
+        {targetCountdown.enabled=marked&&landing;if(targetCountdown.enabled)Square(targetCountdown,marker,Mathf.Max(.12f,ImpactRadius*fraction),tint);}
+        if(warningIcon!=null)
+        {
+            warningIcon.enabled=warning;
+            if(warning)
+            {
+                warningIcon.sprite=catalog.Get(PreparingKind).icon;
+                Vector3 pos=transform.position+Vector3.up*2.1f;
+                if(!InView(pos)&&gameCamera!=null)
+                {var vp=gameCamera.WorldToViewportPoint(transform.position);vp.x=Mathf.Clamp(vp.x,.05f,.95f);vp.y=Mathf.Clamp(vp.y,.05f,.95f);pos=gameCamera.ViewportToWorldPoint(vp);}
+                warningIcon.transform.position=pos;
+            }
+        }
+        bool flying=HasProjectile&&InView(projectilePosition);
+        if(rocket!=null)
+        {
+            rocket.enabled=flying;
+            if(flying){rocket.transform.position=projectilePosition;rocket.transform.rotation=Quaternion.FromToRotation(Vector3.down,projectileVelocity.normalized);rocket.transform.localScale=rocketScale*(1+.18f*Mathf.Sin((1-flight/Mathf.Max(.001f,flightDuration))*Mathf.PI));}
+        }
+        if(rocketExhaust!=null)
+        {
+            rocketExhaust.enabled=flying;
+            if(flying){rocketExhaust.transform.position=projectilePosition-projectileVelocity.normalized*.85f;rocketExhaust.transform.rotation=Quaternion.FromToRotation(Vector3.up,-projectileVelocity.normalized);}
+        }
+        bool turbo=TurboSeconds>0&&!controller.IsStopped&&InView(transform.position);
+        if(turboExhaust!=null)
+        {
+            turboExhaust.enabled=turbo;
+            if(turbo){turboExhaust.transform.position=transform.position+transform.up*1.6f;turboExhaust.transform.rotation=transform.rotation;}
+        }
+        if((flying||turbo)&&catalog.exhaustFrames!=null&&catalog.exhaustFrames.Length>0)
+        {
+            exhaustClock=Mathf.Repeat(exhaustClock+dt,60);
+            var frame=catalog.exhaustFrames[Mathf.FloorToInt(exhaustClock*18)%catalog.exhaustFrames.Length];
+            if(flying&&rocketExhaust!=null)rocketExhaust.sprite=frame;
+            if(turbo&&turboExhaust!=null)turboExhaust.sprite=frame;
+        }
+        if(impactOutline!=null)
+        {
+            impactOutline.enabled=impactSeconds>0&&InView(impactPosition);
+            if(impactOutline.enabled)Square(impactOutline,impactPosition,.3f+(1-impactSeconds/.25f)*1.2f,impactColor);
+        }
+    }
+    void Square(LineRenderer line,Vector3 center,float radius,Color tint)
+    {
+        corners[0]=center+new Vector3(-radius,-radius);corners[1]=center+new Vector3(-radius,radius);
+        corners[2]=center+new Vector3(radius,radius);corners[3]=center+new Vector3(radius,-radius);corners[4]=corners[0];
+        line.startColor=line.endColor=tint;line.SetPositions(corners);
+    }
+    void HideVisuals()
+    {
+        if(rocket!=null)rocket.enabled=false;if(rocketExhaust!=null)rocketExhaust.enabled=false;
+        if(warningIcon!=null)warningIcon.enabled=false;if(turboExhaust!=null)turboExhaust.enabled=false;
+        if(targetOutline!=null)targetOutline.enabled=false;if(targetCountdown!=null)targetCountdown.enabled=false;if(impactOutline!=null)impactOutline.enabled=false;
+    }
+    void EndRun()
+    {
+        IsSpinning=IsQuickSpin=IsWinding=HasProjectile=false;quickThroughMilestone=0;SalvoRemaining=0;TurboSeconds=MarkSeconds=impactSeconds=mineSpeedBonus=0;
+        pause?.SetKatokSlowdown(false);HideVisuals();Changed?.Invoke();
+    }
+}

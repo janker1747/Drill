@@ -1,0 +1,70 @@
+PASS Per-frame prefab creation budget
+PASS Scene uses bounded object/cell budgets (loaded=253)
+PASS Scene is connected to the editable default rock catalog
+PASS History evicts the oldest cell at 51 entries
+PASS Repeated digs don't consume history slots
+PASS 10,000 history updates allocate 0 managed bytes
+PASS Scene retains exactly the last 50 underground digs
+PASS Above-ground moves don't occupy excavation history
+PASS Moving away unloads all cells and returns rocks to the pool
+PASS A forgotten old dig regenerates after unloading/revisiting
+PASS Pooled rocks share the original sprite asset
+PASS A remembered cell stays empty after revisiting
+PASS Expired history does not refill a hole that is still loaded
+PASS 1,000 warmed movement/dig steps allocate 0 managed bytes in the spawner
+PASS 1,000 steps reuse existing rocks with bounded cells/objects and no new prefab instances
+PASS Long travel keeps history at 50 entries
+PASS Per-frame prefab creation budget
+PASS Spawned rocks use all four quarter turns and preserve prefab rotation
+PASS Depth restrictions select only eligible types
+PASS Weighted generation produces both rock types
+PASS Per-frame prefab creation budget
+PASS Seed/coordinates keep types stable independently of catalog ordering
+PASS Cell rotation is stable independently of world origin and catalog ordering
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Per-frame prefab creation budget
+PASS Multiple type pools respect a shared 30-object cap without stalled loading
+PASS Reused rock lifecycle resets health and preserves the cell's type
+PASS Dug rock is deactivated and its lifecycle is returned to its type pool
+PASS Per-frame prefab creation budget
+PASS Unloading and revisiting restores cell rotation after pooled object state changes
+PASS Per-frame prefab creation budget
+PASS Disabling random rotation restores prefab rotation on pooled activation
+PASS Authored Chazer is connected in DrillGame with editable travel time
+PASS Surface moves do not activate Chazer or occupy its excavation trail
+PASS Chazer stays at spawn before 10 drilled cells
+PASS Revisiting cleared cells does not count as additional drilling
+PASS The tenth completed drilled cell activates Chazer
+PASS Approaching the tunnel never moves Chazer into an undrilled rock
+PASS Dash reaches half a cell in half its motion time
+PASS Chazer holds still between fast cell dashes instead of flying continuously
+PASS Chazer enters from its scene spawn one open surface cell at a time
+PASS Frame-time remainder carries between cells without changing chase speed
+PASS Chazer follows every cleared step in order, including turns and repeated cells
+PASS Forward cell dashes face left/right/up/down along the ordered route
+PASS Catching deals one HP and writes the requested debug message once
+PASS Starting a retreat prevents repeated contact damage
+PASS Hit retreats exactly 10 path cells, including turns, then starts the Inspector cooldown
+PASS Cooldown freezes movement and prevents damage even when the player touches Chazer
+PASS Chasing resumes only after the complete cooldown
+PASS After cooldown, Chazer retraces the same 10 cells and a new catch deals one HP again
+PASS Retreat still completes when the hit reduces the player to zero HP
+PASS Partial-dash encounter starts from a freshly drilled cell
+PASS A catch during a dash returns the unfinished waypoint to the queue
+PASS A short available trail retreats only through its known open segment
+PASS Unfinished waypoint is reached after cooldown and does not get skipped
+PASS New bounded-route scenario starts with a drilled step
+PASS Full 50-step chase queue rejects a new step without spending resources or skipping the route
+PASS Chase route and excavation history stay bounded while queued cells remain open after unloading
+PASS Consuming one queued cell immediately frees capacity for the player's next step
+PASS Current Chazer cell stays open even after its excavation-history entry expires
+PASS Recent passed cells remain open for a possible 10-cell retreat
+PASS Passed cells older than the retreat window are released and can regenerate
+PASS 1,000 warmed player/chase/streaming steps allocate 0 managed bytes
+PASS Long chase preserves bounded queues/cells/objects and reuses existing rock instances
+PASS Disabling Chazer releases its terrain protection
+RESULT: 69/69 passed

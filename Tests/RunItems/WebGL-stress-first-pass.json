@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "reload": false,
+  "checks": 80,
+  "failures": 0,
+  "activeSeconds": 300.0014343261719,
+  "averageFps": 103.61617279052734,
+  "maxFrameMs": 56.0,
+  "memoryAfterWarmup": 90574951,
+  "memoryAtEnd": 90799609,
+  "peakMemory": 90803297,
+  "message": "rocks=3242, created=635, active/pool=635, initialCreated=331"
+}
