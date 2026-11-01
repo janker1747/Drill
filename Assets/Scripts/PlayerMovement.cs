@@ -420,7 +420,7 @@ public sealed class PlayerMovement : MonoBehaviour
             baseVisualScale.z);
 
         moveSequence = DOTween.Sequence();
-        moveSequence.Append(transform.DOMove(stepTarget, duration).SetEase(movementEase));
+        moveSequence.Append(transform.DOMove(stepTarget, duration).SetEase(Ease.InOutSine));
 
         // Stretch through the step, then squash on landing.
         moveSequence.Insert(0f,

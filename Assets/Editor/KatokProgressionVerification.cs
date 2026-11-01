@@ -38,8 +38,8 @@ public static class KatokProgressionVerification
             var fresh=new KatokBonusRun(42);fresh.Roll(controlled);Check(!fresh.Resolve()&&fresh.FailureStreak==0,"Unsettled previews and new runs cannot inherit or farm luck");
             controlled.pairChance=1;var full=new KatokBonusRun(123);full.ObserveDepth(50000,controlled);bool useful=true;int awards=0;
             while(full.HasUpgradesAvailable&&awards<100){full.Roll(controlled);full.Resolve();useful&=full.ResultChanged;awards++;}
-            Check(useful&&awards==34&&!full.HasUpgradesAvailable,"Guaranteed successes all change rank or salvo size; no empty duplicate rewards");
-            Check(Enumerable.Range(2,5).All(i=>full.RocketCount((KatokBonusKind)i)==5)&&full.RocketCount(KatokBonusKind.Motor)==0&&full.RocketCount(KatokBonusKind.Turbo)==0,"Only rockets gain up to five shots; movement-speed systems do not stack");
+            Check(useful&&awards==40&&!full.HasUpgradesAvailable,"Guaranteed successes all change rank or salvo size; no empty duplicate rewards");
+            Check(Enumerable.Range(2,6).All(i=>full.RocketCount((KatokBonusKind)i)==5)&&full.RocketCount(KatokBonusKind.Motor)==0&&full.RocketCount(KatokBonusKind.Turbo)==0,"Only rockets gain up to five shots; movement-speed systems do not stack");
             full.Roll(controlled);full.Resolve();Check(full.ResultRank==0&&full.FailureStreak==0&&full.NextBonusChance(config)==0,"A fully upgraded pursuer does not build impossible guaranteed rewards");
             int minimum=100,maximum=0,maxMisses=0,total=0;bool productive=true;
             for(int seed=0;seed<2000;seed++)

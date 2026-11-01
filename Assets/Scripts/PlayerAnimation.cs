@@ -17,6 +17,8 @@ public sealed class PlayerAnimation : MonoBehaviour
     private float tracksUntil = float.NegativeInfinity;
     private float drillUntil = float.NegativeInfinity;
     private HubController hub;
+    private Vector3 drillOrigin;
+    private float stepVisualStarted=float.NegativeInfinity;
 
     private void Awake()
     {
@@ -26,6 +28,7 @@ public sealed class PlayerAnimation : MonoBehaviour
         if (leftTrack == null) leftTrack = FindAnimator("LeftWheel");
         if (rightTrack == null) rightTrack = FindAnimator("RightWheel");
         if (drill == null) drill = FindAnimator("Drill");
+        if(drill!=null)drillOrigin=drill.transform.localPosition;
     }
 
     private Animator FindAnimator(string childName)
@@ -50,12 +53,21 @@ public sealed class PlayerAnimation : MonoBehaviour
 
     private void OnStepStarted(bool hitRock)
     {
+        stepVisualStarted=Time.time;
         tracksUntil = Time.time + coastTime;
         if (hitRock) drillUntil = Time.time + coastTime;
         RefreshAnimations();
     }
 
-    private void LateUpdate() => RefreshAnimations();
+    private void LateUpdate()
+    {
+        RefreshAnimations();
+        if(drill==null||movement==null||playerSystem!=null&&playerSystem.IsDead)return;
+        float age=Time.time-stepVisualStarted;
+        bool boosting=hub!=null&&hub.IsReactiveBoosting;
+        float pulse=boosting?Mathf.Sin(Time.time*24f)*.025f:age>=0&&age<.22f?Mathf.Sin(age*22f)*Mathf.Exp(-age*9f)*.06f:0;
+        drill.transform.localPosition=drillOrigin+Vector3.down*pulse;
+    }
 
     private void RefreshAnimations()
     {
@@ -95,6 +107,7 @@ public sealed class PlayerAnimation : MonoBehaviour
     private void StopAnimations()
     {
         tracksUntil = drillUntil = float.NegativeInfinity;
+        stepVisualStarted=float.NegativeInfinity;if(drill!=null)drill.transform.localPosition=drillOrigin;
         SetAnimation(leftTrack, false, 1f);
         SetAnimation(rightTrack, false, 1f);
         SetAnimation(drill, false, 1f);

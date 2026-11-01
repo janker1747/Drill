@@ -2,7 +2,7 @@ PASS Hub hides every Katok part and starts no animation
 PASS The existing drilled-cell activation threshold is preserved
 PASS Existing controller activation reveals all five animated parts
 PASS Five sprite parts use one lightweight visual driver
-PASS Full Katok footprint fits the player: (2.93, 3.05, 0.00) vs (2.94, 3.05, 0.00)
+PASS Full Katok footprint fits the player: (2.81, 2.93, 0.00) vs (2.94, 2.97, 0.00)
 PASS Real sprite changes: left=4, right=4, roller=4, beacon=3
 PASS Visual animation never changes the gameplay root position or rotation
 PASS All roller phases share registered bounds and axle pivot

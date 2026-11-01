@@ -86,9 +86,10 @@ public sealed class KatokReelsView : MonoBehaviour
             bumps[i]=age>=0&&age<.24f?1-age/.24f:0;
             for(int j=0;j<3;j++)
             {
-                int symbol=p>=1?((int)final+j-1+7)%7:(step+j-1+7)%7;
+                int symbol=p>=1?((int)final+j-1+8)%8:(step+j-1+8)%8;
                 var im=reels[i].symbols[j];var icon=source.Catalog.Get((KatokBonusKind)symbol).icon;
                 if(im.sprite!=icon)im.sprite=icon;
+                im.color=symbol==(int)KatokBonusKind.Damage?new Color(1f,.4f,.3f):Color.white;
                 im.rectTransform.anchoredPosition=new Vector2(0,(j-1-fraction)*40+bump*3);
                 im.rectTransform.localScale=new Vector3(1+Mathf.Abs(bump)*.08f,1-Mathf.Abs(bump)*.1f,1);
             }
@@ -108,11 +109,11 @@ public sealed class KatokReelsView : MonoBehaviour
         if(meters!=previousDistance||dirty){counter.text=meters+" М";previousDistance=meters;}
         if(dirty)
         {
-            for(int i=0;i<7;i++)
+            for(int i=0;i<badges.Length;i++)
             {
                 int rank=source.Run.Rank((KatokBonusKind)i);var badge=badges[i];
                 badge.icon.sprite=source.Catalog.Get((KatokBonusKind)i).icon;
-                badge.icon.color=rank==0?new Color(1,1,1,.22f):Color.white;
+                badge.icon.color=rank==0?new Color(1,1,1,.22f):i==(int)KatokBonusKind.Damage?new Color(1f,.4f,.3f):Color.white;
                 badge.rank.text=rank==0?"":rank==2?"II":"I";badge.button.interactable=rank>0&&!spin;
             }
             if(spin)
@@ -179,9 +180,11 @@ public sealed class KatokReelsView : MonoBehaviour
         if(statusPanel!=null)
         {
             float height=statusPanel.sizeDelta.y>0?statusPanel.sizeDelta.y:20;
+            GameplayHudLayout.GetSlots(safe,out _,out _,out Rect slot);
+            float statusScale=Mathf.Min(1.4f,Mathf.Min(slot.width/130f,slot.height/Mathf.Max(58f,height)));
             MenuViewport.Pin(statusPanel,new Vector2(.5f,.5f),new Vector2(.5f,1),
-                new Vector2(safe.xMax-69*scale,safe.yMax-45*scale),new Vector2(130,height));
-            statusPanel.localScale=Vector3.one*scale;
+                new Vector2(slot.center.x,slot.yMax),new Vector2(130,height));
+            statusPanel.localScale=Vector3.one*statusScale;
         }
         // Keep the active player's central view clear. The result sits above
         // the cabinet, within its reserved upper-left region on every aspect.

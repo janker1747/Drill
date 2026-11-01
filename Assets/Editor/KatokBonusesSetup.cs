@@ -26,12 +26,12 @@ public static class KatokBonusesSetup
         if(config==null)
         {
             config=ScriptableObject.CreateInstance<KatokBonusCatalog>();
-            string[] names={"Разогнанный двигатель","Реактивный ускоритель","Ледышка","Смолёт","Разрядник","Перегрев","Маячок"};
-            int[] icons={0,431,371,343,342,402,401};
-            Color[] colors={new Color32(60,220,245,255),new Color32(255,161,32,255),new Color32(85,221,255,255),new Color32(112,230,66,255),new Color32(173,187,220,255),new Color32(255,152,30,255),new Color32(246,54,150,255)};
-            float[] normal={.1f,.35f,0,.25f,1,.3f,.25f},strong={.2f,.35f,0,.4f,2,.5f,.25f};
-            float[] duration={0,1.5f,.4f,2,0,3,3},strongDuration={0,2.5f,.7f,3,0,4,5};
-            for(int i=0;i<7;i++)config.entries[i]=new KatokBonusCatalog.Entry{kind=(KatokBonusKind)i,title=names[i],icon=Sprite(icons[i]),color=colors[i],normalPower=normal[i],strongPower=strong[i],normalDuration=duration[i],strongDuration=strongDuration[i]};
+            string[] names={"Разогнанный двигатель","Реактивный ускоритель","Ледышка","Смолёт","Разрядник","Перегрев","Маячок","Ударная ракета"};
+            int[] icons={0,431,371,343,342,402,401,401};
+            Color[] colors={new Color32(60,220,245,255),new Color32(255,161,32,255),new Color32(85,221,255,255),new Color32(112,230,66,255),new Color32(173,187,220,255),new Color32(255,152,30,255),new Color32(246,54,150,255),new Color32(255,60,45,255)};
+            float[] normal={.1f,.35f,0,.25f,1,.3f,.25f,1},strong={.2f,.35f,0,.4f,2,.5f,.25f,2};
+            float[] duration={0,1.5f,.4f,2,0,3,3,0},strongDuration={0,2.5f,.7f,3,0,4,5,0};
+            for(int i=0;i<8;i++)config.entries[i]=new KatokBonusCatalog.Entry{kind=(KatokBonusKind)i,title=names[i],icon=Sprite(icons[i]),color=colors[i],normalPower=normal[i],strongPower=strong[i],normalDuration=duration[i],strongDuration=strongDuration[i]};
             var bodyRenderer=new SerializedObject(chaser.GetComponent<KatokAnimation>()).FindProperty("body").objectReferenceValue as SpriteRenderer;
             if(bodyRenderer!=null)config.entries[0].icon=bodyRenderer.sprite;
             config.exhaustFrames=sprites.Where(s=>s.rect.y==96&&s.rect.x>=128&&s.rect.x<=400&&s.rect.height==32).OrderBy(s=>s.rect.x).ToArray();
@@ -101,8 +101,8 @@ public static class KatokBonusesSetup
         var footer=Rect("Next milestone",cabinet,new Vector2(0,-85),new Vector2(62,16));Panel(footer,HubPanelGraphic.PanelStyle.Badge);
         so.ApplyModifiedPropertiesWithoutUndo();
         var counter=Label("Distance",footer,Mathf.RoundToInt(config.MilestoneAt(0))+" М",9,Vector2.zero,new Vector2(58,14));Ref(view,"counter",counter);
-        so.Update();var badges=so.FindProperty("badges");badges.arraySize=7;
-        for(int i=0;i<7;i++)
+        so.Update();var badges=so.FindProperty("badges");badges.arraySize=8;
+        for(int i=0;i<8;i++)
         {
             var cell=Rect("Bonus "+(i+1),cabinet,new Vector2(-25+i%4*17,-103-i/4*14),new Vector2(16,13));
             var frame=Panel(cell,HubPanelGraphic.PanelStyle.Inset);frame.raycastTarget=true;

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum KatokBonusKind { Motor=0, Turbo=1, Ice=2, Slime=3, Drain=4, Heat=5, Mark=6 }
+public enum KatokBonusKind { Motor=0, Turbo=1, Ice=2, Slime=3, Drain=4, Heat=5, Mark=6, Damage=7 }
 
 [CreateAssetMenu(menuName="Drill/Katok bonus catalog")]
 public sealed class KatokBonusCatalog : ScriptableObject
@@ -16,7 +16,7 @@ public sealed class KatokBonusCatalog : ScriptableObject
         public float Power(int rank)=>rank>=2?strongPower:normalPower;
         public float Duration(int rank)=>rank>=2?strongDuration:normalDuration;
     }
-    public Entry[] entries=new Entry[7];
+    public Entry[] entries=new Entry[8];
     [Tooltip("Absolute depths before the repeating interval cycle.")]
     public float[] openingMilestones={400,500,700,900,1000};
     [Tooltip("Distances between later spins, repeated in order after the last opening depth.")]
@@ -128,6 +128,7 @@ public sealed class KatokBonusCatalog : ScriptableObject
             case KatokBonusKind.Slime:return "Ракета снижает скорость на "+percent+"% на "+duration+" с.";
             case KatokBonusKind.Drain:return "Ракета отнимает "+Mathf.RoundToInt(e.Power(rank))+" хода. Без урона здоровью.";
             case KatokBonusKind.Heat:return "Восстановление хода дольше на "+percent+"% в течение "+duration+" с.";
+            case KatokBonusKind.Damage:return "Ракета наносит "+Mathf.RoundToInt(e.Power(rank))+" урон здоровью.";
             default:return "Попадание ускоряет Каток на "+percent+"% на "+duration+" с.";
         }
     }
@@ -136,11 +137,11 @@ public sealed class KatokBonusCatalog : ScriptableObject
 /// <summary>Bounded per-run data and a separate RNG; never touches world/drop RNG or saves.</summary>
 public sealed class KatokBonusRun
 {
-    readonly int[] ranks=new int[7];
-    readonly int[] rockets=new int[7];
+    readonly int[] ranks=new int[8];
+    readonly int[] rockets=new int[8];
     int rocketLimit=5;
     readonly System.Random random;
-    readonly int[] eligible=new int[7];
+    readonly int[] eligible=new int[8];
     bool unresolved;
     public readonly KatokBonusKind[] Result=new KatokBonusKind[3];
     public int CompletedMilestones {get;private set;}
@@ -150,7 +151,7 @@ public sealed class KatokBonusRun
     public bool ResultChanged {get;private set;}
     public int FailureStreak {get;private set;}
     public int SuccessfulSpins {get;private set;}
-    public bool HasUpgradesAvailable {get {for(int i=0;i<7;i++)if(ranks[i]<2||(i>=2&&rockets[i]<rocketLimit))return true;return false;}}
+    public bool HasUpgradesAvailable {get {for(int i=0;i<8;i++)if(ranks[i]<2||(i>=2&&rockets[i]<rocketLimit))return true;return false;}}
     public int Pending=>Mathf.Max(0,ReachedMilestones-CompletedMilestones);
     public KatokBonusRun(int seed){random=new System.Random(seed);Result[0]=KatokBonusKind.Motor;Result[1]=KatokBonusKind.Ice;Result[2]=KatokBonusKind.Heat;}
     public int Rank(KatokBonusKind kind)=>ranks[(int)kind];
@@ -177,23 +178,23 @@ public sealed class KatokBonusRun
             // The first won upgrade is a directly slowing rocket, so the
             // announced rocket mechanic is present in every ordinary run.
             bool hasSlowingRocket=ranks[(int)KatokBonusKind.Ice]>0||ranks[(int)KatokBonusKind.Slime]>0;
-            for(int i=0;i<7;i++)if(Eligible(i,rank)&&(hasSlowingRocket||i==(int)KatokBonusKind.Ice||i==(int)KatokBonusKind.Slime))eligible[count++]=i;
+            for(int i=0;i<8;i++)if(Eligible(i,rank)&&(hasSlowingRocket||i==(int)KatokBonusKind.Ice||i==(int)KatokBonusKind.Slime))eligible[count++]=i;
             // When no ordinary unlock or rocket stack remains, show a real
             // triple for an available rank upgrade; never waste a win.
-            if(count==0&&rank==1){rank=2;for(int i=0;i<7;i++)if(Eligible(i,rank))eligible[count++]=i;}
+            if(count==0&&rank==1){rank=2;for(int i=0;i<8;i++)if(Eligible(i,rank))eligible[count++]=i;}
             if(count==0)rank=0;
         }
         if(rank==0)
         {
-            int a=random.Next(7),b=(a+1+random.Next(6))%7,c;
-            do{c=random.Next(7);}while(c==a||c==b);
+            int a=random.Next(8),b=(a+1+random.Next(7))%8,c;
+            do{c=random.Next(8);}while(c==a||c==b);
             Result[0]=(KatokBonusKind)a;Result[1]=(KatokBonusKind)b;Result[2]=(KatokBonusKind)c;
         }
         else
         {
             int chosen=eligible[random.Next(count)];
             Result[0]=Result[1]=(KatokBonusKind)chosen;
-            Result[2]=rank==2?(KatokBonusKind)chosen:(KatokBonusKind)((chosen+1+random.Next(6))%7);
+            Result[2]=rank==2?(KatokBonusKind)chosen:(KatokBonusKind)((chosen+1+random.Next(7))%8);
             int swap=random.Next(3);var temp=Result[2];Result[2]=Result[swap];Result[swap]=temp;
         }
         Evaluate(Result[0],Result[1],Result[2],out var kind,out int resultRank);
@@ -212,7 +213,7 @@ public sealed class KatokBonusRun
     }
     public bool Grant(KatokBonusKind kind,int rank,int salvo=1)
     {
-        int n=(int)kind;if(n<0||n>=7||rank<1)return false;
+        int n=(int)kind;if(n<0||n>=8||rank<1)return false;
         int nextRank=Mathf.Max(ranks[n],Mathf.Clamp(rank,1,2));
         int nextRockets=n>=2?Mathf.Max(rockets[n],Mathf.Clamp(salvo,1,rocketLimit)):0;
         if(nextRank==ranks[n]&&nextRockets==rockets[n])return false;

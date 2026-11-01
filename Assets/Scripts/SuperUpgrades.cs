@@ -71,9 +71,10 @@ public sealed class SuperUpgrades : MonoBehaviour
     void Update()
     {
         bool boosting=hub!=null&&hub.IsReactiveBoosting&&player!=null&&!player.IsDead;
-        if(boosting&&!boostFaceActive&&faceRenderer!=null&&boostFace!=null)
+        bool dashFace=(boosting||(movement!=null&&movement.IsDashing))&&player!=null&&!player.IsDead;
+        if(dashFace&&!boostFaceActive&&faceRenderer!=null&&boostFace!=null)
         {normalFace=faceRenderer.sprite;faceRenderer.sprite=boostFace;boostFaceActive=true;}
-        else if(!boosting)RestoreBoostFace();
+        else if(!dashFace)RestoreBoostFace();
         if(boostFaceActive&&faceRenderer!=null&&boostFaceOpen!=null)
             faceRenderer.sprite=Mathf.FloorToInt(Time.time*7)%3==0?boostFace:boostFaceOpen;
         if(boostTrail!=null)

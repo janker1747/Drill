@@ -47,7 +47,7 @@ public sealed class RunItemView:MonoBehaviour
         bool upgrading=items.Inventory.Count==6;
         title.text=upgrading?"УЛУЧШИТЕ ПРЕДМЕТ":"ВЫБЕРИТЕ ПРЕДМЕТ";
         hint.text=upgrading?"ЧИСЛА: БЫЛО → СТАНЕТ":"СЛОТЫ: "+items.Inventory.Count+" / 6 — ВЫБЕРИТЕ ОДИН";
-        rerollLabel.text="ОБНОВИТЬ: "+draft.Rerolls;reroll.interactable=draft.Rerolls>0;
+        rerollLabel.text="ОБНОВИТЬ: "+draft.RerollPrice;reroll.interactable=draft.CanReroll;
         for(int i=0;i<cards.Length;i++)
         {
             var card=cards[i];bool visible=i<draft.Service.OfferCount;card.root.gameObject.SetActive(visible);if(!visible)continue;
@@ -66,13 +66,16 @@ public sealed class RunItemView:MonoBehaviour
     private void AnimateReveal()
     {
         if(!revealActive)return;
+        bool showActions=revealTime>=.45f;
+        if(reroll.gameObject.activeSelf!=showActions)reroll.gameObject.SetActive(showActions);
+        if(skip.gameObject.activeSelf!=showActions)skip.gameObject.SetActive(showActions);
         float panel=Mathf.Clamp01(revealTime/.22f);panel=1-(1-panel)*(1-panel)*(1-panel);
         if(modalGroup!=null)modalGroup.alpha=panel;
         design.localScale=Vector3.one*designScale*Mathf.Lerp(.92f,1f,panel);
         bool complete=true;
         for(int i=0;i<cards.Length;i++)
         {
-            float t=Mathf.Clamp01((revealTime-.07f-i*.075f)/.24f);
+            float t=Mathf.Clamp01((revealTime-.45f-i*.075f)/.24f);
             float eased=1-(1-t)*(1-t)*(1-t);
             cards[i].root.localScale=Vector3.one*(Mathf.Lerp(.84f,1f,eased)+.045f*Mathf.Sin(Mathf.PI*t)*(1-t));
             if(cardGroups!=null&&i<cardGroups.Length&&cardGroups[i]!=null)
@@ -106,6 +109,7 @@ public sealed class RunItemView:MonoBehaviour
         if(!bound)return;
         if(canvasRect.rect.size!=lastSize||Screen.safeArea!=lastSafe)Layout();
         if(revealActive){revealTime+=Time.unscaledDeltaTime;AnimateReveal();}
+        if(draft!=null&&draft.IsOpen){reroll.interactable=draft.CanReroll;skip.interactable=draft.InputReady;}
         if(!hud.gameObject.activeSelf)return;
         for(int i=0;i<items.Inventory.Count;i++)
         {
@@ -140,10 +144,11 @@ public sealed class RunItemView:MonoBehaviour
         ((RectTransform)reroll.transform).anchoredPosition=new Vector2(-82,-native.y*.5f+30);
         ((RectTransform)skip.transform).anchoredPosition=new Vector2(82,-native.y*.5f+30);
         float hudScale=Mathf.Min(3f,Mathf.Min(width*.14f/64,height*.65f/360));
-        hud.anchorMin=hud.anchorMax=hud.pivot=new Vector2(1,.5f);
+        hud.anchorMin=hud.anchorMax=hud.pivot=new Vector2(1,1);
         hud.sizeDelta=new Vector2(64,360);hud.localScale=Vector3.one*hudScale;
         float rightInset=(Screen.width-safe.xMax)/Mathf.Max(1,Screen.width)*size.x;
-        hud.anchoredPosition=new Vector2(-rightInset-8*hudScale,design.anchoredPosition.y);
+        float topInset=(Screen.height-safe.yMax)/Mathf.Max(1,Screen.height)*size.y;
+        hud.anchoredPosition=new Vector2(-rightInset-8*hudScale,-topInset-75*hudScale);
         for(int i=0;i<slots.Length;i++)
         {
             var slot=slots[i].frame.rectTransform;

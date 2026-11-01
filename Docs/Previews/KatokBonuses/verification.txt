@@ -1,6 +1,6 @@
-PASS Seven configured bonuses and 18 original exhaust frames
-PASS All five rocket colors reference the existing atlas
-PASS All 343 reel combinations classify correctly
+PASS Eight configured bonuses and 18 original exhaust frames
+PASS All six rockets reference the existing atlas
+PASS All 512 reel combinations classify correctly
 PASS No spin before 400m
 PASS Backtracking does not retrigger 400m
 PASS Skipped opening and cyclic milestones queue; a result settles only once

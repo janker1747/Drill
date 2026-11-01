@@ -90,21 +90,21 @@ public static class KatokBonusesVerification
         try
         {
             var config=AssetDatabase.LoadAssetAtPath<KatokBonusCatalog>(KatokBonusesSetup.ConfigPath);
-            Check(config.entries.Length==7&&config.entries.All(e=>e!=null&&e.icon!=null)&&config.exhaustFrames.Length==18,"Seven configured bonuses and 18 original exhaust frames");
-            Check(new[]{2,3,4,5,6}.All(i=>AssetDatabase.GetAssetPath(config.entries[i].icon).EndsWith("DigAssets_Sheet-export.png")),"All five rocket colors reference the existing atlas");
+            Check(config.entries.Length==8&&config.entries.All(e=>e!=null&&e.icon!=null)&&config.exhaustFrames.Length==18,"Eight configured bonuses and 18 original exhaust frames");
+            Check(new[]{2,3,4,5,6,7}.All(i=>AssetDatabase.GetAssetPath(config.entries[i].icon).EndsWith("DigAssets_Sheet-export.png")),"All six rockets reference the existing atlas");
             int zero=0,pair=0,triple=0;
-            for(int a=0;a<7;a++)for(int b=0;b<7;b++)for(int c=0;c<7;c++)
+            for(int a=0;a<8;a++)for(int b=0;b<8;b++)for(int c=0;c<8;c++)
             {
                 KatokBonusRun.Evaluate((KatokBonusKind)a,(KatokBonusKind)b,(KatokBonusKind)c,out var kind,out int rank);
                 if(rank==0)zero++;else if(rank==1)pair++;else triple++;
                 if(rank>0&&((int)kind!=a&&(int)kind!=b))throw new Exception("Wrong matching symbol");
             }
-            Check(zero==210&&pair==126&&triple==7,"All 343 reel combinations classify correctly");
+            Check(zero==336&&pair==168&&triple==8,"All 512 reel combinations classify correctly");
             var run=new KatokBonusRun(42);run.ObserveDepth(399,config);Check(run.Pending==0,"No spin before 400m");
             run.ObserveDepth(400,config);run.ObserveDepth(300,config);Check(run.Pending==1,"Backtracking does not retrigger 400m");
             run.ObserveDepth(3500,config);run.Roll(config);Check(run.Resolve()&&!run.Resolve()&&run.Pending==11,"Skipped opening and cyclic milestones queue; a result settles only once");
             run.Grant(KatokBonusKind.Ice,2);Check(!run.Grant(KatokBonusKind.Ice,1)&&run.Rank(KatokBonusKind.Ice)==2,"Enhanced replaces normal and cannot downgrade");
-            for(int i=0;i<7;i++)run.Grant((KatokBonusKind)i,2,config.maximumRocketsPerSalvo);run.Roll(config);Check(run.ResultRank==0,"All-max pool still produces a safe no-match result");
+            for(int i=0;i<8;i++)run.Grant((KatokBonusKind)i,2,config.maximumRocketsPerSalvo);run.Roll(config);Check(run.ResultRank==0,"All-max pool still produces a safe no-match result");
             var random=new KatokBonusRun(2317);int pairs=0,triples=0;for(int i=0;i<10000;i++){random.Roll(config);if(random.ResultRank==1)pairs++;if(random.ResultRank==2)triples++;}
             Check(pairs>3300&&pairs<3700&&triples>400&&triples<600,"Configured 60/35/5 result distribution");
             using(var f=new Fixture())

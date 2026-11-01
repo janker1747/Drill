@@ -46,27 +46,32 @@ public sealed class RunItemDraft:MonoBehaviour
     [SerializeField] private HubController hub;
     [SerializeField] private RunPauseController pause;
     [SerializeField] private RunItemView view;
-    [SerializeField,Min(0)] private int rerolls=2;
+    [SerializeField,Min(0)] private float inputDelay=.65f;
     private ItemDraftService service;
     private int pendingRewards,lastRewardedLevel;
     private bool starterDone,starterPending,choosing;
     public bool IsOpen {get;private set;}
-    public int Rerolls {get;private set;}
+    private int rerollsUsed;
+    private float inputReadyAt;
+    public long RerollPrice=>100L*(rerollsUsed+1L);
+    public bool InputReady=>Time.unscaledTime>=inputReadyAt;
+    public bool CanReroll=>InputReady&&(items?.Economy?.Progression?.Balance??0)>=RerollPrice;
     public int PendingRewards=>pendingRewards;
     public ItemDraftService Service=>service;
     private void Awake()
     {
         if(items==null)items=GetComponent<RunItemController>();if(movement==null)movement=GetComponent<PlayerMovement>();
-        if(hub==null)hub=GetComponent<HubController>();if(pause==null)pause=GetComponent<RunPauseController>();Rerolls=rerolls;
+        if(hub==null)hub=GetComponent<HubController>();if(pause==null)pause=GetComponent<RunPauseController>();
     }
     private void Start()
     {
         service=new ItemDraftService(items,items.Economy?.Artifacts,unchecked((int)(items.Economy?.Inventory?.RunNumber??0)*7919+Environment.TickCount));
-        lastRewardedLevel=items.Player.Level;items.Player.LevelChanged+=LevelChanged;items.Player.Died+=OnDeath;
+        lastRewardedLevel=items.Player.Level;items.Player.LevelChanged+=LevelChanged;items.Player.Died+=OnDeath;items.Player.RunPhaseChanged+=OnPhase;
         view?.Bind(this,items);
     }
     private void OnDestroy()
-    {if(items!=null&&items.Player!=null){items.Player.LevelChanged-=LevelChanged;items.Player.Died-=OnDeath;}}
+    {if(items!=null&&items.Player!=null){items.Player.LevelChanged-=LevelChanged;items.Player.Died-=OnDeath;items.Player.RunPhaseChanged-=OnPhase;}}
+    private void OnPhase(RunPhase phase){if(phase==RunPhase.WaitingForStart)rerollsUsed=0;}
     private void OnDisable(){IsOpen=false;if(pause!=null)pause.Set(RunPauseReason.ItemChoice,false);}
     private void LevelChanged(int level)
     {if(level<=lastRewardedLevel)return;pendingRewards+=level-lastRewardedLevel;lastRewardedLevel=level;}
@@ -94,17 +99,17 @@ public sealed class RunItemDraft:MonoBehaviour
             else{items.Economy?.Inventory?.AddBonus(3L*pendingRewards);pendingRewards=0;}
             return;
         }
-        IsOpen=true;movement.DiscardInput();pause.Set(RunPauseReason.ItemChoice,true);view?.Show(true);view?.Refresh();
+        IsOpen=true;inputReadyAt=Time.unscaledTime+inputDelay;movement.DiscardInput();pause.Set(RunPauseReason.ItemChoice,true);view?.Show(true);view?.Refresh();
     }
     public bool Choose(int index)
     {
-        if(!IsOpen||choosing||index<0||index>=service.OfferCount||items.Player.IsDead)return false;
+        if(!IsOpen||!InputReady||choosing||index<0||index>=service.OfferCount||items.Player.IsDead)return false;
         choosing=true;
         bool success=items.TryTake(service.Offers[index]);
         if(success)ConsumeReward();choosing=false;return success;
     }
-    public void Skip(){if(IsOpen&&!choosing&&!items.Player.IsDead){choosing=true;ConsumeReward();choosing=false;}}
-    public void Reroll(){if(!IsOpen||choosing||Rerolls<=0)return;Rerolls--;service.Roll();view?.Refresh();}
+    public void Skip(){if(IsOpen&&InputReady&&!choosing&&!items.Player.IsDead){choosing=true;ConsumeReward();choosing=false;}}
+    public void Reroll(){if(!IsOpen||choosing||!CanReroll||items.Economy?.Progression?.TrySpend(RerollPrice)!=true)return;rerollsUsed++;service.Roll();inputReadyAt=Time.unscaledTime+inputDelay;view?.Refresh();}
     private void ConsumeReward()
     {
         bool launch=starterPending;
@@ -112,7 +117,7 @@ public sealed class RunItemDraft:MonoBehaviour
         if(!launch&&pendingRewards>0)
         {
             service.Roll();
-            if(service.OfferCount>0){view?.Refresh();return;}
+            if(service.OfferCount>0){inputReadyAt=Time.unscaledTime+inputDelay;view?.Refresh();return;}
             items.Economy?.Inventory?.AddBonus(3L*pendingRewards);pendingRewards=0;
         }
         IsOpen=false;view?.Show(false);movement.DiscardInput();pause.Set(RunPauseReason.ItemChoice,false);

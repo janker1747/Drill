@@ -52,6 +52,7 @@ public sealed class PlayerPursuitStatus : MonoBehaviour
             case KatokBonusKind.Heat:
                 heatPower=Mathf.Max(HeatSeconds>0?heatPower:0,power);HeatSeconds=Mathf.Max(HeatSeconds,duration);break;
             case KatokBonusKind.Mark:MarkSeconds=Mathf.Max(MarkSeconds,duration);source?.ApplyMark(rank);break;
+            case KatokBonusKind.Damage:player.TakeDamage(Mathf.Max(1,Mathf.RoundToInt(power)));break;
             default:return false;
         }
         Notify();return true;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-30),DisallowMultipleComponent]
@@ -41,6 +42,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
     public event Action<int,bool> SpinResolved;
     private RockMines mines;
     private HubController hub;
+    private KatokPressure pressure;
     private int quickThroughMilestone;
     private float mineSpeedBonus;
     float windup,warningDuration,rocketWait,turboWait,gap,markPower,flight,flightDuration,plannedFlight,impactSeconds,exhaustClock;
@@ -56,6 +58,14 @@ public sealed class KatokRunBonuses : MonoBehaviour
     Vector3 rocketScale=Vector3.one;
     Color impactColor;
     readonly Vector3[] corners=new Vector3[5];
+    readonly KatokBonusKind[] volley=new KatokBonusKind[30];
+    readonly int[] volleyRanks=new int[30];
+    readonly Vector2Int[] volleyTargets=new Vector2Int[30];
+    readonly Vector3[] mineQueue=new Vector3[128];
+    readonly Vector3[] dangerQueue=new Vector3[128];
+    readonly HashSet<Vector2Int> dangerCells=new HashSet<Vector2Int>();
+    readonly LineRenderer[] dangerLines=new LineRenderer[128];
+    int volleyLength,volleyIndex,targetCount;
     public float SpeedMultiplier
     {
         get
@@ -65,12 +75,14 @@ public sealed class KatokRunBonuses : MonoBehaviour
             float bonus=engine>0?catalog.Get(KatokBonusKind.Motor).Power(engine):0;
             if(TurboSeconds>0)bonus+=catalog.Get(KatokBonusKind.Turbo).Power(Run.Rank(KatokBonusKind.Turbo));
             if(MarkSeconds>0)bonus+=markPower;
+            if(pressure!=null)bonus+=pressure.SpeedBonus;
             return Mathf.Clamp(1+bonus,1,Mathf.Max(1,catalog.maximumSpeedMultiplier))+mineSpeedBonus;
         }
     }
     void Awake()
     {
         if(controller==null)controller=GetComponent<ChazerController>();
+        pressure=GetComponent<KatokPressure>();
         if(player==null)player=FindFirstObjectByType<PlayerSystem>();
         if(player!=null)
         {
@@ -82,6 +94,8 @@ public sealed class KatokRunBonuses : MonoBehaviour
         if(gameCamera==null)gameCamera=Camera.main;
         mines=FindFirstObjectByType<RockMines>();
         if(rocket!=null)rocketScale=rocket.transform.localScale;
+        if(targetOutline!=null)for(int i=0;i<dangerLines.Length;i++)
+        {dangerLines[i]=Instantiate(targetOutline,targetOutline.transform.parent);dangerLines[i].name="Mine danger cell";dangerLines[i].enabled=false;}
         Run=new KatokBonusRun(unchecked(Environment.TickCount*397+GetInstanceID()));
         rocketWait=catalog!=null?catalog.rocketCooldown:18;turboWait=catalog!=null?catalog.turboCooldown:14;
         HideVisuals();
@@ -200,16 +214,23 @@ public sealed class KatokRunBonuses : MonoBehaviour
         }
         else if(!HasProjectile&&impactSeconds<=0&&gap<=0&&InView(player.transform.position))
         {
-            if(SalvoRemaining>0){SalvoRemaining--;BeginWarning(salvoKind,true);RenderVisuals(dt);return;}
+            if(SalvoRemaining>0){SalvoRemaining--;BeginWarning(volley[volleyIndex++],true);RenderVisuals(dt);return;}
             bool rocketReady=rocketWait<=0&&HasWeapons();
             bool turboReady=turboWait<=0&&Run.Rank(KatokBonusKind.Turbo)>0&&TurboSeconds<=0&&InView(transform.position);
             // Shared warning/attack slot: several systems never attack together.
-            if(rocketReady)BeginWarning(NextWeapon());
+            if(rocketReady){BuildVolley();if(volleyLength>0){SalvoRemaining=volleyLength-1;BeginWarning(volley[volleyIndex++],true);}}
             else if(turboReady)BeginWarning(KatokBonusKind.Turbo);
         }
         RenderVisuals(dt);
     }
-    bool HasWeapons(){for(int i=2;i<7;i++)if(Run.Rank((KatokBonusKind)i)>0)return true;return false;}
+    bool HasWeapons(){for(int i=2;i<8;i++)if(Run.Rank((KatokBonusKind)i)>0)return true;return false;}
+    void BuildVolley()
+    {
+        volleyLength=volleyIndex=targetCount=0;
+        for(int round=0;round<catalog.maximumRocketsPerSalvo;round++)
+            for(int i=2;i<8&&volleyLength<volley.Length;i++)
+            {var kind=(KatokBonusKind)i;if(Run.Rank(kind)>0&&Run.RocketCount(kind)>round){volley[volleyLength]=kind;volleyRanks[volleyLength++]=Run.Rank(kind);}}
+    }
     KatokBonusKind NextWeapon()
     {
         for(int i=0;i<5;i++){int n=2+(weaponCursor-2+i)%5;if(Run.Rank((KatokBonusKind)n)>0){weaponCursor=2+(n-1)%5;return (KatokBonusKind)n;}}
@@ -218,24 +239,30 @@ public sealed class KatokRunBonuses : MonoBehaviour
     void BeginWarning(KatokBonusKind kind,bool continuation=false)
     {
         PreparingKind=kind;IsWinding=true;
-        if(kind>=KatokBonusKind.Ice&&!continuation)
-        {salvoKind=kind;salvoRank=Run.Rank(kind);SalvoRemaining=Mathf.Max(0,Run.RocketCount(kind)-1);}
+        if(kind>=KatokBonusKind.Ice)salvoRank=continuation&&volleyIndex>0&&volleyIndex<=volleyLength?volleyRanks[volleyIndex-1]:Run.Rank(kind);
         // Predict once before the telegraph. The announced landing cell never
         // follows a dodge, even after launch or after the pursuer leaves view.
         AimPosition=kind==KatokBonusKind.Turbo?transform.position:PredictLanding();
         // If a mine is close to the predicted landing point, aim at it so the
         // area attack can actually threaten the player's route. The warning
         // remains fixed and shows the full area before launch.
-        if(kind!=KatokBonusKind.Turbo&&mines!=null&&movement!=null&&!mines.HasMine(AimPosition))
+        if(kind!=KatokBonusKind.Turbo&&movement!=null)
         {
-            Vector3 predicted=AimPosition;Vector2 size=movement.CellSize;
-            bool found=false;
-            for(int y=-1;y<=1&&!found;y++)for(int x=-1;x<=1&&!found;x++)
+            Vector3 predicted=AimPosition;Vector2 size=movement.CellSize;Vector3 best=predicted;
+            float bestScore=float.NegativeInfinity;
+            for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++)
             {
-                if(x==0&&y==0)continue;
                 Vector3 candidate=predicted+new Vector3(x*size.x,y*size.y,0);
-                if(InView(candidate)&&mines.HasMine(candidate)){AimPosition=candidate;found=true;}
+                if(!InView(candidate))continue;
+                Vector3 current=movement.ProgressPosition;
+                if(Mathf.Abs(candidate.x-current.x)>size.x*2.5f||Mathf.Abs(candidate.y-current.y)>size.y*2.5f)continue;
+                Vector2Int cell=new Vector2Int(Mathf.RoundToInt(candidate.x/size.x),Mathf.RoundToInt(candidate.y/size.y));
+                bool used=false;for(int i=0;i<targetCount;i++)if(volleyTargets[i]==cell){used=true;break;}
+                if(used)continue;
+                float score=(mines!=null&&mines.HasMine(candidate)?100f:0f)-Mathf.Abs(x)-Mathf.Abs(y)+UnityEngine.Random.value*.2f;
+                if(score>bestScore){bestScore=score;best=candidate;}
             }
+            AimPosition=best;if(targetCount<volleyTargets.Length)volleyTargets[targetCount++]=new Vector2Int(Mathf.RoundToInt(best.x/size.x),Mathf.RoundToInt(best.y/size.y));
         }
         warningDuration=kind==KatokBonusKind.Turbo?Mathf.Max(.3f,catalog.warningSeconds):Mathf.Max(.2f,catalog.rocketWarningSeconds);
         plannedFlight=PreferredFlightTime(Vector3.Distance(ShotOrigin(AimPosition),AimPosition));
@@ -301,7 +328,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
         flight=flightDuration=plannedFlight;
         HasProjectile=true;ShotsFired++;
         projectileKind=PreparingKind;projectileRank=salvoRank;
-        if(rocket!=null){rocket.sprite=catalog.Get(PreparingKind).icon;rocket.transform.rotation=Quaternion.FromToRotation(Vector3.down,direction);}
+        if(rocket!=null){rocket.sprite=catalog.Get(PreparingKind).icon;rocket.color=PreparingKind==KatokBonusKind.Damage?new Color(1f,.4f,.3f):Color.white;rocket.transform.rotation=Quaternion.FromToRotation(Vector3.down,direction);}
     }
     void AdvanceProjectile(float dt)
     {
@@ -317,12 +344,22 @@ public sealed class KatokRunBonuses : MonoBehaviour
             Vector3 atImpact=Vector3.Lerp(previousPlayer,player.transform.position,used/Mathf.Max(.0001f,dt));
             var mineKind=mines!=null?mines.DetonateKind(AimPosition):RockMineKind.None;
             bool mine=mineKind==RockMineKind.Area;
-            if(mineKind==RockMineKind.PursuerSpeed)mineSpeedBonus+=.001f;
             Vector2 cell=movement!=null?movement.CellSize:new Vector2(3,3);
             float radiusX=mine?cell.x*1.5f:ImpactRadius;
             float radiusY=mine?cell.y*1.5f:ImpactRadius;
-            if(Mathf.Abs(atImpact.x-AimPosition.x)<radiusX&&Mathf.Abs(atImpact.y-AimPosition.y)<radiusY)
+            bool hit=Mathf.Abs(atImpact.x-AimPosition.x)<radiusX&&Mathf.Abs(atImpact.y-AimPosition.y)<radiusY;
+            if(mineKind==RockMineKind.Beacon)hit=InCross(atImpact,AimPosition,cell);
+            bool marked=mineKind==RockMineKind.Beacon&&hit;
+            if(mineKind==RockMineKind.PursuerSpeed)mineSpeedBonus+=.001f;
+            if(mine){int head=0,tail=1;mineQueue[0]=AimPosition;while(head<tail){Vector3 origin=mineQueue[head++];for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+                if(x==0&&y==0)continue;Vector3 pos=origin+new Vector3(x*cell.x,y*cell.y,0);var k=mines.DetonateKind(pos);if(k==RockMineKind.None)continue;
+                if(k==RockMineKind.PursuerSpeed)mineSpeedBonus+=.001f;
+                if(k==RockMineKind.Beacon&&InCross(atImpact,pos,cell))marked=true;
+                if(k==RockMineKind.Area){if(Mathf.Abs(atImpact.x-pos.x)<cell.x*1.5f&&Mathf.Abs(atImpact.y-pos.y)<cell.y*1.5f)hit=true;if(tail<mineQueue.Length)mineQueue[tail++]=pos;}
+            }}}
+            if(hit)
             {ProjectileHits++;statuses?.ApplyRocket(projectileKind,projectileRank);}
+            if(marked)statuses?.ApplyRocket(KatokBonusKind.Mark,1);
             projectilePosition=AimPosition;HasProjectile=false;
             gap=SalvoRemaining>0?Mathf.Max(.05f,catalog.salvoGap):catalog.abilityGap;
             if(SalvoRemaining<=0)rocketWait=catalog.rocketCooldown;
@@ -331,6 +368,35 @@ public sealed class KatokRunBonuses : MonoBehaviour
             RocketImpact?.Invoke(AimPosition);
         }
         previousPlayer=player.transform.position;
+    }
+    static bool InCross(Vector3 point,Vector3 center,Vector2 cell)
+    {float x=Mathf.Abs(point.x-center.x)/cell.x,y=Mathf.Abs(point.y-center.y)/cell.y;return x<.5f&&y<1.5f||y<.5f&&x<1.5f;}
+    void RenderMineDanger(Vector3 center,Color color,bool active)
+    {
+        int shown=0;
+        if(active&&mines!=null&&movement!=null&&dangerLines[0]!=null)
+        {
+            var first=mines.KindAt(center);Vector2 size=movement.CellSize;
+            if(first==RockMineKind.Area||first==RockMineKind.Beacon)
+            {
+                dangerCells.Clear();int head=0,tail=1;dangerQueue[0]=center;
+                while(head<tail&&shown<dangerLines.Length)
+                {
+                    Vector3 origin=dangerQueue[head++];var kind=mines.KindAt(origin);
+                    for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)
+                    {
+                        if(kind==RockMineKind.Beacon&&Mathf.Abs(x)+Mathf.Abs(y)>1)continue;
+                        Vector3 pos=origin+new Vector3(x*size.x,y*size.y,0);
+                        var key=new Vector2Int(Mathf.RoundToInt(pos.x/size.x),Mathf.RoundToInt(pos.y/size.y));
+                        if(!dangerCells.Add(key))continue;
+                        if(shown<dangerLines.Length){var line=dangerLines[shown++];line.enabled=InView(pos);if(line.enabled)Square(line,pos,Mathf.Min(size.x,size.y)*.48f,color);}
+                        var next=mines.KindAt(pos);
+                        if(kind==RockMineKind.Area&&(next==RockMineKind.Area||next==RockMineKind.Beacon)&&tail<dangerQueue.Length)dangerQueue[tail++]=pos;
+                    }
+                }
+            }
+        }
+        for(int i=shown;i<dangerLines.Length;i++)if(dangerLines[i]!=null)dangerLines[i].enabled=false;
     }
     float ImpactRadius=>(movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y):3)*Mathf.Clamp(catalog.rocketImpactRadiusCells,.15f,.49f);
     void Impact(Vector3 position,Color color){impactPosition=position;impactColor=color;impactSeconds=.25f;}
@@ -366,12 +432,13 @@ public sealed class KatokRunBonuses : MonoBehaviour
         var markerKind=HasProjectile?projectileKind:PreparingKind;
         bool marked=(landing||warning)&&InView(marker);
         Color tint=catalog.Get(markerKind).color;
+        RenderMineDanger(marker,tint,landing&&marked);
         float remaining=HasProjectile?flight:windup+plannedFlight;
         float fraction=Mathf.Clamp01(remaining/Mathf.Max(.1f,warningDuration+(HasProjectile?flightDuration:plannedFlight)));
         if(targetOutline!=null)
         {
             targetOutline.enabled=marked;
-            if(marked){var c=Color.Lerp(tint,Color.white,.2f+.2f*Mathf.Sin((1-fraction)*28));float danger=landing&&mines!=null&&mines.KindAt(marker)==RockMineKind.Area&&movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y)*1.5f:ImpactRadius;Square(targetOutline,marker,landing?danger:1.28f,c);}
+            if(marked){var c=Color.Lerp(tint,Color.white,.2f+.2f*Mathf.Sin((1-fraction)*28));var mineKind=mines!=null?mines.KindAt(marker):RockMineKind.None;float danger=landing&&(mineKind==RockMineKind.Area||mineKind==RockMineKind.Beacon)&&movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y)*1.5f:ImpactRadius;Square(targetOutline,marker,landing?danger:1.28f,c);}
         }
         if(targetCountdown!=null)
         {targetCountdown.enabled=marked&&landing;if(targetCountdown.enabled)Square(targetCountdown,marker,Mathf.Max(.12f,ImpactRadius*fraction),tint);}
@@ -428,6 +495,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
         if(rocket!=null)rocket.enabled=false;if(rocketExhaust!=null)rocketExhaust.enabled=false;
         if(warningIcon!=null)warningIcon.enabled=false;if(turboExhaust!=null)turboExhaust.enabled=false;
         if(targetOutline!=null)targetOutline.enabled=false;if(targetCountdown!=null)targetCountdown.enabled=false;if(impactOutline!=null)impactOutline.enabled=false;
+        for(int i=0;i<dangerLines.Length;i++)if(dangerLines[i]!=null)dangerLines[i].enabled=false;
     }
     void EndRun()
     {

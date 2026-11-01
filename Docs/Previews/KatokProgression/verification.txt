@@ -8,7 +8,7 @@ PASS Guaranteed successes all change rank or salvo size; no empty duplicate rewa
 PASS Only rockets gain up to five shots; movement-speed systems do not stack
 PASS A fully upgraded pursuer does not build impossible guaranteed rewards
 PASS 2000 seeded 5000m runs: all wins useful, at least three awards, never more than four consecutive failures
-INFO 5000m awards: min=4, max=14, average=8,48
+INFO 5000m awards: min=4, max=14, average=8,54
 PASS Actual bonus controller processes every queued milestone through 5000m
 PASS Queued spins award real upgrades and restore normal time after completion
 PASS Three-stack weapon launches one rocket and queues two

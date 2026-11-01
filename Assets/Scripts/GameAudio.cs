@@ -39,6 +39,7 @@ public sealed class GameAudio : MonoBehaviour
     private HubController hub;
     private ChazerController chaser;
     private KatokRunBonuses katok;
+    private KatokPressure pressure;
     private Button[] buttons;
     private float lastStep=-100,lastBreak=-100,lastClick=-100,lastPower=-100,lastAlert=-100,lastBoostBreak=-100,lastReel=-100,nextPursuer,nextLowHealth,duckUntil;
     private int prevStep=-1,prevDig=-1,prevImpact=-1,prevExplosion=-1,prevClick=-1,prevMachine=-1,prevBoost=-1;
@@ -50,7 +51,7 @@ public sealed class GameAudio : MonoBehaviour
         musicSetting=Mathf.Clamp01(PlayerPrefs.GetFloat("audio.music",1f));effectsSetting=Mathf.Clamp01(PlayerPrefs.GetFloat("audio.effects",1f));
         player=FindFirstObjectByType<PlayerSystem>();
         if(player!=null){movement=player.GetComponent<PlayerMovement>();hub=player.GetComponent<HubController>();effects=player.GetComponent<PlayerRockEffects>();status=player.GetComponent<PlayerPursuitStatus>();pauseController=player.GetComponent<RunPauseController>();itemDraft=player.GetComponent<RunItemDraft>();}
-        grid=FindFirstObjectByType<RockGridSpawner>();chaser=FindFirstObjectByType<ChazerController>();katok=FindFirstObjectByType<KatokRunBonuses>();
+        grid=FindFirstObjectByType<RockGridSpawner>();chaser=FindFirstObjectByType<ChazerController>();katok=FindFirstObjectByType<KatokRunBonuses>();pressure=chaser!=null?chaser.GetComponent<KatokPressure>():null;
         int count=Mathf.Clamp(voiceCount,4,12);voices=new AudioSource[count];priorities=new int[count];
         for(int i=0;i<count;i++){var a=gameObject.AddComponent<AudioSource>();a.playOnAwake=false;a.spatialBlend=0;a.loop=false;voices[i]=a;}
         ambienceSource=gameObject.AddComponent<AudioSource>();ambienceSource.playOnAwake=false;ambienceSource.spatialBlend=0;ambienceSource.loop=true;ambienceSource.clip=ambient;ambienceSource.volume=0;
@@ -66,6 +67,7 @@ public sealed class GameAudio : MonoBehaviour
         if(effects!=null){effects.EffectApplied+=OnRockEffect;effects.ShieldHit+=OnShieldHit;}
         if(status!=null)status.Changed+=OnStatus;
         if(katok!=null){katok.RocketImpact+=OnRocket;katok.SpinStarted+=OnSpinStart;katok.ReelStopped+=OnReelStopped;katok.SpinResolved+=OnSpinResult;}
+        if(pressure!=null)pressure.WarningStarted+=OnPressureWarning;
         buttons=FindObjectsByType<Button>(FindObjectsInactive.Include,FindObjectsSortMode.None);
         foreach(var b in buttons)if(b!=null)b.onClick.AddListener(OnClick);
     }
@@ -77,6 +79,7 @@ public sealed class GameAudio : MonoBehaviour
         if(effects!=null){effects.EffectApplied-=OnRockEffect;effects.ShieldHit-=OnShieldHit;}
         if(status!=null)status.Changed-=OnStatus;
         if(katok!=null){katok.RocketImpact-=OnRocket;katok.SpinStarted-=OnSpinStart;katok.ReelStopped-=OnReelStopped;katok.SpinResolved-=OnSpinResult;}
+        if(pressure!=null)pressure.WarningStarted-=OnPressureWarning;
         if(buttons!=null)foreach(var b in buttons)if(b!=null)b.onClick.RemoveListener(OnClick);
     }
     private void OnDisable()
@@ -141,6 +144,7 @@ public sealed class GameAudio : MonoBehaviour
     private void OnShieldHit()=>Play(shield,.47f,4,0,false);
     private void OnLevel(int value)=>Play(level,.35f,3,0,false);
     private void OnRocket(Vector3 position)=>PlayWorld(Pick(explosions,ref prevExplosion),position,.60f,4);
+    private void OnPressureWarning()=>Play(warning,.32f,4,0,false);
     private void OnRockEffect(RockEffectKind kind)
     {
         if(Time.unscaledTime-lastPower<.3f)return;

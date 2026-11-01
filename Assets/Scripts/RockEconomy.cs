@@ -43,6 +43,11 @@ public sealed class RockProgression
     private readonly ScanSlotCatalog slotCatalog;
     private SaveData data;
     public long Balance => data.balance;
+    public bool TrySpend(long amount)
+    {
+        if(amount<0||Balance<amount)return false;
+        data.balance-=amount;Save();return true;
+    }
     public string SelectedPilot => string.IsNullOrEmpty(data.selectedPilot) ? "engineer" : data.selectedPilot;
     public bool IsPilotHired(string id) => id == "engineer" || (!string.IsNullOrEmpty(id) && data.hiredPilots.Contains(id));
     public bool HirePilot(string id, int price)

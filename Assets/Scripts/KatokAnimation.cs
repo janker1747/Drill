@@ -16,7 +16,8 @@ public sealed class KatokAnimation : MonoBehaviour
 
     private readonly Plane[] planes = new Plane[6];
     private SpriteRenderer[] parts;
-    private Vector3 previousPosition, bodyOrigin, beaconOrigin;
+    private Vector3 previousPosition, bodyOrigin, beaconOrigin, bodyScale;
+    private Quaternion bodyRotation;
     private float driveTime, beaconTime, coastRemaining;
     private bool ready, hadDrivePose;
     public bool IsInGameCamera { get; private set; }
@@ -36,6 +37,7 @@ public sealed class KatokAnimation : MonoBehaviour
             return;
         }
         bodyOrigin = body.transform.localPosition;
+        bodyScale = body.transform.localScale;bodyRotation=body.transform.localRotation;
         beaconOrigin = beacon.transform.localPosition;
         previousPosition = transform.position;
         ready = true;
@@ -81,7 +83,7 @@ public sealed class KatokAnimation : MonoBehaviour
         IsAnimating = true;
         if(controller.IsStopped){IsAnimating=false;ResetDrivePose();return;}
         VisibleAnimationTime += deltaTime;
-        coastRemaining = moved ? coastTime : Mathf.Max(0f, coastRemaining - deltaTime);
+        coastRemaining = moved ? Mathf.Max(coastTime,.14f) : Mathf.Max(0f, coastRemaining - deltaTime);
         IsDriveAnimating = moved || coastRemaining > 0f;
         if (IsDriveAnimating)
         {
@@ -94,6 +96,9 @@ public sealed class KatokAnimation : MonoBehaviour
             float offset = (frame % 4 == 1 ? 1f : frame % 4 == 3 ? -1f : 0f) * bodyVibration;
             body.transform.localPosition = bodyOrigin + Vector3.up * offset;
             beacon.transform.localPosition = beaconOrigin + Vector3.up * offset;
+            float phase=Mathf.Sin(driveTime*18f);
+            body.transform.localRotation=bodyRotation*Quaternion.Euler(0,0,phase*1.4f);
+            body.transform.localScale=Vector3.Scale(bodyScale,new Vector3(1f+phase*.012f,1f-phase*.012f,1f));
             hadDrivePose = true;
         }
         else ResetDrivePose();
@@ -136,6 +141,7 @@ public sealed class KatokAnimation : MonoBehaviour
         SetFrame(roller, rollerFrames, 0);
         if (!hadDrivePose) return;
         body.transform.localPosition = bodyOrigin;
+        body.transform.localRotation=bodyRotation;body.transform.localScale=bodyScale;
         beacon.transform.localPosition = beaconOrigin;
         hadDrivePose = false;
     }

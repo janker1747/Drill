@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum RockMineKind { None, Area, PursuerSpeed, Fire }
+public enum RockMineKind { None, Area, PursuerSpeed, Fire, Beacon }
 
 /// <summary>Bounded, deterministic mines on visible rocks; cleared mines never damage the underlying rock.</summary>
 [DisallowMultipleComponent]
 public sealed class RockMines : MonoBehaviour
 {
-    [SerializeField, Min(0)] private float unlockDepth=5000;
+    [SerializeField, Min(0)] private float unlockDepth=2500;
     [SerializeField, Range(0,100)] private int chancePercent=7;
     [SerializeField] private Sprite[] mineSprites;
     [SerializeField] private Sprite[] fireFrames;
@@ -44,7 +44,7 @@ public sealed class RockMines : MonoBehaviour
     }
     public bool HasMine(Vector3 position)
     {
-        if(grid==null||player==null||!player.IsPlaying||player.IsDead||player.MaximumDepth<unlockDepth)return false;
+        if(grid==null||player==null||!player.IsPlaying||player.IsDead||player.MaximumDepth<2500)return false;
         Vector2Int c=grid.CellAt(position);
         return !cleared.Contains(c)&&Eligible(c)&&grid.IsVisibleRock(c)&&grid.GetRockHealthAt(position)>0;
     }
@@ -53,8 +53,8 @@ public sealed class RockMines : MonoBehaviour
         if(!HasMine(position))return RockMineKind.None;
         Vector2Int c=grid.CellAt(position);
         unchecked {uint h=(uint)c.x*0x9e3779b9u^(uint)c.y*0x85ebca6bu;h^=h>>16;
-            int count=player.MaximumDepth>=13000?3:player.MaximumDepth>=8000?2:1;
-            return (RockMineKind)(1+h%(uint)count);}
+            int count=player.MaximumDepth>=13000?4:player.MaximumDepth>=8000?3:player.MaximumDepth>=5000?2:1;
+            int kind=(int)(h%(uint)count);return kind==0?RockMineKind.Beacon:(RockMineKind)kind;}
     }
     public bool Detonate(Vector3 position)
     {
@@ -87,7 +87,7 @@ public sealed class RockMines : MonoBehaviour
     {
         if(player!=null&&player.IsPlaying&&!player.IsDead)for(int i=0;i<fire.Length;i++)if(fire[i].Remaining>0)
         {fire[i].Remaining=Mathf.Max(0,fire[i].Remaining-Time.deltaTime);if(fire[i].Remaining==0)fire[i].Visual.enabled=false;else if(fireFrames!=null&&fireFrames.Length>0)fire[i].Visual.sprite=fireFrames[Mathf.FloorToInt(Time.time*7)%fireFrames.Length];}
-        if(grid==null||view==null||player==null||!player.IsPlaying||player.IsDead||player.MaximumDepth<unlockDepth){Hide();return;}
+        if(grid==null||view==null||player==null||!player.IsPlaying||player.IsDead||player.MaximumDepth<2500){Hide();return;}
         refresh-=Time.unscaledDeltaTime;if(refresh>0)return;refresh=.15f;
         Vector2 size=grid.CellSize;Vector2Int center=grid.CellAt(view.transform.position);
         int rx=Mathf.Min(30,Mathf.CeilToInt(view.orthographicSize*view.aspect/size.x)+1);
@@ -98,7 +98,7 @@ public sealed class RockMines : MonoBehaviour
             Vector2Int cell=center+new Vector2Int(x,y);
             if(!Eligible(cell)||cleared.Contains(cell)||!grid.IsVisibleRock(cell))continue;
             var marker=markers[n++];marker.transform.position=grid.WorldAt(cell)+new Vector3(0,0,-.5f);
-            var kind=KindAt(grid.WorldAt(cell));int kindIndex=(int)kind-1;marker.sprite=mineSprites!=null&&kindIndex>=0&&kindIndex<mineSprites.Length?mineSprites[kindIndex]:null;marker.color=Color.white;
+            var kind=KindAt(grid.WorldAt(cell));int kindIndex=kind==RockMineKind.Beacon?0:(int)kind-1;marker.sprite=mineSprites!=null&&kindIndex>=0&&kindIndex<mineSprites.Length?mineSprites[kindIndex]:null;marker.color=kind==RockMineKind.Beacon?new Color(1f,.8f,.2f):Color.white;
             marker.transform.localScale=Vector3.one*size.x*.55f;marker.enabled=true;
         }
         for(int i=n;i<markers.Length;i++)markers[i].enabled=false;
