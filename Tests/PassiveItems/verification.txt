@@ -1,0 +1,10 @@
+2026-11-05 — Unity 6000.0.58f2
+10/10 equipment prefabs instantiated in preview scene.
+180 animation samples per prefab, movement then idle: no invalid transforms.
+10/10 authored transform poses restored after ResetPose.
+Drill/PassiveItemLight shader supported.
+Play Mode: four selected equipment objects active; zero errors or warnings.
+Scene saved, Play Mode stopped.
+Visual QA: individual items and three loadouts with super upgrade modules captured.
+Scanner moved away from launch shoulder; fan moved away from side drive.
+Beam order 0 overlays rocks (order -1), beneath player body (order 1).

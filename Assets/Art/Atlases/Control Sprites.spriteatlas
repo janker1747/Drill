@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Control Sprites
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 256
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 3119389367687209993, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: -3209893951013417671, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: 3214844504874079650, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: 173589084619031160, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: -2391188874516715296, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: -6565751197439648023, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: 7723329050103141257, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: -7950070150829517902, guid: 16bb880932727b244949cde704828c1e, type: 3}
+    - {fileID: 444499550, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: -496952495, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: -1044934413, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: 355292603, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: -394776951, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: 1790969984, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: 1297394656, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    - {fileID: 1322626646, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 3a3e9f40395521d438c459400e7fa511: -394776951
+    - 3a3e9f40395521d438c459400e7fa511: 1790969984
+    - 3a3e9f40395521d438c459400e7fa511: 444499550
+    - 3a3e9f40395521d438c459400e7fa511: -1044934413
+    - 3a3e9f40395521d438c459400e7fa511: 355292603
+    - 3a3e9f40395521d438c459400e7fa511: -496952495
+    - 3a3e9f40395521d438c459400e7fa511: 1322626646
+    - 3a3e9f40395521d438c459400e7fa511: 1297394656
+    - 16bb880932727b244949cde704828c1e: 7723329050103141257
+    - 16bb880932727b244949cde704828c1e: -2391188874516715296
+    - 16bb880932727b244949cde704828c1e: -6565751197439648023
+    - 16bb880932727b244949cde704828c1e: 3119389367687209993
+    - 16bb880932727b244949cde704828c1e: -3209893951013417671
+    - 16bb880932727b244949cde704828c1e: 3214844504874079650
+    - 16bb880932727b244949cde704828c1e: 173589084619031160
+    - 16bb880932727b244949cde704828c1e: -7950070150829517902
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: -394776951, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: 1790969984, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: 444499550, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: -1044934413, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: 355292603, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: -496952495, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: 1322626646, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: 1297394656, guid: 3a3e9f40395521d438c459400e7fa511, type: 3}
+  - {fileID: 7723329050103141257, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: -2391188874516715296, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: -6565751197439648023, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: 3119389367687209993, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: -3209893951013417671, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: 3214844504874079650, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: 173589084619031160, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  - {fileID: -7950070150829517902, guid: 16bb880932727b244949cde704828c1e, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Crosshair_White_2
+  - Crosshair_White_3
+  - Hand_Released
+  - Crosshair_White_0
+  - Crosshair_White_1
+  - Hand_Pressed
+  - Brackets_White_1
+  - Brackets_White_0
+  - Key_Right_Released
+  - Key_Left_Released
+  - Key_Left_Pressed
+  - Key_Up_Released
+  - Key_Up_Pressed
+  - Key_Down_Released
+  - Key_Down_Pressed
+  - Key_Right_Pressed
+  m_RenderDataMap: {}
+  m_Tag: Control Sprites
+  m_IsVariant: 0

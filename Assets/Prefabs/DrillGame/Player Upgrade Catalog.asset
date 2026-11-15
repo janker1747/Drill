@@ -58,3 +58,19 @@ MonoBehaviour:
     maxLevels: 10
     firstPrice: 30
     priceIncrease: 20
+  - stat: 5
+    title: "Слоты бонусов"
+    description: "Ещё один обычный бонус в забеге. До пяти слотов."
+    icon: {fileID: 21300000, guid: 8dd0fc91d64b2df4e83cccb1234d8418, type: 3}
+    step: 1
+    maxLevels: 2
+    firstPrice: 150
+    priceIncrease: 150
+  - stat: 6
+    title: "Крепления обвесов"
+    description: "Ещё один обвес на машине. До пяти креплений."
+    icon: {fileID: 21300000, guid: 0ac60d792ab7676418c05e33cc51c2c9, type: 3}
+    step: 1
+    maxLevels: 2
+    firstPrice: 150
+    priceIncrease: 150

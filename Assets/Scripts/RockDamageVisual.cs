@@ -24,17 +24,19 @@ public sealed class RockDamageVisual : MonoBehaviour, IRockPoolLifecycle
 
 public readonly struct RockHitResult
 {
-    public RockHitResult(bool hadRock, bool destroyed, int remainingHealth, int maxHealth)
+    public RockHitResult(bool hadRock, bool destroyed, int remainingHealth, int maxHealth, int excessDamage = 0)
     {
         HadRock = hadRock;
         Destroyed = destroyed;
         RemainingHealth = remainingHealth;
         MaxHealth = maxHealth;
+        ExcessDamage = excessDamage;
     }
 
     public bool HadRock { get; }
     public bool Destroyed { get; }
     public int RemainingHealth { get; }
     public int MaxHealth { get; }
+    public int ExcessDamage { get; }
     public bool CanEnter => !HadRock || Destroyed;
 }

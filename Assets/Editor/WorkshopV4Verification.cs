@@ -15,7 +15,7 @@ using Object=UnityEngine.Object;
 public static class WorkshopV4Verification
 {
     const BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
-    const string Output="Docs/Previews/Workshop-v4";
+    const string Output="Docs/Previews/Workshop-v5";
     static readonly Stack<IEnumerator> stack=new();
     static readonly List<string> log=new();
     static bool running;
@@ -103,21 +103,44 @@ public static class WorkshopV4Verification
             Set(menu,"playerSystem",actor);Set(menu,"economy",economy);Set(menu,"playerMovement",null);Set(menu,"openButton",null);Set(menu,"scanSelection",null);
             Set(view,"player",actor);Set(view,"economy",economy);holder.SetActive(true);
             menu.OpenMenu();Check(!view.PurchaseButton.interactable,"Opening animation prevents purchases");yield return Wait(.5f);
+            var mechanic=menu.GetComponentInChildren<WorkshopMechanicAnimation>(true);
+            Check(mechanic!=null&&mechanic.Skin.HasCurrentDeformedVertices(),"Mechanic is deformed by the 2D Animation SpriteSkin");
+            Check(mechanic!=null&&mechanic.Animator.updateMode==AnimatorUpdateMode.UnscaledTime,"Mechanic animates with unscaled menu time");
             long balance=economy.Progression.Balance;
             foreach(var selector in view.Selectors)
             {
                 Pointer(selector.button);var entry=actor.UpgradeCatalog.Find(selector.stat);
                 Check(view.Selected==selector.stat&&view.PriceText==entry.Price(0).ToString(),selector.stat+" pointer selects its own catalog price");
+                Check(selector.price!=null&&selector.price.text==view.PriceText,selector.stat+" tile displays the live catalog price");
+                Check(selector.frame.WorkshopTheme&&selector.frame.Style==CrusherPixelPanel.PanelStyle.SelectedCard,selector.stat+" has a distinct orange pixel selection");
                 Check(economy.Progression.Balance==balance,selector.stat+" selection does not buy anything");
             }
             Pointer(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Moves).button);int moves=actor.MaxMoves;long price=actor.UpgradeCatalog.Find(PlayerUpgradeStat.Moves).Price(0);
+            yield return Wait(.25f);
+            Check(mechanic.Animator.GetCurrentAnimatorStateInfo(0).IsName("Question"),"Selecting an upgrade shows the questioning pose");
+            Check(Get<float>(mechanic,"questionUntil")>Time.unscaledTime,"Selecting an upgrade displays the questioning face");
+            int reactions=mechanic.ReactionRevision;
             Pointer(view.PurchaseButton);
+            Check(mechanic.ReactionRevision==reactions+1,"Successful purchase triggers one nod");
+            yield return Wait(.25f);
+            Check(mechanic.Animator.GetCurrentAnimatorStateInfo(0).IsName("Upgrade reaction"),"Purchase plays the nod animation");
+            Check(Get<float>(mechanic,"questionUntil")==0,"Purchase restores the friendly default face");
             Check(actor.MaxMoves==moves+1&&economy.Progression.Balance==balance-price&&economy.Progression.UpgradeLevel(PlayerUpgradeStat.Moves)==1,"Pointer purchase charges once and applies actual extra move");
             Check(view.PriceText==actor.UpgradeCatalog.Find(PlayerUpgradeStat.Moves).Price(1).ToString(),"Purchase displays the next configured price");
+            Check(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Moves).price.text==view.PriceText,"Tile price updates after purchase");
+            Check(view.BenefitText=="+1 к запасу ходов","Benefit describes the actual extra move");
             Pointer(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Recovery).button);float recovery=actor.MoveRecoveryTime;Pointer(view.PurchaseButton);
             Check(actor.MoveRecoveryTime<recovery&&view.CurrentText.Contains("с"),"Recovery purchases reduce the real interval and show seconds");
+            Check(view.BenefitText.StartsWith("−0,025 с"),"Recovery benefit correctly shows a decreasing time");
             Pointer(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Health).button);Pointer(view.PurchaseButton);
             Check(actor.MaxHealth==2&&!view.PurchaseButton.interactable&&view.CurrentText==view.NextText,"Health cap disables purchases and keeps accurate values");
+            Check(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Health).price.text=="МАКС."&&view.BenefitText=="Улучшено до предела","Capped tile and benefit show maximum instead of a misleading price");
+            foreach(var stat in new[]{PlayerUpgradeStat.BonusSlots,PlayerUpgradeStat.AttachmentSlots})
+            {
+                Pointer(view.Selectors.First(x=>x.stat==stat).button);float before=actor.UpgradeValue(stat);long beforeBalance=economy.Progression.Balance;
+                long cost=actor.UpgradeCatalog.Find(stat).Price(0);Pointer(view.PurchaseButton);
+                Check(actor.UpgradeValue(stat)==before+1&&economy.Progression.Balance==beforeBalance-cost,stat+" purchase adds one actual capacity slot and charges once");
+            }
             var restored=new RockProgression(economy.Catalog,new Memory{Json=memory.Json},economy.Artifacts);
             Check(restored.Balance==economy.Progression.Balance&&restored.UpgradeLevel(PlayerUpgradeStat.Moves)==1&&restored.UpgradeLevel(PlayerUpgradeStat.Health)==1,"Purchased levels and wallet restore from the existing save format");
             int count=clone.GetComponentsInChildren<Transform>(true).Length;
@@ -128,10 +151,34 @@ public static class WorkshopV4Verification
             menu.CloseMenu();balance=economy.Progression.Balance;view.PurchaseButton.onClick.Invoke();
             Check(economy.Progression.Balance==balance,"Closed window rejects direct purchase callbacks");menu.OpenMenu();yield return Wait(.5f);
             var savedData=Get<object>(economy.Progression,"data");savedData.GetType().GetField("balance").SetValue(savedData,0L);
+            typeof(MetaProgressionMenu).GetMethod("Refresh",Flags).Invoke(menu,null);
             Pointer(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Damage).button);
             Check(!view.PurchaseButton.interactable&&Get<TMP_Text>(view,"purchaseLabel").text=="НЕ ХВАТАЕТ МОНЕТ","Insufficient funds are clearly displayed and block purchase");
+            Check(Get<TMP_Text>(view,"purchaseHint").text=="Нужно ещё 80 монет","Insufficient funds show the exact missing amount");
+            yield return Wait(.2f);
+            Capture(window,"insufficient-funds");
+            reactions=mechanic.ReactionRevision;
             view.PurchaseButton.onClick.Invoke();Check(economy.Progression.Balance==0&&economy.Progression.UpgradeLevel(PlayerUpgradeStat.Damage)==0,"Insufficient funds cannot charge or grant an upgrade");
+            Check(mechanic.ReactionRevision==reactions,"Failed purchase does not trigger a nod");
             savedData.GetType().GetField("balance").SetValue(savedData,10000L);view.Refresh(true);
+            bool oldEnglish=DrillLanguage.IsEnglish;
+            try
+            {
+                typeof(DrillLanguage).GetField("english",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,true);
+                foreach(var selector in view.Selectors)
+                {
+                    Pointer(selector.button);yield return Wait(.1f);
+                    var texts=new[]{selector.label,Get<TMP_Text>(view,"upgradeTitle"),Get<TMP_Text>(view,"description"),Get<TMP_Text>(view,"benefit"),Get<TMP_Text>(view,"purchaseHint")};
+                    foreach(var text in texts)text.ForceMeshUpdate();
+                    Check(texts.All(t=>!t.isTextOverflowing&&!t.isTextTruncated&&!System.Text.RegularExpressions.Regex.IsMatch(t.text,"[А-Яа-яЁё]")),selector.stat+" English labels and benefit are localized and fit");
+                }
+                Capture(window,"english-portrait");
+            }
+            finally
+            {
+                typeof(DrillLanguage).GetField("english",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,oldEnglish);view.Refresh(true);
+            }
+            Pointer(view.Selectors.First(x=>x.stat==PlayerUpgradeStat.Damage).button);
             var layout=clone.GetComponent<MetaUpgradeWindowLayout>();var design=Get<RectTransform>(layout,"design");var stage=Get<RectTransform>(layout,"workstationStage");var host=(RectTransform)clone.transform;
             foreach(int index in new[]{3,0,5,6,10})
             {
@@ -149,10 +196,51 @@ public static class WorkshopV4Verification
                     Check(bad.Length==0,tag+" complete labels fit "+string.Join(",",bad));
                     foreach(var selector in view.Selectors)Pointer(selector.button,false);Pointer(view.PurchaseButton,false);
                     Check(true,tag+" all selectors and purchase receive pointer");
+                    var monitor=Get<RectTransform>(layout,"monitor");
+                    var panelRect=RectTransformUtility.CalculateRelativeRectTransformBounds(design,monitor);
+                    var selectorRect=RectTransformUtility.CalculateRelativeRectTransformBounds(design,view.Selectors[0].button.transform.parent);
+                    Check(panelRect.max.y<selectorRect.min.y,tag+" detail panel stays clear of category buttons");
+                    var actorRect=RectTransformUtility.CalculateRelativeRectTransformBounds(design,stage.Find("Mechanic"));
+                    Check(!new Rect((Vector2)panelRect.min,(Vector2)panelRect.size).Overlaps(new Rect((Vector2)actorRect.min,(Vector2)actorRect.size)),tag+" mechanic stays fully clear of upgrade panel");
+                    var illustrated=Get<WorkstationArtLayer>(layout,"illustratedRoom");
+                    if(illustrated!=null)
+                    {
+                        Rect region=Get<Rect>(layout,"illustratedRegion");var uv=Get<Vector2[]>(illustrated,"coordinates");
+                        Check(uv.All(p=>p.x>=region.xMin-.000001f&&p.x<=region.xMax+.000001f&&p.y>=region.yMin-.000001f&&p.y<=region.yMax+.000001f),tag+" room UVs stay inside its atlas region");
+                        var points=Get<Vector2[]>(illustrated,"positions");var indices=Get<int[]>(illustrated,"triangles");bool noStretchedEdges=true;
+                        for(int triangle=0;triangle<indices.Length;triangle+=3)
+                        {
+                            int a=indices[triangle],b=indices[triangle+1],c=indices[triangle+2];
+                            Vector2 p=points[b]-points[a],q=points[c]-points[a],s=uv[b]-uv[a],t=uv[c]-uv[a];
+                            float area=Mathf.Abs(p.x*q.y-p.y*q.x),uvArea=Mathf.Abs(s.x*t.y-s.y*t.x);
+                            if(area>.00000001f&&uvArea<.0000000001f)noStretchedEdges=false;
+                        }
+                        Check(noStretchedEdges,tag+" room contains no stretched rows or columns of edge pixels");
+                    }
+                    bool armorInside=true;
+                    foreach(var panel in new[]{design.Find("Header"),monitor,design.Find("Super upgrades button")})
+                    {
+                        var graphic=panel.GetComponent<CrusherPixelPanel>();var mesh=new Mesh();
+                        try
+                        {
+                            using(var vertices=new VertexHelper())
+                            {
+                                typeof(CrusherPixelPanel).GetMethod("OnPopulateMesh",Flags|BindingFlags.DeclaredOnly).Invoke(graphic,new object[]{vertices});vertices.FillMesh(mesh);
+                            }
+                            Rect rect=graphic.rectTransform.rect;
+                            if(mesh.vertices.Any(p=>p.x<rect.xMin-.001f||p.x>rect.xMax+.001f||p.y<rect.yMin-.001f||p.y>rect.yMax+.001f))armorInside=false;
+                        }
+                        finally{Object.DestroyImmediate(mesh);}
+                    }
+                    Check(armorInside,tag+" decorative panel corners stay inside their frames");
                     Capture(window,tag);
                 }
             }
-            Check(stage.GetComponentsInChildren<RawImage>().Length==5&&stage.GetComponentsInChildren<RawImage>().All(x=>!x.raycastTarget&&x.material==Graphic.defaultGraphicMaterial),"Five independent RGBA art layers use the shared UI material and do not intercept clicks");
+            var atlasRoom=Get<WorkstationArtLayer>(layout,"illustratedRoom");var actorImage=stage.Find("Mechanic").GetComponent<RawImage>();
+            Check(atlasRoom!=null&&atlasRoom.Atlas!=null&&actorImage.texture==atlasRoom.Atlas,"Room and mechanic share one loaded atlas texture");
+            Check(stage.GetComponentsInChildren<RawImage>().Length==1&&!actorImage.raycastTarget&&!atlasRoom.raycastTarget&&actorImage.material==Graphic.defaultGraphicMaterial&&atlasRoom.material==Graphic.defaultGraphicMaterial,"Atlas regions use the shared UI material and do not intercept clicks");
+            var surround=Get<WorkshopRoomSurround>(layout,"roomSurround");
+            Check(surround!=null&&surround.isActiveAndEnabled&&surround.GetComponent<CanvasRenderer>()!=null&&!surround.raycastTarget,"Wall and floor surround has an active renderer and does not intercept clicks");
             Check(stage.GetComponentInChildren<Mask>()==null&&stage.GetComponentInChildren<RectMask2D>()==null,"Foreground has no moving/shared clipping masks");
             typeof(PlayerSystem).GetMethod("BeginRun",Flags).Invoke(actor,null);view.PurchaseButton.onClick.Invoke();Check(economy.Progression.Balance==10000&&actor.Phase!=RunPhase.WaitingForStart,"Run phase rejects upgrades");
         }

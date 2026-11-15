@@ -18,6 +18,7 @@ public static class RunItemsSetup
     {switch(n){case 3:return "tip";case 9:return "flywheel";case 26:return "repair";case 22:return "resonator";case 19:return "memory";case 24:return "impulse";case 17:return "catalyst";case 10:return "cooler";default:return "item_"+n.ToString("D2");}}
     public static ItemRankSettings[] Ranks(int n)
     {
+        if(PassiveModuleCatalog.Contains(n))return Enumerable.Range(1,3).Select(rank=>PassiveModuleCatalog.Rank(PassiveModuleCatalog.Index(n),rank)).ToArray();
         var result=new ItemRankSettings[3];
         for(int i=0;i<3;i++)
         {
@@ -123,10 +124,11 @@ public static class RunItemsSetup
             }
             definitions.Add(item);
         }
+        definitions.Add(JammerAntennaSetup.PrepareDefinition());
         for(int i=0;i<catalog.Count;i++){var old=catalog.Get(i);if(old!=null&&!definitions.Contains(old))definitions.Add(old);}
         var serialized=new SerializedObject(catalog);var list=serialized.FindProperty("artifacts");list.arraySize=definitions.Count;
         for(int i=0;i<definitions.Count;i++)list.GetArrayElementAtIndex(i).objectReferenceValue=definitions[i];serialized.ApplyModifiedPropertiesWithoutUndo();
-        EditorUtility.SetDirty(catalog);return catalog;
+        EditorUtility.SetDirty(catalog);PassiveModulesSetup.ConfigureCatalog(catalog);return catalog;
     }
     private static void Ref(Object o,string key,Object value){var s=new SerializedObject(o);s.FindProperty(key).objectReferenceValue=value;s.ApplyModifiedPropertiesWithoutUndo();}
     [MenuItem("Tools/Drill/Set Up Run Items")]
@@ -178,7 +180,7 @@ public static class RunItemsSetup
             var p=new SerializedObject(player);p.FindProperty("startingExperienceRequirement").intValue=20;p.FindProperty("experienceRequirementGrowth").intValue=10;p.ApplyModifiedPropertiesWithoutUndo();
         }
         AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
-        Debug.Log("Run items ready: 40 definitions, six slots, three ranks, draft and HUD. Existing hub layout retained.");
+        Debug.Log("Run items ready: 41 definitions, six slots, ranked items and stacking antenna, draft and HUD.");
     }
     private static RectTransform Rect(string name,Transform parent,Vector2 size,Vector2 position)
     {var go=new GameObject(name,typeof(RectTransform));var r=(RectTransform)go.transform;r.SetParent(parent,false);r.anchorMin=r.anchorMax=r.pivot=new Vector2(.5f,.5f);r.sizeDelta=size;r.anchoredPosition=position;return r;}

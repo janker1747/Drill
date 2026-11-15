@@ -24,12 +24,15 @@ public sealed class HubRockSelector : MonoBehaviour
     private int slot,visibleCount;
     private Vector2 previousSize;
     private Rect previousSafe;
+    private FirstRunTutorialView tutorial;
     public bool IsOpen=>gameObject.activeSelf;
     public int SelectedSlot=>slot;
     public IReadOnlyList<ScanRockOption> Options=>options;
+    internal RectTransform TutorialCloseTarget=>(RectTransform)close.transform;
     private bool CanEdit=>economy?.Progression!=null&&player!=null&&player.CanUpgrade&&(hub==null||!hub.IsLaunching);
     private void Awake()
     {
+        tutorial=FindFirstObjectByType<FirstRunTutorialView>(FindObjectsInactive.Include);
         close.onClick.AddListener(Close);unlock.onClick.AddListener(Unlock);clear.onClick.AddListener(Clear);
         openShop.onClick.AddListener(()=>{Close();if(shop!=null){shop.Open();shop.SelectTab(true);}});
     }
@@ -91,7 +94,7 @@ public sealed class HubRockSelector : MonoBehaviour
         {
             int price=p.ScanSlotPrice(slot);bool next=slot==p.UnlockedScanSlots;
             hint.text="ДОПОЛНИТЕЛЬНАЯ ПОРОДА ДЛЯ ЗАБЕГА";
-            lockDescription.text=next?"Откройте ячейку навсегда,\nчтобы добавить ещё одну породу.\n\n"+price+" МОНЕТ":"Сначала откройте ячейку "+(p.UnlockedScanSlots+1)+".\nЯчейки открываются по порядку.\n\n"+price+" МОНЕТ";
+            lockDescription.text=next?DrillLanguage.Choose("Откройте ячейку навсегда,\nчтобы добавить ещё одну породу.\n\n","Permanently unlock this slot\nto add another rock.\n\n")+price+DrillLanguage.Choose(" МОНЕТ"," COINS"):DrillLanguage.Choose("Сначала откройте ячейку ","First unlock slot ")+(p.UnlockedScanSlots+1)+DrillLanguage.Choose(".\nЯчейки открываются по порядку.\n\n",".\nSlots unlock in order.\n\n")+price+DrillLanguage.Choose(" МОНЕТ"," COINS");
             unlockLabel.text=!next?"ОТКРОЙТЕ ПРЕДЫДУЩУЮ":p.Balance<price?"НЕ ХВАТАЕТ МОНЕТ":"ОТКРЫТЬ ЗА "+price;
             unlock.interactable=CanEdit&&next&&p.Balance>=price;
         }
@@ -114,6 +117,7 @@ public sealed class HubRockSelector : MonoBehaviour
     {
         if(design==null||grid==null)return;
         var host=(RectTransform)transform;Rect safe=MenuViewport.SafeRect(host);
+        if(tutorial!=null&&tutorial.FooterVisible)safe=FirstRunTutorialView.ReserveFooter(safe);
         if(host.rect.size==previousSize&&safe==previousSafe)return;
         previousSize=host.rect.size;previousSafe=safe;
         bool wide=safe.width>safe.height*1.15f;float width=wide?600:360,height=wide?360:440;

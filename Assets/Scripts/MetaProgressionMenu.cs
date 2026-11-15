@@ -39,6 +39,10 @@ public sealed class MetaProgressionMenu : MonoBehaviour, IBeginDragHandler, IDra
     [SerializeField, Min(0.1f)] private float speedPerUpgrade = 1f;
 
     public bool IsOpen { get; private set; }
+    public RectTransform TutorialOpenTarget => openButton != null ? openButton.transform as RectTransform : null;
+    public RectTransform TutorialCloseTarget => closeButton != null ? closeButton.transform as RectTransform : null;
+    internal WorkshopUpgradePresentation TutorialPresentation=>presentation;
+    internal int PurchaseRevision { get; private set; }
     public bool IsTransitioning { get; private set; }
     public bool BlocksMovement => isActiveAndEnabled && (IsOpen || IsTransitioning);
 
@@ -123,6 +127,13 @@ public sealed class MetaProgressionMenu : MonoBehaviour, IBeginDragHandler, IDra
     public void OpenMenu()
     {
         if (!isActiveAndEnabled || playerSystem == null || !playerSystem.CanUpgrade || IsOpen) return;
+        var loader=FindFirstObjectByType<DeferredWorkstationArt>();
+        if(loader!=null){loader.RequestWorkshop(OpenLoaded);return;}
+        OpenLoaded();
+    }
+    private void OpenLoaded()
+    {
+        if (!isActiveAndEnabled || playerSystem == null || !playerSystem.CanUpgrade || IsOpen) return;
         if(rockShop!=null)rockShop.Close();
         if(scanSelection!=null)scanSelection.Close();
         transform.SetAsLastSibling();if(windowLayout!=null)windowLayout.Refresh();
@@ -134,6 +145,7 @@ public sealed class MetaProgressionMenu : MonoBehaviour, IBeginDragHandler, IDra
     {
         if(!CanUseMenu)return;
         bool bought=playerSystem.TryPurchaseUpgrade(stat);
+        if(bought)PurchaseRevision++;
         if(bought&&presentation!=null)presentation.Installed(stat);
         if(statusLabel!=null)statusLabel.text=bought?"Улучшение установлено навсегда.":"Недостаточно монет или достигнут предел.";
         Refresh();
@@ -270,7 +282,7 @@ public sealed class MetaProgressionMenu : MonoBehaviour, IBeginDragHandler, IDra
     {
         bool available = CanUseMenu;
         if(openButton!=null)openButton.gameObject.SetActive(playerSystem!=null&&playerSystem.CanUpgrade);
-        if(IsOpen&&walletLabel!=null&&economy?.Progression!=null)walletLabel.text="МОНЕТЫ: "+economy.Progression.Balance;
+        if(IsOpen&&walletLabel!=null&&economy?.Progression!=null)walletLabel.text=(windowLayout!=null&&windowLayout.PixelWorkshop?"":"МОНЕТЫ: ")+economy.Progression.Balance;
         if(upgradeRows!=null)
             foreach(var row in upgradeRows)
                 if(row!=null)

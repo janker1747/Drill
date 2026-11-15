@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// Moves the player one grid cell per key press or swipe.
+/// Moves the player one grid cell at a time from keyboard or touch input.
 /// </summary>
 public sealed class PlayerMovement : MonoBehaviour
 {
@@ -47,14 +47,23 @@ public sealed class PlayerMovement : MonoBehaviour
     private RunItemDraft itemDraft;
     private PlayerPursuitStatus pursuitStatus;
     private SuperUpgrades supers;
-    private Vector2Int superNext;
-    private bool superFollowup;
     private bool lastStepPaid,freeRepeat,waitingForItemChoice;
+    private bool waitingForRicochet;
     private int movesBeforePayment;
 
     private int activeFingerId = -1;
     private Vector2 swipeStart;
     private bool swipeConsumed;
+    private const float HoldDelay = .2f;
+    private Vector2Int keyboardHold, screenHold, swipeHold;
+    private float keyboardRepeatAt, screenRepeatAt, swipeRepeatAt;
+    private static readonly (Vector2Int Direction, KeyCode Arrow, KeyCode Letter)[] DirectionKeys =
+    {
+        (Vector2Int.left, KeyCode.LeftArrow, KeyCode.A),
+        (Vector2Int.right, KeyCode.RightArrow, KeyCode.D),
+        (Vector2Int.down, KeyCode.DownArrow, KeyCode.S),
+        (Vector2Int.up, KeyCode.UpArrow, KeyCode.W)
+    };
     private Vector2Int bufferedDirection;
     private float bufferedAt;
     private Vector2Int lastTravelDirection;
@@ -87,7 +96,7 @@ public sealed class PlayerMovement : MonoBehaviour
     public Vector3 ProgressPosition => isMoving && stepBlocked ? stepStart : transform.position;
     public float HorizontalStepProgress=>isMoving&&!stepBlocked?Mathf.Min(Mathf.Abs(transform.position.x-stepStart.x),Mathf.Abs(stepTarget.x-stepStart.x)):0;
     public bool IsDashing => isMoving && automaticStep;
-    public bool IsMoving => isMoving;
+    public bool IsMoving => isMoving || waitingForRicochet;
     public bool IsDrilling => isMoving && stepHitRock;
     public Vector2Int PredictionDirection=>stepBlocked||(pursuitStatus!=null&&pursuitStatus.IsFrozen)?Vector2Int.zero:
         isMoving||Time.time-lastTravelAt<=.3f?lastTravelDirection:Vector2Int.zero;
@@ -131,6 +140,7 @@ public sealed class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if(discardedInputFrame==Time.frameCount){ResetInput();return;}
         if (playerSystem != null && playerSystem.IsDead)
         {
             CancelActiveStep();
@@ -142,12 +152,36 @@ public sealed class PlayerMovement : MonoBehaviour
             ResetInput();
             return;
         }
+        if (waitingForRicochet && (supers == null || !supers.RicochetInFlight))
+        {
+            waitingForRicochet = false;
+            FinishStepActions();
+        }
 
         // Track every gesture phase even while a step is animating.
         Vector2Int swipeDirection = ReadSwipeStep();
         Vector2Int keyboardDirection = ReadKeyboardStep();
-        if (keyboardDirection != Vector2Int.zero) RequestStep(keyboardDirection);
+        if (keyboardDirection != Vector2Int.zero)
+        {
+            keyboardHold = keyboardDirection;
+            keyboardRepeatAt = Time.unscaledTime + HoldDelay;
+            RequestStep(keyboardDirection);
+        }
         else if (swipeDirection != Vector2Int.zero) HandleSwipeDirection(swipeDirection);
+        else RepeatHeldDirection();
+    }
+
+    private void RepeatHeldDirection()
+    {
+        if (IsMoving || playerSystem == null || !playerSystem.IsPlaying || playerSystem.IsHubLaunching ||
+            supers == null || !supers.Enabled(RockProgression.ContinuousDriveId)) return;
+
+        if (keyboardHold != Vector2Int.zero)
+            keyboardHold = ReadKeyboardStep(held: true, preferred: keyboardHold);
+        float now = Time.unscaledTime;
+        if (keyboardHold != Vector2Int.zero && now >= keyboardRepeatAt) TryMove(keyboardHold);
+        else if (screenHold != Vector2Int.zero && now >= screenRepeatAt) TryMove(screenHold);
+        else if (swipeHold != Vector2Int.zero && now >= swipeRepeatAt) TryMove(swipeHold);
     }
 
     /// <summary>Routes a swipe to movement; a right swipe may close the open workshop.</summary>
@@ -158,6 +192,17 @@ public sealed class PlayerMovement : MonoBehaviour
     {
         if (direction != Vector2Int.left && direction != Vector2Int.right && direction != Vector2Int.down) return false;
         return RequestStep(direction);
+    }
+
+    internal void SetScreenDirectionHeld(Vector2Int direction, bool held)
+    {
+        if (!held)
+        {
+            if (screenHold == direction) screenHold = Vector2Int.zero;
+            return;
+        }
+        screenHold = direction;
+        screenRepeatAt = Time.unscaledTime + HoldDelay;
     }
 
     private bool HandleSwipeDirection(Vector2Int direction)
@@ -189,7 +234,7 @@ public sealed class PlayerMovement : MonoBehaviour
             ClearBufferedStep();
             return false;
         }
-        if (!isMoving) return TryMove(direction);
+        if (!IsMoving) return TryMove(direction);
         if (inputBufferTime <= 0f) return false;
 
         // Keep only the latest intent: rapid input must never create a long auto-run.
@@ -223,7 +268,7 @@ public sealed class PlayerMovement : MonoBehaviour
             return direction == Vector2Int.down && hub.RequestLaunch();
         if (playerSystem != null && (playerSystem.Phase == RunPhase.Starting || playerSystem.Phase == RunPhase.Finished ||
             (playerSystem.Phase == RunPhase.WaitingForStart && direction != Vector2Int.down))) return false;
-        if (isMoving || (direction != Vector2Int.up && direction != Vector2Int.down &&
+        if (IsMoving || (direction != Vector2Int.up && direction != Vector2Int.down &&
             direction != Vector2Int.left && direction != Vector2Int.right)) return false;
 
         if (direction == Vector2Int.up && limitToCameraTop && boundsCamera != null)
@@ -236,26 +281,28 @@ public sealed class PlayerMovement : MonoBehaviour
         movesBeforePayment=playerSystem!=null?playerSystem.CurrentMoves:0;
         freeRepeat=false;lastStepPaid=false;
         Vector3 requestedTarget=transform.position+new Vector3(direction.x*cellSize.x,direction.y*cellSize.y,0);
-        if(items!=null){if(!items.TryPayStep(requestedTarget,out lastStepPaid,out freeRepeat))return false;}
-        else if(playerSystem!=null){if(!playerSystem.TrySpendMove())return false;lastStepPaid=true;}
+        if(rockSpawner==null||!rockSpawner.IsCellOpen(requestedTarget))
+        {
+            if(items!=null){if(!items.TryPayStep(requestedTarget,out lastStepPaid,out freeRepeat))return false;}
+            else if(playerSystem!=null){if(!playerSystem.TrySpendMove())return false;lastStepPaid=true;}
+        }
         if (playerSystem != null) playerSystem.BeginRun();
-        if(!superFollowup&&supers!=null&&supers.Enabled(1))superNext=direction;
         BeginStep(direction);
         return true;
     }
 
-    private static Vector2Int ReadKeyboardStep()
+    private static Vector2Int ReadKeyboardStep(bool held = false, Vector2Int preferred = default)
     {
-        if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
-            return Vector2Int.left;
-        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
-            return Vector2Int.right;
-        if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
-            return Vector2Int.down;
-        if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
-            return Vector2Int.up;
-
-        return Vector2Int.zero;
+        Vector2Int first = Vector2Int.zero;
+        foreach (var binding in DirectionKeys)
+        {
+            bool pressed = held ? Input.GetKey(binding.Arrow) || Input.GetKey(binding.Letter)
+                : Input.GetKeyDown(binding.Arrow) || Input.GetKeyDown(binding.Letter);
+            if (!pressed) continue;
+            if (!held || binding.Direction == preferred) return binding.Direction;
+            if (first == Vector2Int.zero) first = binding.Direction;
+        }
+        return first;
     }
 
     private Vector2Int ReadSwipeStep()
@@ -333,13 +380,19 @@ public sealed class PlayerMovement : MonoBehaviour
     {
         swipeStart = position;
         swipeConsumed = false;
+        swipeHold = Vector2Int.zero;
     }
 
     private Vector2Int ReadSwipePosition(Vector2 position)
     {
         if (swipeConsumed) return Vector2Int.zero;
         Vector2Int direction = GetSwipeDirection(position - swipeStart);
-        if (direction != Vector2Int.zero) swipeConsumed = true;
+        if (direction != Vector2Int.zero)
+        {
+            swipeConsumed = true;
+            swipeHold = direction;
+            swipeRepeatAt = Time.unscaledTime + HoldDelay;
+        }
         return direction;
     }
 
@@ -372,6 +425,7 @@ public sealed class PlayerMovement : MonoBehaviour
         if(items==null&&rockSpawner!=null&&playerSystem!=null&&rockSpawner.GetRockHealthAt(stepTarget)>0)damage=playerSystem.ConsumeAttackDamage();
         RockHitResult hit = items!=null?items.Attack(stepTarget,direction,forced,movesBeforePayment,freeRepeat,forced&&piercingDash):
             rockSpawner != null?rockSpawner.HitRockAt(stepTarget,damage,false,direction,forced&&piercingDash):default;
+        if (hit.ExcessDamage > 0) supers?.CarryDamage(stepTarget, direction, hit.ExcessDamage);
         stepDrilledRock = hit.Destroyed;
         stepHitRock = hit.HadRock;
         stepBlocked = !hit.CanEnter;
@@ -469,7 +523,6 @@ public sealed class PlayerMovement : MonoBehaviour
         if (playerSystem != null) playerSystem.CompleteRunStart();
         if (blocked)
         {
-            superNext=Vector2Int.zero;
             StopDash();
             ClearBufferedStep();
             itemDraft?.TryOpenPending();
@@ -484,6 +537,15 @@ public sealed class PlayerMovement : MonoBehaviour
         }
 
         playerSystem?.RefreshCompletedStepDepth(stepStart,stepTarget);
+        if (supers != null && supers.RicochetInFlight)
+        {
+            waitingForRicochet = true;
+            return;
+        }
+        FinishStepActions();
+    }
+    private void FinishStepActions()
+    {
         if(itemDraft!=null&&itemDraft.TryOpenPending()){waitingForItemChoice=true;return;}
         StartPendingKatokSpin();
         ContinueAfterStep();
@@ -521,18 +583,11 @@ public sealed class PlayerMovement : MonoBehaviour
         }
         if (dashStepsRemaining > 0)
         {
-            superNext=Vector2Int.zero;
             dashStepsRemaining--;
             BeginStep(dashDirection, true);
             return;
         }
         StopDash();
-        if(superNext!=Vector2Int.zero)
-        {
-            var next=superNext;superNext=Vector2Int.zero;
-            if(bufferedDirection==Vector2Int.zero)
-            {superFollowup=true;bool moved=TryMove(next);superFollowup=false;if(moved)return;}
-        }
         ConsumeBufferedStep();
     }
 
@@ -550,9 +605,9 @@ public sealed class PlayerMovement : MonoBehaviour
             moveSequence.Kill();
         moveSequence = null;
         isMoving = false;
+        waitingForRicochet = false;
         stepBlocked = false;
         StopDash();
-        superNext=Vector2Int.zero;
         if (visualRoot != null)
             visualRoot.localScale = baseVisualScale;
     }
@@ -591,6 +646,7 @@ public sealed class PlayerMovement : MonoBehaviour
     {
         activeFingerId = -1;
         swipeConsumed = false;
+        swipeHold = Vector2Int.zero;
 #if UNITY_EDITOR || UNITY_STANDALONE
         mouseSwipeActive = false;
 #endif
@@ -599,9 +655,11 @@ public sealed class PlayerMovement : MonoBehaviour
     private void ResetInput()
     {
         ResetSwipe();
+        keyboardHold = screenHold = Vector2Int.zero;
         ClearBufferedStep();
     }
-    public void DiscardInput()=>ResetInput();
+    private int discardedInputFrame=-1;
+    public void DiscardInput(){discardedInputFrame=Time.frameCount;ResetInput();}
 
     private void OnValidate()
     {

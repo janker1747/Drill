@@ -16,8 +16,8 @@ public sealed class PilotDefinition : ScriptableObject
     public int HirePrice => hirePrice;
     public bool HasDashPanels=>hasDashPanels;
     public string Id => pilotId;
-    public string DisplayName => displayName;
+    public string DisplayName => DrillLanguage.IsEnglish ? (panelKind==PanelKind.Dash?"Engineer":panelKind==PanelKind.Charge?"Electrician":"Demolitionist") : displayName;
     public Sprite Portrait => portrait;
     public Sprite FullPortrait => fullPortrait != null ? fullPortrait : portrait;
-    public string PassiveDescription => passiveDescription;
+    public string PassiveDescription => DrillLanguage.IsEnglish ? (panelKind==PanelKind.Dash?"Dash panels push the drill 3 cells forward.":panelKind==PanelKind.Charge?"Charge panels build up energy. At 3 charges, dash 5 cells through any rock.":"Explosion panels blast nearby rocks.") : passiveDescription;
 }

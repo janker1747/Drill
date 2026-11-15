@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 // Selection is independent of Unity's world/critical RNG and allocates no lists per roll.
 public sealed class ItemDraftService
@@ -14,6 +16,7 @@ public sealed class ItemDraftService
     {this.items=items;this.catalog=catalog;random=new System.Random(seed);candidates=new ArtifactDefinition[catalog!=null?catalog.Count:0];}
     public void Roll()
     {
+        items.RefreshCapacity();
         OfferCount=0;Array.Clear(Offers,0,Offers.Length);int count=0;ItemBuildTags tags=ItemBuildTags.None;
         for(int i=0;i<items.Inventory.Count;i++)tags|=items.Inventory.Get(i).Definition.BuildTags;
         for(int i=0;i<candidates.Length;i++)
@@ -24,18 +27,29 @@ public sealed class ItemDraftService
         }
         for(int slot=0;slot<3&&count>0;slot++)
         {
-            int selected=-1,matched=0;
-            if(tags!=ItemBuildTags.None&&items.Inventory.Count<6&&slot<2)
-                for(int i=0;i<count;i++)
-                {
-                    bool synergy=(candidates[i].BuildTags&tags)!=0;
-                    if(synergy==(slot==0)&&random.Next(++matched)==0)selected=i;
-                }
-            if(selected<0)selected=random.Next(count);
+            int selected=-1;
+            if(tags!=ItemBuildTags.None&&items.Inventory.Count<items.Inventory.AvailableCapacity&&slot<2)
+                selected=Pick(count,tags,slot==0);
+            if(selected<0)selected=Pick(count,ItemBuildTags.None,false);
             Offers[OfferCount++]=candidates[selected];candidates[selected]=candidates[--count];candidates[count]=null;
         }
         Array.Clear(candidates,0,candidates.Length);
     }
+    private int Pick(int count,ItemBuildTags tags,bool synergy)
+    {
+        double total=0;
+        for(int i=0;i<count;i++)if(tags==ItemBuildTags.None||Matches(candidates[i],tags)==synergy)total+=candidates[i].SelectionWeight;
+        if(total<=0)return -1;double roll=random.NextDouble()*total;int last=-1;
+        for(int i=0;i<count;i++)
+        {
+            if(tags!=ItemBuildTags.None&&Matches(candidates[i],tags)!=synergy)continue;
+            last=i;roll-=candidates[i].SelectionWeight;if(roll<0)return i;
+        }
+        return last;
+    }
+    // Repeated antenna pickups remain weighted drops instead of becoming a
+    // guaranteed synergy offer after the first stack.
+    private static bool Matches(ArtifactDefinition item,ItemBuildTags tags)=>!item.Stackable&&(item.BuildTags&tags)!=0;
 }
 
 [DisallowMultipleComponent]
@@ -75,7 +89,19 @@ public sealed class RunItemDraft:MonoBehaviour
     private void OnDisable(){IsOpen=false;if(pause!=null)pause.Set(RunPauseReason.ItemChoice,false);}
     private void LevelChanged(int level)
     {if(level<=lastRewardedLevel)return;pendingRewards+=level-lastRewardedLevel;lastRewardedLevel=level;}
-    private void Update(){if(!IsOpen&&pendingRewards>0&&items.Player.IsPlaying)TryOpenPending();}
+    private void Update()
+    {
+        if(!IsOpen&&pendingRewards>0&&items.Player.IsPlaying){TryOpenPending();return;}
+        if(!IsOpen||!InputReady||(view!=null&&!view.KeyboardReady))return;
+        var keyboard=Keyboard.current;if(keyboard==null)return;
+        var selected=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
+        if(selected!=null&&(selected.GetComponent<TMPro.TMP_InputField>()!=null||selected.GetComponent<UnityEngine.UI.InputField>()!=null))return;
+        if(keyboard.digit1Key.wasPressedThisFrame||keyboard.numpad1Key.wasPressedThisFrame){Choose(0);return;}
+        if(keyboard.digit2Key.wasPressedThisFrame||keyboard.numpad2Key.wasPressedThisFrame){Choose(1);return;}
+        if(keyboard.digit3Key.wasPressedThisFrame||keyboard.numpad3Key.wasPressedThisFrame){Choose(2);return;}
+        if(keyboard.tabKey.wasPressedThisFrame)view?.SelectNextControl(keyboard.leftShiftKey.isPressed||keyboard.rightShiftKey.isPressed);
+        // Arrows / WASD and Enter / Space use the scene's existing EventSystem.
+    }
     public bool InterceptLaunch()
     {
         if(starterDone)return false;
@@ -85,7 +111,7 @@ public sealed class RunItemDraft:MonoBehaviour
     }
     public bool TryOpenPending()
     {
-        if(pause!=null&&pause.KatokSlowdownActive)return false;
+        if(items!=null&&items.Opponent is { IsSpinning: true, IsQuickSpin: false })return false;
         if(IsOpen)return true;
         if(service==null||pendingRewards<=0||items.IsResolving||movement.IsMoving||items.Player.IsDead)return false;
         Open();return IsOpen;

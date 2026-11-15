@@ -19,6 +19,20 @@ public sealed class MobileArrowControls : MonoBehaviour
     private Rect lastSafe;
     public bool IsSupported=>supported;
     public bool EnabledByPlayer=>enabledByPlayer;
+    private readonly Vector3[] controlCorners=new Vector3[4];
+    public bool OverlapsControls(RectTransform destination,Rect bounds)
+    {
+        if(!supported||!enabledByPlayer)return false;
+        return Overlaps(left,destination,bounds)||Overlaps(right,destination,bounds)||Overlaps(down,destination,bounds);
+    }
+    private bool Overlaps(RectTransform control,RectTransform destination,Rect bounds)
+    {
+        if(control==null)return false;
+        control.GetWorldCorners(controlCorners);
+        var low=destination.InverseTransformPoint(controlCorners[0]);
+        var high=destination.InverseTransformPoint(controlCorners[2]);
+        return bounds.Overlaps(Rect.MinMaxRect(low.x-8,low.y-8,high.x+8,high.y+8));
+    }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")] private static extern int DrillIsMobilePhone();
@@ -53,7 +67,12 @@ public sealed class MobileArrowControls : MonoBehaviour
         if(arrows.activeSelf!=visible)arrows.SetActive(visible);
     }
     public void Step(Vector2Int direction)
-    {if(arrows!=null&&arrows.activeInHierarchy)movement?.RequestScreenStep(direction);}
+    {
+        if(arrows==null||!arrows.activeInHierarchy||movement==null)return;
+        movement.SetScreenDirectionHeld(direction,true);
+        movement.RequestScreenStep(direction);
+    }
+    internal void Release(Vector2Int direction)=>movement?.SetScreenDirectionHeld(direction,false);
     private void Layout()
     {
         lastSize=host.rect.size;lastSafe=Screen.safeArea;

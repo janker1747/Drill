@@ -1,0 +1,88 @@
+PASS Forty stable definitions plus the stacking antenna; no duplicates
+PASS Stable ID, prefab and icon: 18
+PASS Correct starter or paid unlock: 18
+PASS Three meaningful ranks: 18
+PASS Stable ID, prefab and icon: 5
+PASS Correct starter or paid unlock: 5
+PASS Three meaningful ranks: 5
+PASS Stable ID, prefab and icon: 23
+PASS Correct starter or paid unlock: 23
+PASS Three meaningful ranks: 23
+PASS Stable ID, prefab and icon: 10
+PASS Correct starter or paid unlock: 10
+PASS Three meaningful ranks: 10
+PASS Stable ID, prefab and icon: 15
+PASS Correct starter or paid unlock: 15
+PASS Three meaningful ranks: 15
+PASS Stable ID, prefab and icon: 28
+PASS Correct starter or paid unlock: 28
+PASS Three meaningful ranks: 28
+PASS Stable ID, prefab and icon: 16
+PASS Correct starter or paid unlock: 16
+PASS Three meaningful ranks: 16
+PASS Stable ID, prefab and icon: 36
+PASS Correct starter or paid unlock: 36
+PASS Three meaningful ranks: 36
+PASS Stable ID, prefab and icon: 17
+PASS Correct starter or paid unlock: 17
+PASS Three meaningful ranks: 17
+PASS Stable ID, prefab and icon: 14
+PASS Correct starter or paid unlock: 14
+PASS Three meaningful ranks: 14
+PASS New profiles unlock exactly lamp, cooling and suspension
+PASS Insufficient balance cannot buy a module
+PASS Shop charges only for paid modules: 18
+PASS Repeated purchase does not charge: 18
+PASS Shop charges only for paid modules: 5
+PASS Repeated purchase does not charge: 5
+PASS Shop charges only for paid modules: 23
+PASS Repeated purchase does not charge: 23
+PASS Shop charges only for paid modules: 10
+PASS Repeated purchase does not charge: 10
+PASS Shop charges only for paid modules: 15
+PASS Repeated purchase does not charge: 15
+PASS Shop charges only for paid modules: 28
+PASS Repeated purchase does not charge: 28
+PASS Shop charges only for paid modules: 16
+PASS Repeated purchase does not charge: 16
+PASS Shop charges only for paid modules: 36
+PASS Repeated purchase does not charge: 36
+PASS Shop charges only for paid modules: 17
+PASS Repeated purchase does not charge: 17
+PASS Shop charges only for paid modules: 14
+PASS Repeated purchase does not charge: 14
+PASS Shop charges only for paid modules: 41
+PASS Repeated purchase does not charge: 41
+PASS All purchases and remaining wallet persist
+PASS Legacy purchases survive without granting extra paid modules
+PASS Fuel adds 20% capacity, fills delta, applies 5% speed penalty
+PASS Engine speed adds to fuel penalty; recovery costs 10% more
+PASS Cooling and engine recovery percentages add on one baseline
+PASS Board and fuel percentages add; reduced current capacity is clamped
+PASS Conduit adds percentage points to critical chance
+PASS Collector speed penalty stacks with other modules
+PASS Choice card previews rounded final capacity
+PASS Duplicate upgrades replace previous rank, not stack it
+PASS Rank III cap and six inventory slots enforced
+PASS Board extends speed, shield and coin combo clocks
+PASS Clearing a run resets all module modifiers
+PASS Acquire lamp
+PASS Lamp retains fractional XP across twenty direct breaks
+PASS Lamp bonus excludes secondary destruction
+PASS Acquire collectors
+PASS Five one-coin rocks pay six coins with fractional carry
+PASS Collector bonus excludes secondary destruction
+PASS Five-coin rocks pay module bonus above the base rock cap
+PASS Fractional coin carry resets with the run
+PASS Acquire repair cassette
+PASS Secondary hits do not charge repair
+PASS Repair is not premature
+PASS Twentieth direct break repairs exactly one health
+PASS Preview equipment is hidden before acquiring items
+PASS Acquiring fuel activates only its mounted prefab
+PASS Two acquired modules show two attachments
+PASS Clearing inventory removes every mounted attachment
+PASS Shop contains all eleven actual module cards
+PASS Starter choice is visible even when UI was hidden in the authoring scene
+PASS Tests leave the real player profile unchanged
+RESULT: 87 passed, 0 failed

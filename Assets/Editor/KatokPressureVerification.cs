@@ -34,8 +34,10 @@ public static class KatokPressureVerification
             check(allocated==0,"Ten thousand watch updates allocate no managed memory");
             Field(pressure,"remaining",4f);
             advance(1);start(true);check(Mathf.Abs(pressure.Remaining-3)<.001f,"Repeated hits cannot restart the timer");
-            f.P.transform.position=origin+Vector3.right*(cell.x*3);advance(.01f);
-            check(!pressure.IsWatching&&!pressure.IsBoosting,"Exiting the 5x5 area cancels pressure");
+            f.P.transform.position=origin+new Vector3(cell.x*7,-cell.y*14);advance(.01f);
+            check(pressure.IsWatching,"The bottom corner of the top-anchored 15x15 area is inside");
+            f.P.transform.position=origin+Vector3.down*(cell.y*15);advance(.01f);
+            check(!pressure.IsWatching&&!pressure.IsBoosting,"Exiting the 15x15 area cancels pressure");
             f.P.transform.position=origin;start(true);advance(3);check(pressure.IsWarning&&warnings==1,"Warning triggers once one second before boost");
             advance(.5f);check(warnings==1&&!pressure.IsBoosting,"Warning does not repeat");
             Property(f.S,"FrozenSeconds",2f);float waiting=pressure.Remaining;advance(1);

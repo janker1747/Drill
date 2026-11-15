@@ -9,7 +9,7 @@ PASS All-max pool still produces a safe no-match result
 PASS Configured 60/35/5 result distribution
 PASS Milestone starts non-modal spin without a pause reason
 PASS Result not awarded during reel motion
-PASS Entry eases into configured 25 percent game speed
+PASS Entry eases into the configured game speed
 PASS Focus loss suspends the unscaled spin
 PASS Result awards exactly once after the last reel
 PASS Exit restores time while keeping next milestone queued

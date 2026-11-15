@@ -1,0 +1,21 @@
+PASS Key has distinct, equally sized frames: (0.00, 1.00)
+PASS Key has distinct, equally sized frames: (0.00, -1.00)
+PASS Key has distinct, equally sized frames: (-1.00, 0.00)
+PASS Key has distinct, equally sized frames: (1.00, 0.00)
+PASS Hand bends without changing frame size
+PASS Both reticle styles animate
+PASS Desktop cue presses the correct arrow and marks the rock
+PASS Phone cue bends its finger and swipes toward the rock
+PASS Switching input does not leave the hand rotated
+PASS Hiding the cue clears both images
+PASS Every run arms the first-rock hint independently of tutorial completion
+PASS Secondary rock destruction does not dismiss the hint
+PASS Breaking the first rock dismisses the hint
+PASS Ending the run clears the hint
+PASS Rocket preparation displays the atlas reticle
+PASS Rocket reticle advances animation frames
+PASS Cancelling preparation hides the reticle
+PASS Interrupting the launcher keeps an in-flight reticle
+PASS Impact removes the reticle
+PASS Death removes the reticle
+RESULT: 20 passed, 0 failed

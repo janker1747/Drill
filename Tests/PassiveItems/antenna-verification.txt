@@ -1,0 +1,32 @@
+PASS Stackable medium rarity definition with weight 0.6
+PASS Paid shop unlock, mounted prefab and icon
+PASS Only the original three weak modules start unlocked
+PASS Removal selects an owned type and preserves unrelated bonuses
+PASS Entire strong weapon and its accumulated salvo are removed
+PASS Empty opponent has no removable bonus
+PASS Removed weapon can be earned again without its old salvo
+PASS Jamming RNG does not change subsequent slot rolls
+PASS Random removal samples owned bonus types without rank bias
+PASS An antenna cannot waste a reward when the enemy owns nothing
+PASS First pickup immediately removes the enemy motor
+PASS First pickup mounts a one-tine antenna in one slot
+PASS An empty enemy cannot consume another stack
+PASS Pickup adds tine and removes bonus, stack 2
+PASS Pickup adds tine and removes bonus, stack 3
+PASS Pickup adds tine and removes bonus, stack 4
+PASS Pickup adds tine and removes bonus, stack 5
+PASS Pickup adds tine and removes bonus, stack 6
+PASS Pickup adds tine and removes bonus, stack 7
+PASS Pickup adds tine and removes bonus, stack 8
+PASS Stacking works in a full inventory and cancels the removed turbo boost
+PASS HUD and choice cards display actual stack count
+PASS Antenna emits three short expanding pixel waves
+PASS Signal waves remain within half a world unit of the tip
+PASS Ending inventory clears the stacked antenna visual
+PASS Jamming cancels the removed weapon windup only
+PASS Queued salvo removes the jammed weapon and retains other weapons
+PASS Already launched physical rocket survives removal of its launcher bonus
+PASS Medium rarity stays weighted even after the first antenna stack; no guaranteed synergy loop
+PASS Draft excludes antennas again after all enemy bonuses are removed
+PASS Tests leave the real profile unchanged
+RESULT: 31 passed, 0 failed

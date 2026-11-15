@@ -1,0 +1,25 @@
+PASS Fixture places a real visible beacon mine
+PASS Idle beacon mines do not highlight their area
+PASS Beacon uses its dedicated purple radio sprite
+PASS Preparing and flying rockets do not expose the beacon cross
+PASS Beacon targeting retains only the small rocket reticle
+PASS Rocket impact flashes exactly the five cross cells
+PASS A player outside the cross receives no mark or signal
+PASS The rocket destroys the rock beneath the detonated mine
+PASS Impact highlighting fades away
+PASS The next impact uses a separate intact beacon host
+PASS A player inside the cross receives the existing mark effect
+PASS An applied beacon mark emits a purple signal
+PASS Signal packets travel toward the ram with a short trail
+PASS A paused simulation freezes the travelling signal
+PASS Signal and cross have bounded lifetimes
+PASS Ending a run clears beacon visuals
+PASS Desktop keyboard launch enters the normal starter flow
+PASS Space cannot launch a second departure
+PASS Space cannot launch while a menu pauses the game
+PASS Phone mode does not accept the desktop shortcut
+PASS Space does not launch through an open shop
+PASS Typing in an input field does not launch the run
+PASS Space does not restart an active run
+PASS Verification leaves the real player profile unchanged
+RESULT: 24 passed, 0 failed

@@ -1,0 +1,7 @@
+PASS launchModule: 0 rendered pixels outside base silhouette
+PASS doubleModule: 0 rendered pixels outside base silhouette
+PASS doubleModuleMoving: 0 rendered pixels outside base silhouette
+PASS freezeModule: 0 rendered pixels outside base silhouette
+PASS freezeModuleActive: 0 rendered pixels outside base silhouette
+PASS launchModule+doubleModule+freezeModule: 0 rendered pixels outside base silhouette
+PASS launchModule+doubleModuleMoving+freezeModuleActive: 0 rendered pixels outside base silhouette

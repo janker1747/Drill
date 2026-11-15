@@ -55,14 +55,12 @@ public static class PlayerHitFeedbackVerification
             int damaged=0;player.Damaged+=()=>damaged++;
             var originalMaterials=parts.Select(p=>p.source.sharedMaterial).ToArray();var originalColors=parts.Select(p=>p.source.color).ToArray();
             var pose=root.transform.position;
-            camera.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().SetRenderer(
-                new SerializedObject(Camera.main.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()).FindProperty("m_RendererIndex").intValue);
             camera.transform.position=root.transform.position+Vector3.back*10;camera.orthographic=true;camera.orthographicSize=2;camera.aspect=1;
             camera.backgroundColor=new Color32(8,17,31,255);camera.clearFlags=CameraClearFlags.SolidColor;camera.targetTexture=renderTarget;camera.enabled=true;
             Directory.CreateDirectory("Docs/Previews/HitFeedback");
             Func<string,Color32[]> capture=name=>
             {
-                RenderPipeline.SubmitRenderRequest(camera,new RenderPipeline.StandardRequest{destination=renderTarget});
+                camera.Render();
                 RenderTexture.active=renderTarget;texture.ReadPixels(new Rect(0,0,192,192),0,0);texture.Apply();
                 File.WriteAllBytes("Docs/Previews/HitFeedback/"+name+".png",texture.EncodeToPNG());return texture.GetPixels32();
             };

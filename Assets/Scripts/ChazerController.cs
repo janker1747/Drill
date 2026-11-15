@@ -1,10 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Consumes the player's opened-cell trail without limiting player input.</summary>
+/// <summary>Chases the player's current position through open cardinal cells.</summary>
 [DefaultExecutionOrder(50)]
 public sealed class ChazerController : MonoBehaviour
 {
-    private const int TrailCapacity = 50;
+    private const int TrailCapacity = 2048;
+    private const int BoostLeadCells = 50;
+    private const int PathSearchLimit = 2048;
     private const int MaxStepsPerFrame = 50;
     private const int RetreatCells = 10;
 
@@ -16,9 +19,13 @@ public sealed class ChazerController : MonoBehaviour
     [Header("Chase")]
     [SerializeField, Range(1, 50)] private int drilledCellsToStart = 10;
     [SerializeField, Min(0.01f), Tooltip("Full cell cycle in seconds, including the dash and the pause.")]
-    private float cellTravelTime = .7f;
+    private float cellTravelTime = .34f;
+    [SerializeField, Min(0.01f), Tooltip("Slower opening cell cycle in seconds, before reaching full-speed depth.")]
+    private float openingCellTravelTime = .44f;
+    [SerializeField, Min(0f), Tooltip("Run depth in meters at which the normal cell cycle is restored.")]
+    private float fullSpeedDepth = 500f;
     [SerializeField, Min(0.001f), Tooltip("Duration of the fast dash. The rest of the cell cycle is a pause.")]
-    private float cellDashTime = 0.15f;
+    private float cellDashTime = .075f;
     [SerializeField, Min(0.01f), Tooltip("World-space distance that counts as catching the player.")]
     private float catchDistance = 0.65f;
 
@@ -32,15 +39,25 @@ public sealed class ChazerController : MonoBehaviour
     private readonly Vector3[] route = new Vector3[TrailCapacity];
     private readonly Vector3[] recentTrail = new Vector3[RetreatCells + 1];
     private readonly Vector3[] returnTrail = new Vector3[RetreatCells];
+    private static readonly Vector2Int[] Directions={Vector2Int.down,Vector2Int.left,Vector2Int.right,Vector2Int.up};
+    private struct PathNode
+    {
+        public Vector2Int Cell, FirstStep;
+        public int Steps, Distance;
+    }
+    private readonly List<PathNode> frontier=new(128);
+    private readonly Dictionary<Vector2Int,int> pathCosts=new(256);
     private int head, count;
-    private int recentHead, recentCount, returnIndex, returnCount, retreatCount;
+    private int recentHead, recentCount, retreatCount;
     private Vector3 entrance, stepStart, stepTarget;
     private Vector3 retreatOrigin, retreatAnchor, retreatDestination;
     private Quaternion initialRotation;
     private float stepElapsed;
     private float retreatElapsed;
-    private float relocationGrace,relocationGraceCooldown;
-    private bool hasTrail, moving, enteringTrail, stepIsReturn, stepArrived, hasPreviousRelative;
+    private float relocationGrace;
+    private float pathRetrySeconds;
+    private Vector2Int retryTarget;
+    private bool hasTrail, moving, stepArrived, hasPreviousRelative;
     private bool retreatHasPartialCell;
     private Vector2 previousRelative;
     private Renderer[] visualRenderers;
@@ -53,16 +70,17 @@ public sealed class ChazerController : MonoBehaviour
 
     public int DrilledCellCount { get; private set; }
     public bool IsChasing { get; private set; }
-    public int PendingStepCount => count + (moving && !enteringTrail && !stepIsReturn && !stepArrived ? 1 : 0);
-    public int ReturnStepCount => returnCount - returnIndex + (moving && stepIsReturn && !stepArrived ? 1 : 0);
+    public bool TutorialHeld {get;set;}
+    public int PendingStepCount => count;
+    public int ReturnStepCount => IsRetreating?retreatCount:0;
     public bool IsRetreating { get; private set; }
     public float CooldownRemaining { get; private set; }
-    public float CellTravelTime => cellTravelTime;
+    public float CellTravelTime => playerSystem == null || playerSystem.MaximumDepth < fullSpeedDepth
+        ? Mathf.Max(cellTravelTime, openingCellTravelTime) : cellTravelTime;
     public float StoppedSeconds { get; private set; }
     public bool IsStopped => StoppedSeconds > 0;
     public int RelocationCount {get;private set;}
     public Vector3 LastRelocationPosition {get;private set;}
-    private int FutureStepCount=>PendingStepCount+ReturnStepCount;
 
     public bool StopFor(float seconds)
     {
@@ -134,10 +152,8 @@ public sealed class ChazerController : MonoBehaviour
             hasTrail = true;
             entrance = from;
         }
-        if(IsChasing)KeepLastTrailSteps(1,to);
-        else if (count >= TrailCapacity)
+        if (count >= TrailCapacity)
         {
-            entrance = route[head];
             rockSpawner?.ReleaseChazerWaypoint(route[head]);
             head = (head + 1) % route.Length;
             count--;
@@ -150,7 +166,6 @@ public sealed class ChazerController : MonoBehaviour
         {
             IsChasing = true;
             SetVisible(true);
-            if(count==TrailCapacity&&!SameCell(transform.position,entrance))RelocateTo(entrance,to);
         }
         UpdateProtection();
     }
@@ -158,48 +173,24 @@ public sealed class ChazerController : MonoBehaviour
     {
         if(rockSpawner==null)return;
         Vector3 step=Vector3.up*rockSpawner.CellSize.y;
-        Vector3 start=destination+step*TrailCapacity;
+        Vector3 start=destination+step*BoostLeadCells;
         rockSpawner.OpenBoostCell(start);
-        for(int i=0;i<TrailCapacity;i++)
+        for(int i=0;i<BoostLeadCells;i++)
         {Vector3 from=start-step*i,to=from-step;rockSpawner.OpenBoostCell(to);RecordStep(from,to,true);}
         RelocateTo(start,destination);
     }
 
-    private void PrependWaypoint(Vector3 point)
-    {
-        head=(head+TrailCapacity-1)%TrailCapacity;route[head]=point;count++;
-        rockSpawner?.RetainChazerWaypoint(point);
-    }
-    private bool KeepLastTrailSteps(int incoming,Vector3 newest)
-    {
-        int excess=FutureStepCount+incoming-TrailCapacity;if(excess<=0)return false;
-        Vector3 destination=transform.position;
-        bool unfinished=moving&&!enteringTrail&&!stepArrived;
-        // The chronological future is: unfinished cell, retreat replay, route.
-        // Consume only its oldest excess, then put the retained prefix into the
-        // same fixed ring. No temporary arrays and no dropped recent turns.
-        if(unfinished&&excess>0){destination=stepTarget;unfinished=false;excess--;}
-        while(excess>0&&returnIndex<returnCount){destination=returnTrail[returnIndex++];excess--;}
-        while(excess>0&&count>0)
-        {
-            destination=route[head];rockSpawner?.ReleaseChazerWaypoint(destination);
-            head=(head+1)%TrailCapacity;count--;excess--;
-        }
-        for(int i=returnCount-1;i>=returnIndex;i--)PrependWaypoint(returnTrail[i]);
-        if(unfinished)PrependWaypoint(stepTarget);
-        RelocateTo(destination,newest);return true;
-    }
     private void RelocateTo(Vector3 point,Vector3 newest)
     {
         if(IsRetreating)CooldownRemaining=Mathf.Max(CooldownRemaining,attackCooldown);
         point.z=transform.position.z;transform.position=point;entrance=point;
-        moving=enteringTrail=stepIsReturn=stepArrived=IsRetreating=false;
-        returnIndex=returnCount=retreatCount=recentHead=recentCount=0;
+        moving=stepArrived=IsRetreating=false;
+        retreatCount=recentHead=recentCount=0;
         stepElapsed=retreatElapsed=0;stepStart=stepTarget=point;
         retreatHasPartialCell=hasPreviousRelative=false;
-        // Frequent rebases on a looping route must not renew contact protection forever.
-        if(relocationGraceCooldown<=0){relocationGrace=.15f;relocationGraceCooldown=1;}
-        RememberPassedCell(point);FaceDirection((count>0?route[head]:newest)-point);
+        relocationGrace=.15f;
+        pathRetrySeconds=0;
+        RememberPassedCell(point);FaceDirection(newest-point);
         LastRelocationPosition=point;RelocationCount++;
         bonuses?.OnTrailRelocated();
     }
@@ -213,6 +204,7 @@ public sealed class ChazerController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if(TutorialHeld)return;
         if(Time.timeScale<=0)return;
         if (playerSystem != null && !playerSystem.IsPlaying && !IsRetreating) return;
         Advance(Time.deltaTime);
@@ -222,8 +214,8 @@ public sealed class ChazerController : MonoBehaviour
     {
         if (!IsChasing || playerMovement == null || playerSystem == null || deltaTime<=0) return;
         float remaining = Mathf.Max(0f, deltaTime);
+        pathRetrySeconds=Mathf.Max(0,pathRetrySeconds-remaining);
         relocationGrace=Mathf.Max(0,relocationGrace-remaining);
-        relocationGraceCooldown=Mathf.Max(0,relocationGraceCooldown-remaining);
         if(!IsStopped)playerRockEffects?.TryTriggerPuddle(this,transform.position);
         if(IsStopped)
         {
@@ -276,7 +268,7 @@ public sealed class ChazerController : MonoBehaviour
         do
         {
             if (!moving && !BeginNextCell()) return;
-            float duration = Mathf.Max(0.01f, cellTravelTime);
+            float duration = Mathf.Max(0.01f, CellTravelTime);
             float used = Mathf.Min(remaining, Mathf.Max(0f, duration - stepElapsed));
             stepElapsed += used;
             remaining -= used;
@@ -302,35 +294,18 @@ public sealed class ChazerController : MonoBehaviour
 
     private bool BeginNextCell()
     {
-        Vector3 next;
-        stepIsReturn = returnIndex < returnCount;
-        enteringTrail = !stepIsReturn && !SameCell(transform.position, entrance);
-        if (stepIsReturn) next = returnTrail[returnIndex];
-        else if (enteringTrail)
+        var current=rockSpawner.CellAt(transform.position);
+        var target=rockSpawner.CellAt(playerMovement.ProgressPosition);
+        if(pathRetrySeconds>0&&target==retryTarget)return false;
+        if(!TryFindNextCell(current,target,out var nextCell))
         {
-            // Approach the tunnel from the scene's spawn through open cells only.
-            // No diagonal shortcuts, teleporting, or digging through walls.
-            next = transform.position;
-            Vector2 size = playerMovement.CellSize;
-            Vector3 difference = entrance - next;
-            if (Mathf.Abs(difference.x) > size.x * 0.5f) next.x += Mathf.Sign(difference.x) * size.x;
-            else next.y += Mathf.Sign(difference.y) * size.y;
+            retryTarget=target;
+            pathRetrySeconds=.1f;
+            return false;
         }
-        else
-        {
-            if (count == 0) return false;
-            next = route[head];
-        }
+        pathRetrySeconds=0;
+        Vector3 next=rockSpawner.WorldAt(nextCell);
         next.z = transform.position.z;
-        if (!rockSpawner.IsCellOpen(next)) return false;
-        if (stepIsReturn) returnIndex++;
-        else if (!enteringTrail)
-        {
-            rockSpawner.ReleaseChazerWaypoint(route[head]);
-            head = (head + 1) % route.Length;
-            count--;
-            entrance = next;
-        }
         stepStart = transform.position;
         stepTarget = next;
         stepElapsed = 0f;
@@ -340,6 +315,76 @@ public sealed class ChazerController : MonoBehaviour
         UpdateProtection();
         return true;
     }
+    private bool TryFindNextCell(Vector2Int start,Vector2Int target,out Vector2Int next)
+    {
+        next=start;
+        if(start==target)return false;
+        frontier.Clear();
+        pathCosts.Clear();
+        int bestDistance=CellDistance(start,target);
+        pathCosts.Add(start,0);
+        PushNode(new PathNode{Cell=start,FirstStep=start,Distance=bestDistance});
+        for(int visited=0;visited<PathSearchLimit&&frontier.Count>0;visited++)
+        {
+            var current=PopNode();
+            if(pathCosts[current.Cell]!=current.Steps)continue;
+            if(current.Distance<bestDistance)
+            {
+                next=current.FirstStep;
+                bestDistance=current.Distance;
+                if(bestDistance==0)return true;
+            }
+            foreach(var direction in Directions)
+            {
+                var cell=current.Cell+direction;
+                int cost=current.Steps+1;
+                if(pathCosts.TryGetValue(cell,out int previous)&&previous<=cost||!rockSpawner.IsPursuitCellOpen(cell))continue;
+                pathCosts[cell]=cost;
+                PushNode(new PathNode{Cell=cell,FirstStep=current.Steps==0?cell:current.FirstStep,
+                    Steps=cost,Distance=CellDistance(cell,target)});
+            }
+        }
+        // A disconnected tunnel can still have a closer reachable cell.
+        return next!=start;
+    }
+    private static int CellDistance(Vector2Int a,Vector2Int b)=>Mathf.Abs(a.x-b.x)+Mathf.Abs(a.y-b.y);
+    private static bool Before(PathNode a,PathNode b)
+    {
+        int left=a.Steps+a.Distance,right=b.Steps+b.Distance;
+        return left<right||left==right&&a.Distance<b.Distance;
+    }
+    private void PushNode(PathNode node)
+    {
+        int index=frontier.Count;
+        frontier.Add(node);
+        while(index>0)
+        {
+            int parent=(index-1)/2;
+            if(!Before(node,frontier[parent]))break;
+            frontier[index]=frontier[parent];
+            index=parent;
+        }
+        frontier[index]=node;
+    }
+    private PathNode PopNode()
+    {
+        var result=frontier[0];
+        int last=frontier.Count-1;
+        var tail=frontier[last];
+        frontier.RemoveAt(last);
+        if(last==0)return result;
+        int index=0;
+        while(index*2+1<last)
+        {
+            int child=index*2+1;
+            if(child+1<last&&Before(frontier[child+1],frontier[child]))child++;
+            if(!Before(frontier[child],tail))break;
+            frontier[index]=frontier[child];
+            index=child;
+        }
+        frontier[index]=tail;
+        return result;
+    }
 
     private static bool SameCell(Vector3 a, Vector3 b)
         => ((Vector2)(a - b)).sqrMagnitude < 0.0001f;
@@ -348,10 +393,10 @@ public sealed class ChazerController : MonoBehaviour
     {
         if (!hasTrail || rockSpawner == null) return;
         Vector3 from = IsChasing ? (moving ? stepStart : transform.position) : entrance;
-        Vector3 to = moving ? stepTarget : entrance;
+        Vector3 to = moving ? stepTarget : from;
         rockSpawner.ProtectChazerTrailEndpoints(from, to);
         rockSpawner.ProtectChazerBacktrack(recentTrail, recentHead, recentCount,
-            returnTrail, returnIndex, returnCount - returnIndex);
+            returnTrail,0,IsRetreating?retreatCount:0);
     }
 
     private void FaceDirection(Vector3 direction)
@@ -375,38 +420,21 @@ public sealed class ChazerController : MonoBehaviour
 
     private void BeginRetreat()
     {
-        if(KeepLastTrailSteps(0,entrance)){CooldownRemaining=Mathf.Max(CooldownRemaining,attackCooldown);UpdateProtection();return;}
         retreatOrigin = transform.position;
         retreatAnchor = moving && !stepArrived ? stepStart : transform.position;
-        if (moving && !stepArrived)
-        {
-            // Put an unfinished forward step back, so it is not lost after the jump.
-            if (stepIsReturn) returnIndex--;
-            else if (!enteringTrail)
-            {
-                PrependWaypoint(stepTarget);
-                entrance = stepStart;
-            }
-        }
         moving = false;
-        int outstanding = returnCount - returnIndex;
-        retreatCount = Mathf.Min(RetreatCells - outstanding, Mathf.Max(0, recentCount - 1));
-        // Keep the remaining forward replay when interrupted by another attack.
-        System.Array.Copy(returnTrail, returnIndex, returnTrail, retreatCount, outstanding);
+        retreatCount = Mathf.Min(RetreatCells, Mathf.Max(0, recentCount - 1));
         for (int i = 0; i < retreatCount; i++)
         {
             returnTrail[retreatCount - 1 - i] = recentTrail[(recentHead + recentCount - 1) % recentTrail.Length];
             recentCount--;
         }
-        returnIndex = 0;
-        returnCount = retreatCount + outstanding;
         retreatDestination = recentCount > 0 ? recentTrail[(recentHead + recentCount - 1) % recentTrail.Length] : retreatAnchor;
         retreatHasPartialCell = !SameCell(retreatOrigin, retreatAnchor);
         retreatElapsed = 0f;
         IsRetreating = retreatCount > 0 || retreatHasPartialCell;
         CooldownRemaining = IsRetreating ? 0f : Mathf.Max(0f, attackCooldown);
         hasPreviousRelative = false;
-        if(KeepLastTrailSteps(0,entrance)){UpdateProtection();return;}
         if (IsRetreating) UpdateRetreatPose(0f);
         UpdateProtection();
     }
@@ -464,6 +492,8 @@ public sealed class ChazerController : MonoBehaviour
     {
         drilledCellsToStart = Mathf.Clamp(drilledCellsToStart, 1, 50);
         cellTravelTime = Mathf.Max(0.01f, cellTravelTime);
+        openingCellTravelTime = Mathf.Max(cellTravelTime, openingCellTravelTime);
+        fullSpeedDepth = Mathf.Max(0f, fullSpeedDepth);
         cellDashTime = Mathf.Clamp(cellDashTime, 0.001f, cellTravelTime * 0.9f);
         catchDistance = Mathf.Max(0.01f, catchDistance);
         attackCooldown = Mathf.Max(0f, attackCooldown);

@@ -94,8 +94,13 @@ public sealed class PlayerSystem : MonoBehaviour
     public bool CanUpgrade => Phase == RunPhase.WaitingForStart && !IsDead;
 
     public int CurrentMoves { get; private set; }
-    public int MaxMoves => (int)Math.Min(int.MaxValue, (long)maxMoves + extraMoves + (Items!=null?Items.Modifiers.Moves:0));
-    public bool CanMove => !IsDead && (CurrentMoves > 0 || (rockEffects!=null&&rockEffects.FreeSteps>0));
+    public int MaxMoves => CalculateMoveCapacity(maxMoves,extraMoves,Items!=null?Items.Modifiers:RunItemModifiers.Default);
+    public static int CalculateMoveCapacity(int baseline,int permanentBonus,RunItemModifiers modifiers)
+        =>(int)Math.Clamp(Math.Round(((double)baseline+permanentBonus+modifiers.Moves)*(1+modifiers.MoveCapacityPercent),MidpointRounding.AwayFromZero),1,int.MaxValue);
+    public int MaxMovesWith(RunItemModifiers modifiers)=>CalculateMoveCapacity(maxMoves,extraMoves,modifiers);
+    public float RecoveryTimeWith(RunItemModifiers modifiers)=>Mathf.Max(MinMoveRecoveryTime,PermanentRecoveryTime*modifiers.Recovery)*(PursuitStatus!=null?PursuitStatus.RecoveryMultiplier:1);
+    public bool CanMove => !IsDead && (HasInfiniteEnergy || CurrentMoves > 0 || (rockEffects!=null&&rockEffects.FreeSteps>0));
+    public bool HasInfiniteEnergy => energyBattery != null && energyBattery.IsActive;
     public bool IsDead => CurrentHealth <= 0;
     public float MaximumDepth { get; private set; }
     public int DestroyedBlocks => IsDead ? finalDestroyedBlocks : (rockSpawner != null ? rockSpawner.DestroyedRockCount : 0);
@@ -148,6 +153,7 @@ public sealed class PlayerSystem : MonoBehaviour
     private int finalDestroyedBlocks;
     private RockGridSpawner subscribedRockSpawner;
     private PlayerMovement playerMovement;
+    private EnergyBatteryPowerup energyBattery;
 
     private const string MovesUpgradeKey = "Drill.MetaProgression.Moves";
     private const string DamageUpgradeKey = "Drill.MetaProgression.Damage";
@@ -162,11 +168,13 @@ public sealed class PlayerSystem : MonoBehaviour
     private float legacySpeed;
     private bool progressionSubscribed;
     public PlayerUpgradeCatalog UpgradeCatalog=>upgradeCatalog;
+    internal int SpeedUpgradeLevel=>economy?.Progression?.UpgradeLevel(PlayerUpgradeStat.Speed)??0;
     public event Action UpgradesChanged;
 
     private void Awake()
     {
         playerMovement = GetComponent<PlayerMovement>();
+        energyBattery = GetComponent<EnergyBatteryPowerup>();
         rockEffects=GetComponent<PlayerRockEffects>();
         Items=GetComponent<RunItemController>();
         PursuitStatus=GetComponent<PlayerPursuitStatus>();
@@ -270,6 +278,8 @@ public sealed class PlayerSystem : MonoBehaviour
         if (!CanMove)
             return false;
 
+        if (HasInfiniteEnergy) return true;
+
         if(rockEffects!=null&&rockEffects.ConsumeFreeStep())return true;
         CurrentMoves--;
         MovesChanged?.Invoke(CurrentMoves, MaxMoves);
@@ -283,7 +293,7 @@ public sealed class PlayerSystem : MonoBehaviour
     }
     public void RemoveMoves(int amount)
     {
-        if(IsDead||amount<=0||CurrentMoves<=0)return;
+        if(IsDead||HasInfiniteEnergy||amount<=0||CurrentMoves<=0)return;
         CurrentMoves=Mathf.Max(0,CurrentMoves-amount);MovesChanged?.Invoke(CurrentMoves,MaxMoves);
         if(CurrentMoves==0)Items?.StockEmptied();
     }
@@ -295,6 +305,7 @@ public sealed class PlayerSystem : MonoBehaviour
     }
     public void ItemsChanged(int previousMoves,int previousHealth)
     {
+        CurrentMoves=Mathf.Min(CurrentMoves,MaxMoves);
         RecoverMoves(Mathf.Max(0,MaxMoves-previousMoves));
         Heal(Mathf.Max(0,MaxHealth-previousHealth));
         MovesChanged?.Invoke(CurrentMoves,MaxMoves);
@@ -345,10 +356,14 @@ public sealed class PlayerSystem : MonoBehaviour
     }
 
     // Store bonuses separately so Inspector values remain the starting characteristics.
+    public int BonusSlotCapacity=>3+Mathf.Clamp(economy?.Progression?.UpgradeLevel(PlayerUpgradeStat.BonusSlots)??0,0,2);
+    public int AttachmentSlotCapacity=>3+Mathf.Clamp(economy?.Progression?.UpgradeLevel(PlayerUpgradeStat.AttachmentSlots)??0,0,2);
     public float UpgradeValue(PlayerUpgradeStat stat)=>stat switch
     {
         PlayerUpgradeStat.Moves=>MaxMoves,PlayerUpgradeStat.Damage=>DrillDamage,
-        PlayerUpgradeStat.Health=>MaxHealth,PlayerUpgradeStat.Speed=>MovementSpeed,_=>MoveRecoveryTime
+        PlayerUpgradeStat.Health=>MaxHealth,PlayerUpgradeStat.Speed=>MovementSpeed,
+        PlayerUpgradeStat.BonusSlots=>BonusSlotCapacity,PlayerUpgradeStat.AttachmentSlots=>AttachmentSlotCapacity,
+        _=>MoveRecoveryTime
     };
     public float NextUpgradeValue(PlayerUpgradeCatalog.Entry entry)
     {
@@ -359,15 +374,18 @@ public sealed class PlayerSystem : MonoBehaviour
             PlayerUpgradeStat.Health=>Mathf.Min(MaxHealthValue,current+Mathf.Floor(entry.step)),
             PlayerUpgradeStat.Moves=>(float)Math.Min(int.MaxValue,(double)MaxMoves+Math.Floor(entry.step)),
             PlayerUpgradeStat.Recovery=>Mathf.Max(MinMoveRecoveryTime,current-entry.step),
+            PlayerUpgradeStat.BonusSlots or PlayerUpgradeStat.AttachmentSlots=>Mathf.Min(5,current+1),
             _=>current+entry.step
         };
     }
     public bool CanBuyUpgrade(PlayerUpgradeCatalog.Entry entry)
     {
-        if(!CanUpgrade||economy?.Progression==null||entry==null||entry.maxLevels<1||entry.step<=0||float.IsNaN(entry.step)||float.IsInfinity(entry.step))return false;
+        if(!CanUpgrade||economy?.Progression==null||entry==null||(entry.stat!=PlayerUpgradeStat.Moves&&entry.maxLevels<1)||entry.step<=0||float.IsNaN(entry.step)||float.IsInfinity(entry.step))return false;
         int level=economy.Progression.UpgradeLevel(entry.stat);
+        if(entry.IsAtLevelLimit(level))return false;
+        if(entry.stat==PlayerUpgradeStat.Moves)return MaxMoves<int.MaxValue&&entry.step>=1f;
         float next=NextUpgradeValue(entry);
-        return level<entry.maxLevels&&!float.IsInfinity(next)&&!float.IsNaN(next)&&Mathf.Abs(next-UpgradeValue(entry.stat))>.00001f;
+        return !float.IsInfinity(next)&&!float.IsNaN(next)&&Mathf.Abs(next-UpgradeValue(entry.stat))>.00001f;
     }
     public bool TryPurchaseUpgrade(PlayerUpgradeStat stat)
     {
@@ -385,11 +403,12 @@ public sealed class PlayerSystem : MonoBehaviour
         for(int i=0;i<upgradeCatalog.Count;i++)
         {
             var entry=upgradeCatalog.Get(i);if(entry==null)continue;
-            int level=Mathf.Min(economy.Progression.UpgradeLevel(entry.stat),Mathf.Max(0,entry.maxLevels));
+            int purchased=economy.Progression.UpgradeLevel(entry.stat);
+            int level=entry.stat==PlayerUpgradeStat.Moves?purchased:Mathf.Min(purchased,Mathf.Max(0,entry.maxLevels));
             float bonus=level*entry.step;
             switch(entry.stat)
             {
-                case PlayerUpgradeStat.Moves:extraMoves=(int)Math.Min(int.MaxValue-maxMoves,(long)legacyMoves+(long)Mathf.Floor(bonus));break;
+                case PlayerUpgradeStat.Moves:extraMoves=(int)Math.Min(int.MaxValue-maxMoves,Math.Max(0d,(double)legacyMoves+Math.Floor((double)level*entry.step)));break;
                 case PlayerUpgradeStat.Damage:extraDamage=Mathf.Min(MaxDrillDamage,legacyDamage+Mathf.FloorToInt(bonus));break;
                 case PlayerUpgradeStat.Health:extraHealth=Mathf.Min(MaxHealthValue,legacyHealth+Mathf.FloorToInt(bonus));break;
                 case PlayerUpgradeStat.Speed:extraMovementSpeed=legacySpeed+bonus;break;
@@ -397,7 +416,7 @@ public sealed class PlayerSystem : MonoBehaviour
             }
         }
         if(!updateResources)return;
-        if(CanUpgrade){CurrentMoves=Mathf.Clamp(CurrentMoves+Mathf.Max(0,MaxMoves-previousMoves),0,MaxMoves);CurrentHealth=Mathf.Clamp(CurrentHealth+Mathf.Max(0,MaxHealth-previousHealth),0,MaxHealth);}
+        if(CanUpgrade){CurrentMoves=(int)Math.Min(MaxMoves,(long)CurrentMoves+Math.Max(0L,(long)MaxMoves-previousMoves));CurrentHealth=Mathf.Clamp(CurrentHealth+Mathf.Max(0,MaxHealth-previousHealth),0,MaxHealth);}
         if(MaxMoves!=previousMoves)MovesChanged?.Invoke(CurrentMoves,MaxMoves);
         if(MaxHealth!=previousHealth)HealthChanged?.Invoke(CurrentHealth,MaxHealth);
         if(!Mathf.Approximately(MovementSpeed,previousSpeed))MovementSpeedChanged?.Invoke(MovementSpeed);
@@ -496,6 +515,7 @@ public sealed class PlayerSystem : MonoBehaviour
     public void TakeDamage(int amount)
     {
         if (IsDead || amount <= 0) return;
+        if (HasInfiniteEnergy) return;
         if(Items!=null&&Items.Invulnerability>0)return;
         if(rockEffects!=null&&rockEffects.AbsorbHit()){Items?.ShieldAbsorbed();return;}
         int before=CurrentHealth;
@@ -543,8 +563,8 @@ public sealed class PlayerSystem : MonoBehaviour
     }
     public void GrantRockExperience(RockDestroyedInfo info,float multiplier)
     {
-        double raw=(double)Mathf.Max(0,info.BaseExperience)*experiencePerRock*Mathf.Max(1,multiplier)+fractionalExperience;
-        int amount=(int)Math.Min(int.MaxValue,Math.Floor(raw));fractionalExperience=raw-Math.Floor(raw);
+        double raw=(double)Mathf.Max(0,info.BaseExperience)*experiencePerRock*Math.Round(Mathf.Max(1,multiplier),6)+fractionalExperience;
+        int amount=(int)Math.Min(int.MaxValue,Math.Floor(raw+1e-8));fractionalExperience=Math.Max(0,raw-amount);
         if(amount>0)AddExperience(amount,info.WorldPosition,info.Sprite);
     }
 

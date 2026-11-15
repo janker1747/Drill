@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[Flags] public enum RunPauseReason { None=0, ItemChoice=1, Focus=2, KatokSlots=4, Menu=8 }
+[Flags] public enum RunPauseReason { None=0, ItemChoice=1, Focus=2, KatokSlots=4, Menu=8, Tutorial=16 }
 
 public sealed class RunPauseController:MonoBehaviour
 {
@@ -9,55 +9,55 @@ public sealed class RunPauseController:MonoBehaviour
     private float previousScale=1;
     private PlayerSystem player;
     private float hitElapsed,hitHold,hitRecovery,hitMultiplier=1;
-    private float hitScale=1,katokScale=1;
-    private bool katokActive;
+    private float hitScale=1;
     private bool hitActive;
     private bool reactiveActive;
     private float reactiveScale=1;
+    private float tutorialScale=1;
     private int hitStartedFrame=-1;
     public RunPauseReason Reasons=>reasons;
     public bool HitSlowdownActive=>hitActive;
-    public bool KatokSlowdownActive=>katokActive;
     private void Awake()=>player=GetComponent<PlayerSystem>();
     public void Set(RunPauseReason reason,bool paused)
     {
         var next=paused?reasons|reason:reasons&~reason;if(next==reasons)return;
         if(reasons==RunPauseReason.None)
         {
-            if(!hitActive&&!katokActive&&!reactiveActive)previousScale=Time.timeScale;
+            if(!HasSlowdown)previousScale=Time.timeScale;
             GetComponent<PlayerMovement>()?.DiscardInput();
         }
         // A real pause cancels the pulse, retaining the original (unslowed) rate.
         reasons=next;hitActive=false;ApplyScale(true);
     }
-    // One owner for time: a sustained spin and the short hit pulse share the
-    // unslowed baseline. Neither can release a real pause or overwrite the other.
-    public void SetKatokSlowdown(bool active,float multiplier=1)
-    {
-        if(active&&!katokActive&&reasons==RunPauseReason.None&&!hitActive&&!reactiveActive)
-        {if(Time.timeScale<=0)return;previousScale=Time.timeScale;}
-        if(!active&&!katokActive)return;
-        katokActive=active;katokScale=active?Mathf.Clamp(multiplier,.1f,1):1;
-        ApplyScale();
-    }
     public void SetReactiveSlowdown(bool active,float multiplier=1)
     {
-        if(active&&!reactiveActive&&reasons==RunPauseReason.None&&!hitActive&&!katokActive)
+        if(active&&!HasSlowdown&&reasons==RunPauseReason.None)
         {if(Time.timeScale<=0)return;previousScale=Time.timeScale;}
         reactiveActive=active;reactiveScale=active?Mathf.Clamp(multiplier,.1f,1):1;
+        ApplyScale();
+    }
+    private bool HasSlowdown=>hitActive||reactiveActive||tutorialScale<1;
+    public void SetTutorialSlowdown(float multiplier=1)
+    {
+        multiplier=Mathf.Clamp(multiplier,.1f,1f);
+        if(tutorialScale==multiplier)return;
+        if(!HasSlowdown&&reasons==RunPauseReason.None)
+        {if(Time.timeScale<=0)return;previousScale=Time.timeScale;}
+        tutorialScale=multiplier;
         ApplyScale();
     }
     private void ApplyScale(bool releaseOwnedPause=false)
     {
         if(reasons!=RunPauseReason.None){Time.timeScale=0;return;}
         if(Time.timeScale<=0&&!releaseOwnedPause)return;
-        Time.timeScale=previousScale*Mathf.Min(reactiveActive?reactiveScale:1,Mathf.Min(katokActive?katokScale:1,hitActive?hitScale:1));
+        Time.timeScale=previousScale*Mathf.Min(tutorialScale,Mathf.Min(reactiveActive?reactiveScale:1,
+            hitActive?hitScale:1));
     }
     public void PulseHitSlowdown(float multiplier,float hold,float recovery)
     {
         if(!isActiveAndEnabled||hitActive||reasons!=RunPauseReason.None||Time.timeScale<=0)return;
         multiplier=Mathf.Clamp(multiplier,.1f,1f);if(multiplier>=1f)return;
-        hitStartedFrame=Time.frameCount;if(!katokActive&&!reactiveActive)previousScale=Time.timeScale;hitMultiplier=hitScale=multiplier;
+        hitStartedFrame=Time.frameCount;if(!HasSlowdown)previousScale=Time.timeScale;hitMultiplier=hitScale=multiplier;
         hitHold=Mathf.Max(0,hold);hitRecovery=Mathf.Max(.001f,recovery);hitElapsed=0;hitActive=true;
         ApplyScale();
     }
@@ -92,8 +92,8 @@ public sealed class RunPauseController:MonoBehaviour
     }
     private void OnDisable()
     {
-        bool restore=reasons!=RunPauseReason.None||((hitActive||katokActive||reactiveActive)&&Time.timeScale>0);
-        reasons=RunPauseReason.None;hitActive=katokActive=reactiveActive=false;
+        bool restore=reasons!=RunPauseReason.None||(HasSlowdown&&Time.timeScale>0);
+        reasons=RunPauseReason.None;hitActive=reactiveActive=false;tutorialScale=1;
         if(restore)Time.timeScale=previousScale;
     }
 }

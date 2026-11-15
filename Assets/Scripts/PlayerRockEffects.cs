@@ -86,7 +86,7 @@ public sealed class PlayerRockEffects:MonoBehaviour
         // Only a directly destroyed actual Charger extends this combo. A copied
         // positive effect, secondary damage or Stabilizer cannot recharge it.
         if(type.Effect==RockEffectKind.MoneyCombo)
-        {if(type.TypeId==10){if(MoneyComboCount<int.MaxValue)MoneyComboCount++;MoneyComboSeconds=ComboLifetime;Notify();EffectApplied?.Invoke(RockEffectKind.MoneyCombo);}return;}
+        {if(type.TypeId==10){if(MoneyComboCount<int.MaxValue)MoneyComboCount++;MoneyComboSeconds=ComboLifetime*DurationMultiplier;Notify();EffectApplied?.Invoke(RockEffectKind.MoneyCombo);}return;}
         ApplyEffect(type.Effect,info.WorldPosition,info.Direction);
     }
     public void ApplyEffect(RockEffectKind effect,Vector3 position,Vector2Int direction)
@@ -98,7 +98,7 @@ public sealed class PlayerRockEffects:MonoBehaviour
             case RockEffectKind.Puddle:CreatePuddle(position);break;
             case RockEffectKind.MoneyCombo:break;
             case RockEffectKind.Meteor:HasMeteor=true;break;
-            case RockEffectKind.Shield:ShieldCharges=Mathf.Min(items!=null?items.ShieldCapacity:1,ShieldCharges+1);ShieldSeconds=ShieldLifetime;break;
+            case RockEffectKind.Shield:ShieldCharges=Mathf.Min(items!=null?items.ShieldCapacity:1,ShieldCharges+1);ShieldSeconds=ShieldLifetime*DurationMultiplier;break;
             case RockEffectKind.Scream:
                 pursuer?.StopFor(1);if(visuals!=null)visuals.Pulse(position,new Color32(68,222,255,255));break;
             case RockEffectKind.Speed:SpeedSeconds=Mathf.Max(SpeedSeconds,3*DurationMultiplier);break;

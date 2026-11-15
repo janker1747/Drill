@@ -11,12 +11,13 @@ public sealed class KatokPressure : MonoBehaviour
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private RockGridSpawner grid;
     [SerializeField] private HubController hub;
-    [SerializeField, Min(1)] private int radiusCells=2;
+    [SerializeField, Min(1)] private int sideCells=15;
     [SerializeField, Min(.1f)] private float watchSeconds=4f, boostSeconds=3f, cooldownSeconds=8f;
     [SerializeField, Min(0f)] private float warningLeadSeconds=1f;
     [SerializeField, Range(0f,1f)] private float speedBonus=.25f;
     private Phase phase;
-    private Vector2Int center;
+    private Vector2Int topCenter;
+    private int activeSideCells;
     private float remaining;
     private bool warned,leftDuringPressure;
     public bool IsWatching=>phase==Phase.Watching;
@@ -36,17 +37,24 @@ public sealed class KatokPressure : MonoBehaviour
     }
     private void OnEnable(){if(movement!=null)movement.StepStarted+=OnStep;}
     private void OnDisable(){if(movement!=null)movement.StepStarted-=OnStep;ResetState();}
-    private bool CanRun=>player!=null&&player.IsPlaying&&!player.IsDead&&!player.IsHubLaunching&&pursuer!=null&&pursuer.isActiveAndEnabled&&pursuer.IsChasing&&movement!=null&&grid!=null;
+    private bool CanRun=>player!=null&&player.IsPlaying&&!player.IsDead&&!player.IsHubLaunching&&pursuer!=null&&!pursuer.TutorialHeld&&pursuer.isActiveAndEnabled&&pursuer.IsChasing&&movement!=null&&grid!=null;
     private void OnStep(bool hitRock)
     {
         if(!hitRock||phase!=Phase.Idle||!CanRun)return;
-        center=grid.CellAt(movement.ProgressPosition);StartWatching();
+        StartWatching();
     }
-    private void StartWatching(){phase=Phase.Watching;remaining=watchSeconds;warned=false;leftDuringPressure=false;}
+    private void StartWatching()
+    {
+        topCenter=grid.CellAt(movement.ProgressPosition);
+        activeSideCells=Mathf.Max(1,sideCells-player.SpeedUpgradeLevel);
+        phase=Phase.Watching;remaining=watchSeconds;warned=false;leftDuringPressure=false;
+    }
     private bool Outside()
     {
         Vector2Int now=grid.CellAt(movement.ProgressPosition);
-        return Mathf.Abs(now.x-center.x)>radiusCells||Mathf.Abs(now.y-center.y)>radiusCells;
+        int left=(activeSideCells-1)/2;
+        return now.x<topCenter.x-left||now.x>topCenter.x+activeSideCells-1-left||
+            now.y>topCenter.y||now.y<topCenter.y-activeSideCells+1;
     }
     private void Update(){if(Time.timeScale>0)Advance(Time.deltaTime);}
     private void Advance(float seconds)

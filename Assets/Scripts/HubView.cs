@@ -43,6 +43,8 @@ public sealed class HubView : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     private HubSceneLayout sceneLayout;
     private HubPilotSelector pilotSelector;
     public bool PilotSelectionOpen => pilotSelector != null && pilotSelector.IsOpen;
+    public RectTransform TutorialLaunchTarget => launchButton != null ? launchButton.transform as RectTransform : null;
+    internal RectTransform TutorialScanTarget=>slots.Length>4?slots[4].rect:null;
     private static readonly int[] BaseIds = { 1, 2, 3, 9 };
     private void Awake()
     {

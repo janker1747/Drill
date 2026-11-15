@@ -81,7 +81,10 @@ public static class RunDepthVerification
                 Set(f.P,"horizontalDepth",398f);Prop(f.P,"MaximumDepth",398f);
                 var sequence=Step(f,Vector2Int.right);DOTween.ManualUpdate(.02f,.02f);Call(f.P,"UpdateDepth");
                 Check(f.P.MaximumDepth<400&&f.B.Run.Pending==0,"Horizontal progress below 400m does not trigger early");
-                DOTween.ManualUpdate(.03f,.03f);Call(f.P,"UpdateDepth");
+                // Advance until the actual eased motion crosses 400m; its timing
+                // depends on the configured speed and acceleration curve.
+                for(int frame=0;frame<100&&f.P.MaximumDepth<400&&f.M.IsMoving;frame++)
+                {DOTween.ManualUpdate(.01f,.01f);Call(f.P,"UpdateDepth");}
                 Check(f.P.MaximumDepth>=400&&f.B.TryBeginPendingSpin()&&Near(f.B.SpinMilestoneDepth,400)&&f.M.IsMoving,"Crossing 400m horizontally starts the first non-modal spin during the current step");
                 sequence.Complete(true);Check(Near(f.P.MaximumDepth,401)&&f.B.Run.ReachedMilestones==1,"Finishing the crossing cell does not duplicate its pending milestone");
                 GameObject holder=null;

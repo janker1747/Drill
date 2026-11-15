@@ -46,11 +46,11 @@ public sealed class RockTypeDefinition : ScriptableObject
     [SerializeField] private bool useDefinitionExperience;
     [SerializeField,HideInInspector] private int effectsSetupVersion;
     public RockEffectKind Effect=>effect;
-    public string EffectDescription=>effectDescription;
+    public string EffectDescription=>DrillLanguage.IsEnglish ? EnglishNames.RockDescription(typeId, effectDescription) : effectDescription;
     public int BaseExperience=>Mathf.Max(0,baseExperience);
     public bool UseDefinitionExperience=>useDefinitionExperience;
 
-    public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
+    public string DisplayName => DrillLanguage.IsEnglish ? EnglishNames.Rock(typeId, displayName) : (string.IsNullOrWhiteSpace(displayName) ? name : displayName);
     public int CoinValue => Mathf.Clamp(coinValue, 0, 5);
     public int UnlockPrice => Mathf.Max(0, unlockPrice);
     public bool UnlockedByDefault => unlockedByDefault;
@@ -59,8 +59,8 @@ public sealed class RockTypeDefinition : ScriptableObject
     public bool RequiredInPool => requiredInPool;
     public Sprite[] RockSprites => rockSprites;
     public Sprite[] CrusherFragments => crusherFragments;
-    public string ResearchSignature => string.IsNullOrWhiteSpace(researchSignature) ? DisplayName : researchSignature;
-    public string ScanLabel => string.IsNullOrWhiteSpace(scanLabel) ? DisplayName : scanLabel;
+    public string ResearchSignature => DrillLanguage.IsEnglish || string.IsNullOrWhiteSpace(researchSignature) ? DisplayName : researchSignature;
+    public string ScanLabel => DrillLanguage.IsEnglish || string.IsNullOrWhiteSpace(scanLabel) ? DisplayName : scanLabel;
     public bool CanSpawn => prefab != null && spawnWeight > 0f;
     public int VariantCount => Mathf.Max(1, rockSprites != null ? rockSprites.Length : 0);
     public int TypeId => typeId;

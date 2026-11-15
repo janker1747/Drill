@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum PlayerUpgradeStat { Moves, Damage, Health, Speed, Recovery }
+public enum PlayerUpgradeStat { Moves, Damage, Health, Speed, Recovery, BonusSlots, AttachmentSlots }
 
 [CreateAssetMenu(menuName="Drill/Player Upgrade Catalog",fileName="Player Upgrade Catalog")]
 public sealed class PlayerUpgradeCatalog : ScriptableObject
@@ -16,6 +16,7 @@ public sealed class PlayerUpgradeCatalog : ScriptableObject
         [Min(1)] public int maxLevels=10;
         [Min(0)] public int firstPrice=25,priceIncrease=15;
         public string Id=>stat.ToString();
+        public bool IsAtLevelLimit(int level)=>level>=int.MaxValue || (stat!=PlayerUpgradeStat.Moves && level>=maxLevels);
         public long Price(int level)=>Math.Max(0,(long)firstPrice+(long)Math.Max(0,priceIncrease)*Math.Max(0,level));
     }
     [SerializeField] private Entry[] entries=Array.Empty<Entry>();

@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public static class BackgroundScrollSetup
 {
     private const string TexturePath = "Assets/Textures/BackSoilHighRes.png";
+    private const string DepthTextureFolder = "Assets/Art/Terrain/DepthLayers/";
     private const string MaterialPath = "Assets/Textures/BackScrolling.mat";
     private const string RequestPath = "Temp/BackgroundScrollSetup.request";
 
@@ -86,6 +87,15 @@ public static class BackgroundScrollSetup
         serialized.FindProperty("cellSize").vector2Value = player.CellSize;
         serialized.FindProperty("gridColor").colorValue = new Color(0.72f, 0.48f, 0.28f, 0.55f);
         serialized.FindProperty("gridWidth").floatValue = 0.09f;
+        var layers = serialized.FindProperty("depthLayers");
+        if (layers.arraySize == 0)
+        {
+            layers.arraySize = 4;
+            SetDepthLayer(layers, 0, 5000, "VeinedSlate", new Color(.32f,.36f,.26f,.24f));
+            SetDepthLayer(layers, 1, 7000, "FossilSoil", new Color(.26f,.39f,.43f,.27f));
+            SetDepthLayer(layers, 2, 10000, "AmethystDepth", new Color(.36f,.31f,.50f,.24f));
+            SetDepthLayer(layers, 3, 15000, "EmberBasalt", new Color(.44f,.30f,.30f,.24f));
+        }
         serialized.ApplyModifiedProperties();
         scroll.RefreshBackground();
         EditorUtility.SetDirty(material);
@@ -94,6 +104,15 @@ public static class BackgroundScrollSetup
         EditorSceneManager.SaveScene(back.scene);
         File.WriteAllText("Temp/BackgroundScrollSetup.result", "Back configured and scene saved.");
         Selection.activeGameObject = back;
+    }
+
+    private static void SetDepthLayer(SerializedProperty layers, int index, float depth, string name, Color grid)
+    {
+        var entry = layers.GetArrayElementAtIndex(index);
+        entry.FindPropertyRelative("depth").floatValue = depth;
+        entry.FindPropertyRelative("soil").objectReferenceValue =
+            AssetDatabase.LoadAssetAtPath<Texture2D>(DepthTextureFolder + name + ".png");
+        entry.FindPropertyRelative("grid").colorValue = grid;
     }
 
     [MenuItem("Tools/Drill/Configure Back Background", true)]

@@ -22,7 +22,7 @@ public sealed class UIPlayer : MonoBehaviour
     [SerializeField] private RectTransform experienceTarget;
     [SerializeField] private Canvas uiCanvas;
     [Header("Experience Fly Animation")]
-    [SerializeField, Tooltip("Sprite shown while experience flies to PlayerLvlImage. Empty uses the destroyed ExpRock sprite.")]
+    [SerializeField, Tooltip("Sprite shown while experience flies to the drill. Empty uses the destroyed ExpRock sprite.")]
     private Sprite experienceFlySprite;
     [SerializeField, Min(1f), Tooltip("Movement speed in Canvas units per second.")]
     private float experienceFlySpeed = 1200f;
@@ -41,6 +41,7 @@ public sealed class UIPlayer : MonoBehaviour
     [SerializeField] private Button restartButton;
 
     private int displayedDepth = -1;
+    private Rect lastDepthArea;
     private bool started;
     private bool restarting;
     private sealed class ExperienceIcon
@@ -63,8 +64,13 @@ public sealed class UIPlayer : MonoBehaviour
     private int collectedLevels, appliedLevels;
     private bool fillActive, fillToLevelEnd;
     private float fillFrom, fillTarget, fillElapsed;
+    private float displayedExperienceFill;
+    private PlayerExperienceContour experienceContour;
+    private bool HasExperienceDisplay => experienceContour != null || levelFillImage != null;
 
     public int ExperienceIconCapacity => experienceIcons?.Length ?? 0;
+    public RectTransform TutorialRestartTarget => restartButton != null ? restartButton.transform as RectTransform : null;
+    public RectTransform TutorialLevelTarget => experienceContour != null ? null : experienceTarget;
     public int ActiveExperienceIconCount { get; private set; }
 
     public int DisplayedMoves => playerSystem != null ? playerSystem.CurrentMoves : 0;
@@ -74,6 +80,7 @@ public sealed class UIPlayer : MonoBehaviour
         if (playerSystem == null)
             playerSystem = FindFirstObjectByType<PlayerSystem>();
         ResolveExperienceUi();
+        CreateExperienceContour();
         InitializeExperiencePool();
         if (crusherView != null) crusherView.Prewarm();
     }
@@ -109,7 +116,13 @@ public sealed class UIPlayer : MonoBehaviour
             playerSystem.Died -= ShowGameOver;
         }
         if (restartButton != null) restartButton.onClick.RemoveListener(Restart);
+        if (experienceContour != null) experienceContour.gameObject.SetActive(false);
         ResetExperienceVisuals();
+    }
+
+    private void OnDestroy()
+    {
+        if (experienceContour != null) Destroy(experienceContour.gameObject);
     }
 
     public void RefreshDisplay()
@@ -161,7 +174,7 @@ public sealed class UIPlayer : MonoBehaviour
     {
         experienceWorldCamera = Camera.main;
         experienceCanvasRect = uiCanvas != null ? uiCanvas.transform as RectTransform : null;
-        if (experienceCanvasRect == null || experienceTarget == null || levelFillImage == null) return;
+        if (experienceCanvasRect == null || (experienceContour == null && (experienceTarget == null || levelFillImage == null))) return;
 
         var root = new GameObject("Experience Effects", typeof(RectTransform), typeof(Canvas));
         var rootRect = root.GetComponent<RectTransform>();
@@ -191,11 +204,11 @@ public sealed class UIPlayer : MonoBehaviour
 
     private void ShowExperienceGain(ExperienceGainInfo info)
     {
-        if (!isActiveAndEnabled || levelFillImage == null) return;
+        if (!isActiveAndEnabled || !HasExperienceDisplay) return;
         ulong sequence = ++experienceSequence;
         collectedLevels += info.LevelsGained;
         Sprite flyingSprite = experienceFlySprite != null ? experienceFlySprite : info.Sprite;
-        if (flyingSprite == null || experienceIcons == null || experienceTarget == null ||
+        if (flyingSprite == null || experienceIcons == null ||
             !TryGetExperiencePath(info.WorldPosition, out Vector2 start, out Vector2 finish))
         {
             ApplyExperienceArrival(sequence, collectedLevels, info.Progress);
@@ -228,7 +241,9 @@ public sealed class UIPlayer : MonoBehaviour
         slot.Finish = finish;
         // Deterministic visual variation does not consume the gameplay random stream.
         float side = ((sequence * 2654435761UL) & 65535UL) / 65535f * 2f - 1f;
-        slot.Control = (start + finish) * 0.5f + new Vector2(side * experienceArcHeight * 0.45f, experienceArcHeight);
+        float arcHeight = experienceContour != null
+            ? Mathf.Min(experienceArcHeight, Vector2.Distance(start, finish) * .45f) : experienceArcHeight;
+        slot.Control = (start + finish) * 0.5f + new Vector2(side * arcHeight * 0.45f, arcHeight);
         slot.Elapsed = 0f;
         slot.Duration = Mathf.Max(0.05f, Vector2.Distance(start, finish) / Mathf.Max(1f, experienceFlySpeed));
         slot.Active = true;
@@ -247,15 +262,27 @@ public sealed class UIPlayer : MonoBehaviour
         if (experienceWorldCamera == null) return false;
         Camera uiCamera = uiCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : uiCanvas.worldCamera;
         Vector2 screen = experienceWorldCamera.WorldToScreenPoint(worldPosition);
-        Vector2 targetScreen = RectTransformUtility.WorldToScreenPoint(uiCamera, experienceTarget.position);
         return RectTransformUtility.ScreenPointToLocalPointInRectangle(experienceCanvasRect, screen, uiCamera, out start)
-            && RectTransformUtility.ScreenPointToLocalPointInRectangle(experienceCanvasRect, targetScreen, uiCamera, out finish);
+            && TryGetExperienceDestination(uiCamera, out finish);
+    }
+
+    private bool TryGetExperienceDestination(Camera uiCamera, out Vector2 finish)
+    {
+        finish = default;
+        if (experienceContour == null && experienceTarget == null) return false;
+        Vector2 screen = experienceContour != null
+            ? experienceWorldCamera.WorldToScreenPoint(experienceContour.WorldTarget)
+            : RectTransformUtility.WorldToScreenPoint(uiCamera, experienceTarget.position);
+        return RectTransformUtility.ScreenPointToLocalPointInRectangle(experienceCanvasRect, screen, uiCamera, out finish);
     }
 
     private void AdvanceExperience(float deltaTime)
     {
         if (experienceIcons != null)
         {
+            Vector2 movingTarget = default;
+            bool followDrill = ActiveExperienceIconCount > 0 && experienceContour != null && experienceWorldCamera != null &&
+                TryGetExperienceDestination(uiCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : uiCanvas.worldCamera, out movingTarget);
             foreach (ExperienceIcon slot in experienceIcons)
             {
                 if (!slot.Active) continue;
@@ -272,8 +299,9 @@ public sealed class UIPlayer : MonoBehaviour
                 }
                 float smooth = time * time * (3f - 2f * time);
                 float inverse = 1f - smooth;
+                Vector2 drift = followDrill ? movingTarget - slot.Finish : Vector2.zero;
                 slot.Rect.anchoredPosition = inverse * inverse * slot.Start
-                    + 2f * inverse * smooth * slot.Control + smooth * smooth * slot.Finish;
+                    + 2f * inverse * smooth * slot.Control + smooth * smooth * slot.Finish + smooth * drift;
                 float scale = Mathf.Lerp(0.85f, 0.35f, smooth) + Mathf.Sin(smooth * Mathf.PI) * 0.35f;
                 slot.Rect.localScale = Vector3.one * scale;
                 slot.Rect.localRotation = Quaternion.Euler(0f, 0f, smooth * 270f);
@@ -293,11 +321,11 @@ public sealed class UIPlayer : MonoBehaviour
 
     private void StartFillAnimation(float target, bool completedLevel)
     {
-        if (levelFillImage == null) return;
+        if (!HasExperienceDisplay) return;
         fillTarget = Mathf.Clamp01(target);
         // Frequent arrivals update the destination without restarting the level-end phase.
         if (fillActive && fillToLevelEnd) return;
-        fillFrom = levelFillImage.fillAmount;
+        fillFrom = displayedExperienceFill;
         fillElapsed = 0f;
         fillToLevelEnd = completedLevel;
         fillActive = true;
@@ -305,7 +333,7 @@ public sealed class UIPlayer : MonoBehaviour
 
     private void AdvanceExperienceFill(float deltaTime)
     {
-        if (!fillActive || levelFillImage == null) return;
+        if (!fillActive || !HasExperienceDisplay) return;
         fillElapsed += deltaTime;
         float duration = Mathf.Max(0.01f, fillAnimationDuration);
         // At most two phases: fill the completed level, then show its remainder.
@@ -341,7 +369,22 @@ public sealed class UIPlayer : MonoBehaviour
 
     private void SetExperienceFill(float value)
     {
-        if (levelFillImage != null) levelFillImage.fillAmount = Mathf.Clamp01(value);
+        displayedExperienceFill = Mathf.Clamp01(value);
+        if (experienceContour != null) experienceContour.SetProgress(displayedExperienceFill);
+        else if (levelFillImage != null) levelFillImage.fillAmount = displayedExperienceFill;
+    }
+
+    private void CreateExperienceContour()
+    {
+        if (playerSystem == null) return;
+        var body = playerSystem.transform.Find("body")?.GetComponent<SpriteRenderer>();
+        if (body == null || body.sprite == null || body.sharedMaterial == null) return;
+        var contour = new GameObject("Rear experience contour");
+        contour.transform.SetParent(body.transform, false);
+        experienceContour = contour.AddComponent<PlayerExperienceContour>();
+        experienceContour.Initialize(body);
+        contour.SetActive(false);
+        if (experienceTarget != null) experienceTarget.gameObject.SetActive(false);
     }
 
     private void ResolveExperienceUi()
@@ -419,11 +462,38 @@ public sealed class UIPlayer : MonoBehaviour
 
     private void LateUpdate()
     {
+        LayoutDepth();
+        if (experienceContour != null)
+        {
+            bool visible = playerSystem != null && playerSystem.IsPlaying && !playerSystem.IsDead;
+            if (experienceContour.gameObject.activeSelf != visible) experienceContour.gameObject.SetActive(visible);
+        }
+        else if (experienceTarget != null && experienceTarget.parent is RectTransform footer &&
+            experienceTarget.anchorMin.Equals(new Vector2(.5f, 0f)) &&
+            experienceTarget.anchorMax.Equals(experienceTarget.anchorMin))
+        {
+            var safe = GameplayHudLayout.FooterArea(footer);
+            experienceTarget.anchoredPosition = new Vector2(
+                safe.center.x - footer.rect.center.x,
+                safe.yMin - footer.rect.yMin + experienceTarget.rect.height * experienceTarget.pivot.y);
+        }
         AdvanceExperience(Time.unscaledDeltaTime);
         if (playerSystem != null && _moveTimerFill != null)
             _moveTimerFill.fillAmount = playerSystem.RecoveryProgress;
     }
     
+    private void LayoutDepth()
+    {
+        if (depthText == null || depthText.rectTransform.parent is not RectTransform header) return;
+        Rect safe = MenuViewport.SafeRect(header);
+        if (safe == lastDepthArea) return;
+        lastDepthArea = safe;
+        float bandHeight = Mathf.Min(safe.height * .09f, safe.width * .17f);
+        MenuViewport.Pin(depthText.rectTransform, Vector2.one * .5f, Vector2.one * .5f,
+            new Vector2(safe.center.x, safe.yMax - bandHeight * .5f),
+            new Vector2(Mathf.Min(safe.width * .48f, 440f), Mathf.Min(bandHeight, 82f)));
+    }
+
     private void TextUpdate(int CurentMoves, int MaxMoves)
     {
         if (_moveCountText != null) _moveCountText.text = $"{CurentMoves}";

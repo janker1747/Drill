@@ -1,0 +1,40 @@
+PASS Tunnel spans two screen heights, followed by one reward screen
+PASS Exactly one connected cardinal passage, with brown walls and no branches or loops
+PASS The open entrance apron is reachable from any horizontal approach
+PASS Player and pursuer agree that all tunnel floor cells are open
+PASS Reward screen has about 75 percent yellow XP rocks and retains selected special rocks
+PASS Yellow reward rocks grant real experience when drilled
+PASS Streaming away and moving sideways cannot shift an already planned tunnel
+PASS The actual drill drives the entire winding tunnel without a blocked step
+PASS Brown rock counts rise with depth in ordinary terrain: 445, 1224, 1844, 2115
+PASS Ordinary terrain always retains lanes without multi-hit rocks
+PASS Pickaxe still grants its normal drill damage bonus
+PASS Pickaxe cannot break brown walls in one hit, even with 999 damage
+PASS Tunnel entrance memory stays bounded on long runs
+PASS Procedural path memory stays bounded with its entrance cache
+PASS 512 procedural tunnels retain a single connected path without branches, loops or dead ends
+PASS Different seeds produce varied tunnel shapes: 64/64 unique first tunnels
+PASS The same seed and entrance reproduce the same tunnel after rebuilding its cache
+PASS Tunnel generation does not consume Unity's combat or visual random sequence
+PASS New run instances get fresh seeds; fixed seed mode remains reproducible
+PASS Exact phase order: ordinary terrain, tunnel, rich deposit, free run, ordinary terrain
+PASS 128 tunnel intervals stay between 1000 and 2000 meters and vary by seed
+PASS Free run remains filled with soft rocks, mostly gray, plus XP rocks
+PASS Free run preserves both selected special rocks and excludes unselected rocks
+PASS Selected special rocks in the free run retain their real gameplay effects
+PASS Tunnel visibility material and shader are supported
+PASS Entering the tunnel fades darkness in gradually
+PASS Tunnel interiors reach the authored reduced visibility
+PASS Real GPU output keeps the drill area clear and darkens distant terrain
+PASS Rocket warnings render clearly above the tunnel darkness
+PASS Darkness covers landscape camera edges as well as portrait edges
+PASS The clear area follows actual drill movement through turns
+PASS Pause freezes visibility transitions
+PASS Exiting toward the rich deposit restores visibility gradually
+PASS The deposit and free run restore the complete view
+PASS Disabling the effect immediately clears darkness
+PASS Section lengths follow screen height 10
+PASS Section lengths follow screen height 17,77
+PASS Section lengths follow screen height 24
+PASS Real player health and saved progression are preserved
+RESULT: 39 passed, 0 failed

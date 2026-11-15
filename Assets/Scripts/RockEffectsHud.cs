@@ -7,6 +7,7 @@ public sealed class RockEffectsHud:MonoBehaviour
     [SerializeField] private PlayerRockEffects effects;
     [SerializeField] private TMP_Text label;
     [SerializeField] private UnityEngine.UI.Image shieldGlow;
+    [SerializeField] private bool showStatusText = true;
     private readonly StringBuilder text=new(240);
     private int combo=-1,speed=-1,shield=-1;
     private bool hadPayout;
@@ -28,6 +29,11 @@ public sealed class RockEffectsHud:MonoBehaviour
     private void Refresh()
     {
         if(effects==null||label==null)return;dirty=false;combo=Mathf.CeilToInt(effects.MoneyComboSeconds);speed=Mathf.CeilToInt(effects.SpeedSeconds);shield=Mathf.CeilToInt(effects.ShieldSeconds);hadPayout=effects.ComboPayoutSeconds>0;text.Clear();
+        if(!showStatusText)
+        {
+            if(hadPayout)text.Append(DrillLanguage.IsEnglish?"COMBO: +":"КОМБО: +").Append(effects.LastComboCoins).Append(DrillLanguage.IsEnglish?" COINS":" МОНЕТ");
+            label.SetText(text);if(shieldGlow!=null)shieldGlow.enabled=effects.HasShield;return;
+        }
         if(effects.MoneyComboCount>0)text.Append("ЗАРЯД ×").Append(effects.MoneyComboCount).Append("  ").Append(combo).Append(" с  +").Append(effects.PendingComboCoins).Append(" монет\n");
         if(hadPayout)text.Append("КОМБО: +").Append(effects.LastComboCoins).Append(" МОНЕТ\n");
         if(effects.HasShield)text.Append("ЩИТ ×").Append(effects.ShieldCharges).Append("  ").Append(shield).Append(" с\n");if(effects.HasMeteor)text.Append("УДАР 10\n");
@@ -40,7 +46,7 @@ public sealed class RockEffectsHud:MonoBehaviour
     private void Layout(Rect safe)
     {
         previousSize=host.rect.size;previousSafe=safe;
-        GameplayHudLayout.GetSlots(safe,out _,out Rect slot,out _);
+        GameplayHudLayout.GetEffectSlots(safe,out Rect slot,out _);
         MenuViewport.Pin(label.rectTransform,new Vector2(.5f,.5f),new Vector2(0,1),new Vector2(slot.xMin,slot.yMax),slot.size);
         float font=Mathf.Clamp(safe.width*.021f,14f,24f);
         label.enableAutoSizing=true;label.fontSizeMax=font;label.fontSizeMin=Mathf.Min(font,10f);

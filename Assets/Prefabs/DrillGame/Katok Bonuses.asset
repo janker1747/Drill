@@ -90,7 +90,6 @@ MonoBehaviour:
   milestoneMeters: 1000
   spinSeconds: 1.8
   resultSeconds: 1.5
-  spinTimeScale: 0.25
   entranceSeconds: 0.32
   exitSeconds: 0.28
   pairChance: 0.35

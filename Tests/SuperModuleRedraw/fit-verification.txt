@@ -1,0 +1,5 @@
+PASS Module-Launch: 190 opaque pixels, 0 outside the base player
+PASS Module-Double-1: 216 opaque pixels, 0 outside the base player
+PASS Module-Double-2: 216 opaque pixels, 0 outside the base player
+PASS Module-Freeze-1: 86 opaque pixels, 0 outside the base player
+PASS Module-Freeze-2: 86 opaque pixels, 0 outside the base player

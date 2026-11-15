@@ -147,7 +147,7 @@ public static class MenuLayoutPreview
                 }
             }
             Object.FindFirstObjectByType<BackgroundScroll>()?.RefreshBackground();
-            RenderPipeline.SubmitRenderRequest(camera,new RenderPipeline.StandardRequest{destination=rt});
+            camera.Render();
             RenderTexture.active=rt;var pixels=new Texture2D(width,height,TextureFormat.RGB24,false);
             try
             {

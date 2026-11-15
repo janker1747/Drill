@@ -1,0 +1,8 @@
+[0:v]setpts=PTS-STARTPTS,fps=30,split=2[show][back];
+[back]scale=1080:810:force_original_aspect_ratio=increase,crop=1080:810,boxblur=24:2,eq=brightness=-0.12[bg];
+[show]scale=1080:608:flags=lanczos,setsar=1[fg];
+[bg][fg]overlay=0:101:shortest=1,setsar=1[top];
+[1:v]setpts=2*(PTS-STARTPTS),crop=1080:1104:0:408,setsar=1,fps=30[bottom];
+color=c=0xe3a857:s=1080x6:r=30[divider];
+[top][divider][bottom]vstack=inputs=3:shortest=1,drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':text='ЧАСТЬ 02':fontsize=38:fontcolor=white:x=26:y=24:box=1:boxcolor=black@0.65:boxborderw=13,format=yuv420p[v];
+[0:a]asetpts=PTS-STARTPTS,highpass=f=60,loudnorm=I=-16:LRA=11:TP=-1.5,afade=t=in:st=0:d=0.04,afade=t=out:st=105.852:d=0.06,aresample=48000[a]

@@ -65,7 +65,7 @@ public sealed class PlayerAnimation : MonoBehaviour
         if(drill==null||movement==null||playerSystem!=null&&playerSystem.IsDead)return;
         float age=Time.time-stepVisualStarted;
         bool boosting=hub!=null&&hub.IsReactiveBoosting;
-        float pulse=boosting?Mathf.Sin(Time.time*24f)*.025f:age>=0&&age<.22f?Mathf.Sin(age*22f)*Mathf.Exp(-age*9f)*.06f:0;
+        float pulse=boosting?Mathf.Sin(Time.time*8f)*.012f:age>=0&&age<.22f?Mathf.Sin(age*22f)*Mathf.Exp(-age*9f)*.06f:0;
         drill.transform.localPosition=drillOrigin+Vector3.down*pulse;
     }
 

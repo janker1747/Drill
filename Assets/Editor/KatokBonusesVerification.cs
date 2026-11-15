@@ -58,6 +58,9 @@ public static class KatokBonusesVerification
             Set(Bank,"player",P);
             foreach(var t in Root.GetComponentsInChildren<Transform>(true))t.gameObject.layer=31;
             Root.SetActive(true);
+            // Most ability fixtures share a read-only grid. Terrain impact
+            // tests bind their own isolated spawner explicitly.
+            Set(B,"rockSpawner",null);
             P.enabled=M.enabled=Items.enabled=false;
             Set(P,"rockSpawner",null);Set(M,"hub",null);Set(M,"metaProgressionMenu",null);Set(M,"rockShop",null);Set(M,"itemDraft",null);
             foreach(string field in new[]{"extraMoves","extraDamage","extraHealth"})Set(P,field,0);Set(P,"extraMovementSpeed",0f);Set(P,"extraRecovery",0f);
@@ -111,10 +114,10 @@ public static class KatokBonusesVerification
             {
                 f.B.Run.ObserveDepth(2100,f.Config);Check(f.B.BeginSpin()&&Time.timeScale>0&&f.Pause.Reasons==RunPauseReason.None,"Milestone starts non-modal spin without a pause reason");
                 f.B.AdvanceSpin(.5f);Check(f.B.Run.CompletedMilestones==0,"Result not awarded during reel motion");
-                Check(Mathf.Approximately(Time.timeScale,f.Config.spinTimeScale)&&f.Pause.KatokSlowdownActive,"Entry eases into configured 25 percent game speed");
+                Check(Time.timeScale==1&&f.Pause.Reasons==RunPauseReason.None,"Normal spin leaves gameplay at full speed");
                 f.Pause.Set(RunPauseReason.Focus,true);f.B.AdvanceSpin(10);Check(f.B.SpinElapsed==.5f,"Focus loss suspends the unscaled spin");
                 f.Pause.Set(RunPauseReason.Focus,false);f.B.AdvanceSpin(f.Config.spinSeconds);Check(f.B.Run.CompletedMilestones==1&&f.B.ResultVisible,"Result awards exactly once after the last reel");
-                f.B.AdvanceSpin(10);Check(!f.B.IsSpinning&&Time.timeScale==1&&f.B.Run.Pending==1&&!f.Pause.KatokSlowdownActive,"Exit restores time while keeping next milestone queued");
+                f.B.AdvanceSpin(10);Check(!f.B.IsSpinning&&Time.timeScale==1&&f.B.Run.Pending==1,"Exit keeps full speed and the next milestone queued");
                 f.B.Run.Grant(KatokBonusKind.Motor,1);Check(Mathf.Approximately(f.B.SpeedMultiplier,1.1f),"Motor I +10%");
                 f.B.Run.Grant(KatokBonusKind.Motor,2);Check(Mathf.Approximately(f.B.SpeedMultiplier,1.2f),"Motor II +20%");
                 f.B.Run.Grant(KatokBonusKind.Turbo,2);Property(f.B,"TurboSeconds",2.5f);f.B.ApplyMark(2);
@@ -172,7 +175,7 @@ public static class KatokBonusesVerification
                 long bytes=GC.GetAllocatedBytesForCurrentThread()-allocated;
                 Check(bytes==0&&objects==f.Root.GetComponentsInChildren<Transform>(true).Length,"10,000 weapon updates allocate "+bytes+" bytes and no objects");
                 f.B.Run.ObserveDepth(4000,f.Config);f.B.BeginSpin();f.P.TakeDamage(999);
-                Check(!f.B.IsSpinning&&!f.B.HasProjectile&&!f.Pause.KatokSlowdownActive,"Death cancels spin/projectiles and releases slowdown");
+                Check(!f.B.IsSpinning&&!f.B.HasProjectile,"Death cancels spin and projectiles");
             }
             Check(save==PlayerPrefs.GetString("Drill.RockEconomy.v1","")&&balance==wallet.Progression.Balance&&health==mainPlayer.CurrentHealth,"Real wallet/save/health unchanged");
             using(var f=new Fixture())
@@ -182,7 +185,7 @@ public static class KatokBonusesVerification
                 sequence.SetUpdate(UpdateType.Manual);DOTween.ManualUpdate(.3f,.3f);
                 Check(f.B.IsSpinning&&f.P.MaximumDepth==1002&&Time.timeScale>0,"Crossing 1000m starts spin without stopping at the completed grid cell");
                 f.B.AdvanceSpin(.5f);int moves=f.P.CurrentMoves;
-                Check(f.M.TryMove(Vector2Int.down)&&f.P.CurrentMoves==moves-1,"Player can start and pay for the next step during slow motion");
+                Check(f.M.TryMove(Vector2Int.down)&&f.P.CurrentMoves==moves-1,"Player can start and pay for the next step during a spin");
                 sequence=Get<Sequence>(f.M,"moveSequence");sequence.SetUpdate(UpdateType.Manual);var position=f.Actor.transform.position;
                 DOTween.ManualUpdate(.04f,.16f);Check(f.Actor.transform.position!=position&&f.M.IsMoving,"Real player tween keeps moving during spin");
                 DOTween.ManualUpdate(.4f,.4f);
@@ -194,20 +197,20 @@ public static class KatokBonusesVerification
             using(var f=new Fixture())
             {
                 Time.timeScale=.8f;f.B.Run.ObserveDepth(1000,f.Config);f.B.BeginSpin();f.B.AdvanceSpin(.5f);
-                Check(Mathf.Approximately(Time.timeScale,.2f),"Slow motion preserves a non-default baseline");
-                f.Pause.PulseHitSlowdown(.15f,.05f,.1f);Check(Mathf.Approximately(Time.timeScale,.12f),"Hit pulse composes with spin using the stronger slowdown");
-                f.Pause.CancelHitSlowdown();Check(Mathf.Approximately(Time.timeScale,.2f),"Finishing hit pulse preserves spin slow motion");
+                Check(Mathf.Approximately(Time.timeScale,.8f),"Spin preserves a non-default game speed");
+                f.Pause.PulseHitSlowdown(.15f,.05f,.1f);Check(Mathf.Approximately(Time.timeScale,.12f),"Hit pulse still slows gameplay during a spin");
+                f.Pause.CancelHitSlowdown();Check(Mathf.Approximately(Time.timeScale,.8f),"Finishing a hit pulse restores the baseline");
                 f.Pause.Set(RunPauseReason.Focus,true);float elapsed=f.B.SpinElapsed;f.B.AdvanceSpin(10);
                 Check(Time.timeScale==0&&f.B.SpinElapsed==elapsed,"Real focus pause freezes spin and gameplay");
-                f.Pause.Set(RunPauseReason.Focus,false);Check(Mathf.Approximately(Time.timeScale,.2f),"Returning focus resumes the ongoing slowdown");
+                f.Pause.Set(RunPauseReason.Focus,false);Check(Mathf.Approximately(Time.timeScale,.8f),"Returning focus resumes at the baseline");
                 f.B.AdvanceSpin(f.B.PresentationSeconds-.5f-f.Config.exitSeconds*.5f);
-                Check(Time.timeScale>.2f&&Time.timeScale<.8f,"Exit blends time back smoothly");
-                f.B.AdvanceSpin(1);Check(Mathf.Approximately(Time.timeScale,.8f),"Spin restores original unslowed baseline");
+                Check(Mathf.Approximately(Time.timeScale,.8f),"Reel exit leaves the baseline untouched");
+                f.B.AdvanceSpin(1);Check(!f.B.IsSpinning&&Mathf.Approximately(Time.timeScale,.8f),"Spin completion leaves the baseline untouched");
                 Time.timeScale=1;f.B.Run.ObserveDepth(2000,f.Config);f.B.BeginSpin();f.B.AdvanceSpin(.5f);
                 f.ReadyRocket(KatokBonusKind.Ice);f.Fire();var before=f.B.ProjectilePosition;f.B.AdvanceAbilities(.03f);
                 Check(f.B.IsSpinning&&f.B.HasProjectile&&f.B.ProjectilePosition!=before,"Enemy projectiles advance while reels spin");
                 f.Pause.Set(RunPauseReason.ItemChoice,true);Call(f.B,"EndRun");
-                Check(Time.timeScale==0&&f.Pause.Reasons==RunPauseReason.ItemChoice&&!f.Pause.KatokSlowdownActive,"Cancelling spin never releases another pause");
+                Check(Time.timeScale==0&&f.Pause.Reasons==RunPauseReason.ItemChoice,"Cancelling spin never releases another pause");
                 f.Pause.Set(RunPauseReason.ItemChoice,false);Check(Time.timeScale==1,"Pause after cancelled spin restores full rate");
                 f.M.enabled=true;Property(f.M,"TrailFollower",f.C);Set(f.P,"startY",999f);Set(f.M,"dashDirection",Vector2Int.down);Set(f.M,"dashStepsRemaining",2);
                 f.M.TryMove(Vector2Int.down);var step=Get<Sequence>(f.M,"moveSequence");step.SetUpdate(UpdateType.Manual);DOTween.ManualUpdate(.4f,.4f);

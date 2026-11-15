@@ -1,0 +1,161 @@
+{
+  "clips": [
+    {
+      "part": 1,
+      "duration": 105.57,
+      "size_mb": 95.6,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 2,
+      "duration": 105.91,
+      "size_mb": 90.3,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 3,
+      "duration": 105.5,
+      "size_mb": 102.3,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 4,
+      "duration": 101.3,
+      "size_mb": 90.8,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 5,
+      "duration": 112.22999999999999,
+      "size_mb": 107.7,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 6,
+      "duration": 94.87,
+      "size_mb": 95.2,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 7,
+      "duration": 116.31,
+      "size_mb": 125.7,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 8,
+      "duration": 97.93,
+      "size_mb": 93.8,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 9,
+      "duration": 107.34,
+      "size_mb": 104.7,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 10,
+      "duration": 102.0,
+      "size_mb": 100.7,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 11,
+      "duration": 113.2,
+      "size_mb": 108.5,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    },
+    {
+      "part": 12,
+      "duration": 102.9,
+      "size_mb": 97.4,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "full_decode": "OK",
+      "audio": "AAC 48 kHz stereo"
+    }
+  ],
+  "gameplay_speed": 0.5,
+  "cartoon_speed": 1.0,
+  "frame_checks": [
+    {
+      "part": 1,
+      "tested_output_seconds": [
+        8,
+        20
+      ],
+      "mapped_source_seconds": [
+        4,
+        10
+      ],
+      "mean_pixel_error": [
+        0.806,
+        1.883
+      ]
+    },
+    {
+      "part": 6,
+      "tested_output_seconds": [
+        8,
+        20
+      ],
+      "mapped_source_seconds": [
+        4,
+        10
+      ],
+      "mean_pixel_error": [
+        0.438,
+        0.486
+      ]
+    },
+    {
+      "part": 12,
+      "tested_output_seconds": [
+        8,
+        20
+      ],
+      "mapped_source_seconds": [
+        4,
+        10
+      ],
+      "mean_pixel_error": [
+        0.346,
+        0.401
+      ]
+    }
+  ]
+}

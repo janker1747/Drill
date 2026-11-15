@@ -8,14 +8,19 @@ public sealed class CrusherPixelPanel : MaskableGraphic
     [SerializeField] private PanelStyle style;
     [SerializeField] private bool consoleTheme;
     [SerializeField] private bool consoleOrange;
+    [SerializeField] private bool workshopTheme;
+    private bool hovered,focused,pressed;
     public PanelStyle Style { get => style; set { style = value; SetVerticesDirty(); } }
     public bool ConsoleTheme { get => consoleTheme; set { consoleTheme=value;SetVerticesDirty(); } }
+    public bool WorkshopTheme { get => workshopTheme; set { workshopTheme=value;SetVerticesDirty(); } }
+    public bool ConsoleOrange { get => consoleOrange; set { consoleOrange=value;SetVerticesDirty(); } }
     private static readonly Color32 Ink = new(24,20,37,255), Dark = new(38,43,68,255), Steel = new(90,105,136,255),
         Light = new(148,163,188,255), Orange = new(247,118,34,255), Shadow = new(184,86,26,255), Gold = new(254,174,52,255);
 
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear(); Rect r = rectTransform.rect;
+        if(workshopTheme){Workshop(vh,r);return;}
         if(consoleTheme){Console(vh,r);return;}
         if(style>=PanelStyle.Card)
         {
@@ -61,6 +66,56 @@ public sealed class CrusherPixelPanel : MaskableGraphic
             }
         }
     }
+    // Flat, grid-aligned geometry shares Unity's UI material. No texture assets.
+    private void Workshop(VertexHelper vh,Rect r)
+    {
+        if(r.width<8||r.height<8)return;
+        Color32 ink=new(29,26,32,255),face=new(48,42,53,255),rim=new(117,119,88,255),light=new(177,174,133,255),
+            orange=new(224,126,38,255),amber=new(255,199,99,255),brown=new(105,58,33,255);
+        bool selected=style==PanelStyle.SelectedCard,action=style==PanelStyle.Button;
+        bool armor=style==PanelStyle.Frame||style==PanelStyle.Metal;
+        bool interactive=raycastTarget&&GetComponent<Selectable>()!=null;
+        bool enabled=interactive&&GetComponent<Selectable>().IsInteractable();
+        Color32 edge=selected||action?orange:rim;
+        Color fill=action?(enabled?orange:new Color32(126,99,61,255)):selected?brown:face;
+        if(enabled&&pressed)fill=new Color(fill.r*.9f,fill.g*.9f,fill.b*.9f,fill.a);
+        Step(vh,r,4,ink);Step(vh,Inset(r,1),3,edge);
+        Step(vh,Inset(r,3),2,fill);
+        Box(vh,new Rect(r.xMin+5,r.yMax-3,r.width-10,1),selected||action?amber:light);
+        Box(vh,new Rect(r.xMin+5,r.yMin+2,r.width-10,1),action?new Color32(151,74,24,255):new Color32(38,33,42,255));
+        if(armor)
+        {
+            for(int x=0;x<2;x++)for(int y=0;y<2;y++)
+            {
+                bool right=x!=0,top=y!=0;
+                Box(vh,CornerRect(r,right,top,0,0,10,3),orange);
+                Box(vh,CornerRect(r,right,top,0,0,3,10),orange);
+                Box(vh,CornerRect(r,right,top,7,7,3,3),light);
+                Box(vh,CornerRect(r,right,top,8,8,1,1),ink);
+            }
+        }
+        else if(!action)
+        {
+            for(int x=0;x<2;x++)for(int y=0;y<2;y++)
+                Box(vh,new Rect(x==0?r.xMin+5:r.xMax-7,y==0?r.yMin+5:r.yMax-7,2,2),selected?amber:light);
+        }
+        if(selected)
+            for(int row=0;row<3;row++)Box(vh,new Rect(r.center.x-4+row,r.yMin-1-row,8-row*2,1),orange);
+        if(enabled&&(hovered||focused))
+        {
+            for(int x=0;x<2;x++)for(int y=0;y<2;y++)
+            {
+                float px=x==0?r.xMin+3:r.xMax-10,py=y==0?r.yMin+3:r.yMax-4;
+                Box(vh,new Rect(px,py,7,1),new Color32(255,246,212,255));
+                Box(vh,new Rect(x==0?r.xMin+3:r.xMax-4,y==0?r.yMin+3:r.yMax-10,1,7),new Color32(255,246,212,255));
+            }
+        }
+    }
+    private static Rect CornerRect(Rect r,bool right,bool top,float x,float y,float width,float height)
+        =>new Rect(right?r.xMax-2-x-width:r.xMin+2+x,top?r.yMax-2-y-height:r.yMin+2+y,width,height);
+    public void SetWorkshopFeedback(bool hover,bool focus,bool down)
+    {hovered=hover;focused=focus;pressed=down;if(workshopTheme)SetVerticesDirty();}
+    protected override void OnDisable(){hovered=focused=pressed=false;base.OnDisable();}
     private void Console(VertexHelper vh,Rect r)
     {
         Color32 ink=new(3,11,22,255),navy=new(5,28,53,255),rim=new(20,102,164,255),cyan=new(62,221,244,255);

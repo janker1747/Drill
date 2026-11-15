@@ -174,7 +174,7 @@ public static class HubSetup
         if (shopPanel != null) shopPanel.SetActive(false);
         var workshopGroup = workshop.GetComponent<CanvasGroup>();
         if (workshopGroup != null) { workshopGroup.alpha = 0; workshopGroup.blocksRaycasts = false; workshopGroup.interactable = false; }
-        string[] hudNames = { "Run HUD", "Move Timer Background", "PlayerLvlImage", "Rock Effects HUD" };
+        string[] hudNames = { "Run HUD", "Move Timer Background", "Rock Effects HUD" };
         var hud = hudNames.Select(name => canvas.transform.Find(name)).Where(item => item != null).Select(item => item.gameObject).ToArray();
         var vs = new SerializedObject(view); var array = vs.FindProperty("runHud"); array.arraySize = hud.Length;
         for (int i = 0; i < hud.Length; i++) { array.GetArrayElementAtIndex(i).objectReferenceValue = hud[i]; hud[i].SetActive(false); }

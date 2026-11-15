@@ -36,7 +36,7 @@ public static class SuperUpgradeCanvasSetup
         var sub=Text("Subtitle",monitor,"ОСОБЫЕ МОДУЛИ БУРА",17,Cyan,new Vector2(.07f,.86f),new Vector2(.93f,.91f),TextAlignmentOptions.MidlineLeft);
         var details=data.FindProperty("detail");var labels=data.FindProperty("buttonText");var states=data.FindProperty("statusText");var buttons=data.FindProperty("buttons");
         details.arraySize=labels.arraySize=states.arraySize=buttons.arraySize=3;
-        string[] titles={"РЕАКТИВНЫЙ СТАРТ","ДВОЙНОЙ ШАГ","ЛЕДЯНОЙ СЛЕД"};string[] icons={"Icon-Launch","Icon-Double","Icon-Freeze"};
+        string[] titles={"РЕАКТИВНЫЙ СТАРТ","РИКОШЕТ БУРА","ЛЕДЯНОЙ СЛЕД"};string[] icons={"Icon-Launch","Icon-Double","Icon-Freeze"};
         for(int i=0;i<3;i++)
         {
             float top=.85f-i*.265f,bottom=top-.245f;
@@ -79,6 +79,23 @@ public static class SuperUpgradeCanvasSetup
         var mines=Object.FindFirstObjectByType<RockMines>();var super=Object.FindFirstObjectByType<SuperUpgrades>();
         if(mines!=null){var s=new SerializedObject(mines);var a=s.FindProperty("mineSprites");a.arraySize=3;string[] names={"Mine-Area","Mine-Speed","Mine-Fire"};for(int i=0;i<3;i++)a.GetArrayElementAtIndex(i).objectReferenceValue=Sprite(names[i]);var fire=s.FindProperty("fireFrames");fire.arraySize=2;fire.GetArrayElementAtIndex(0).objectReferenceValue=Sprite("Fire-1");fire.GetArrayElementAtIndex(1).objectReferenceValue=Sprite("Fire-2");s.ApplyModifiedPropertiesWithoutUndo();}
         if(super!=null){var s=new SerializedObject(super);s.FindProperty("freezeMineSprite").objectReferenceValue=Sprite("Mine-Freeze");string[] fields={"launchModule","doubleModule","doubleModuleMoving","freezeModule","freezeModuleActive"};string[] names={"Module-Launch","Module-Double-1","Module-Double-2","Module-Freeze-1","Module-Freeze-2"};for(int i=0;i<fields.Length;i++)s.FindProperty(fields[i]).objectReferenceValue=Sprite(names[i]);var bonus=Object.FindFirstObjectByType<KatokRunBonuses>();var frames=bonus!=null&&bonus.Catalog!=null?bonus.Catalog.exhaustFrames:null;var trail=s.FindProperty("boostFrames");trail.arraySize=frames!=null?frames.Length:0;for(int i=0;i<trail.arraySize;i++)trail.GetArrayElementAtIndex(i).objectReferenceValue=frames[i];foreach(var asset in AssetDatabase.LoadAllAssetsAtPath("Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png")){if(asset.name=="DigAssets_Sheet-export_580")s.FindProperty("boostFace").objectReferenceValue=asset;if(asset.name=="DigAssets_Sheet-export_600")s.FindProperty("boostFaceOpen").objectReferenceValue=asset;}foreach(var r in super.GetComponentsInChildren<SpriteRenderer>(true))if(r.name=="Face")s.FindProperty("faceRenderer").objectReferenceValue=r;s.ApplyModifiedPropertiesWithoutUndo();}
+        if(super!=null)BindRicochet(super);
+    }
+    private static void BindRicochet(SuperUpgrades super)
+    {
+        var data=new SerializedObject(super);
+        var frames=data.FindProperty("ricochetBurstFrames");
+        int[] frameIds={34,59,60,61,62};
+        frames.arraySize=frameIds.Length;
+        const string atlas="Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png";
+        foreach(var asset in AssetDatabase.LoadAllAssetsAtPath(atlas))
+        {
+            if(asset is not Sprite sprite)continue;
+            if(sprite.name=="DigAssets_Sheet-export_312")data.FindProperty("ricochetBullet").objectReferenceValue=sprite;
+            for(int i=0;i<frameIds.Length;i++)
+                if(sprite.name=="DigAssets_Sheet-export_"+frameIds[i])frames.GetArrayElementAtIndex(i).objectReferenceValue=sprite;
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
     }
     static Sprite Sprite(string name)=>AssetDatabase.LoadAssetAtPath<Sprite>(SuperUpgradeArt.Folder+"/"+name+".png");
     static void Ref(SerializedObject data,string name,Object value)=>data.FindProperty(name).objectReferenceValue=value;

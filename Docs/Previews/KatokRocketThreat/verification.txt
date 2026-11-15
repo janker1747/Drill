@@ -10,7 +10,7 @@ PASS Rocket effect does not remove health
 PASS Slowdown status stays readable when the reels are hidden
 PASS The status indicator disappears when the effect expires
 PASS Fast-moving player receives a marked target ahead within the viewport
-PASS Repeated 50-cell relocations no longer cancel an announced shot
+PASS A long lead neither teleports the pursuer nor cancels an announced shot
 PASS Continuing straight at ten cells per second enters the predicted landing and is slowed
 PASS Changing to an adjacent route avoids an offscreen launch
 PASS A rock stun still interrupts offscreen preparation

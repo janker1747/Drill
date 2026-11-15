@@ -29,7 +29,7 @@ public sealed class RunItemsBrowserVerification:MonoBehaviour
         if(long.TryParse(PlayerPrefs.GetString("Drill.Items.Verification.LastBalance",""),out long savedBalance))
         {result.reload=true;Check(economy.Progression.Balance==savedBalance,"wallet restored after a real page reload");result.message="restoredBalance="+economy.Progression.Balance;yield break;}
         var chaser=FindFirstObjectByType<ChazerController>();if(chaser!=null)chaser.enabled=false;
-        Check(economy.Artifacts.Count==40,"40 catalog definitions survived IL2CPP stripping");
+        Check(economy.Artifacts.Count==41,"41 catalog definitions survived IL2CPP stripping");
         hub.RequestLaunch();yield return null;
         Check(draft.IsOpen&&draft.Service.OfferCount==3&&Time.timeScale==0,"starter choice pauses browser gameplay");
         Check(draft.Choose(0)&&!draft.Choose(0),"single starter acquisition");
@@ -41,8 +41,16 @@ public sealed class RunItemsBrowserVerification:MonoBehaviour
             p.IncreaseLevel();yield return null;yield return null;
             Check(draft.IsOpen,"level opens choice "+n);
             if(!draft.IsOpen)throw new InvalidOperationException("Missing browser draft");
-            for(int i=0;i<draft.Service.OfferCount;i++)Check(items.Inventory.Find(draft.Service.Offers[i].ItemNumber)==null,"new items only before six slots");
-            draft.Choose(0);yield return null;
+            int fresh=Array.FindIndex(draft.Service.Offers,0,draft.Service.OfferCount,offer=>items.Inventory.Find(offer.ItemNumber)==null);
+            // A full category may offer ranks while the other category still has space.
+            while(fresh<0)
+            {
+                Check(draft.Choose(0),"rank up in the full category");
+                p.IncreaseLevel();yield return null;yield return null;
+                if(!draft.IsOpen)throw new InvalidOperationException("No draft for an open category");
+                fresh=Array.FindIndex(draft.Service.Offers,0,draft.Service.OfferCount,offer=>items.Inventory.Find(offer.ItemNumber)==null);
+            }
+            draft.Choose(fresh);yield return null;
         }
         Check(items.Inventory.Count==6,"six distinct slots filled");
         for(int n=0;n<13;n++)
@@ -55,7 +63,7 @@ public sealed class RunItemsBrowserVerification:MonoBehaviour
         Check(items.Inventory.Count==6&&!draft.IsOpen,"upgrade flow remains bounded");
         // Heavy area build, fixed across browser runs for comparable stress measurements.
         items.Clear();p.GetComponent<PlayerRockEffects>().Clear();p.RestoreHealth();
-        int[] heavy={21,31,32,33,34,35};
+        int[] heavy={21,32,35,10,14,18};
         for(int i=0;i<heavy.Length;i++)Check(items.TryTake(economy.Artifacts.Get(heavy[i]-1)),"acquire stress item "+heavy[i]);
         for(int rank=0;rank<2;rank++)for(int i=0;i<heavy.Length;i++)Check(items.TryTake(economy.Artifacts.Get(heavy[i]-1)),"upgrade stress item "+heavy[i]);
         long objects=grid.CreatedRockCount;int frames=0;float elapsed=0,step=0;long peak=0;bool warmed=false;

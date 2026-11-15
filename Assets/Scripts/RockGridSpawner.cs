@@ -27,6 +27,40 @@ public sealed class RockGridSpawner : MonoBehaviour
     private int hubExitCells;
     public int HubExitCells => hubExitCells;
 
+    [Header("Brown Rock Progression")]
+    [SerializeField, Min(1f)] private float brownFullDensityDepth = 4000f;
+    [SerializeField, Min(1f)] private float brownMaximumWeightMultiplier = 10f;
+
+    [Header("Tunnels and Experience Deposits")]
+    [SerializeField] private bool generateTunnels = true;
+    [SerializeField, Tooltip("Choose a new tunnel layout seed each time the scene starts. Disable to reproduce Tunnel Seed.")]
+    private bool randomizeTunnelsEachRun = true;
+    [SerializeField] private int tunnelSeed = 12345;
+    [SerializeField, Min(0f)] private float firstTunnelDepth = 1000f;
+    [SerializeField, Min(1f)] private float tunnelSpacing = 1000f;
+    [SerializeField, Min(1f)] private float maximumTunnelSpacing = 2000f;
+    [SerializeField, Min(1f)] private float tunnelScreens = 2f;
+    [SerializeField, Min(1f)] private float experienceScreens = 1f;
+    [SerializeField, Range(0f, 1f)] private float experienceDensity = .75f;
+    [SerializeField, Min(1f)] private float freeRunScreens = 1f;
+
+    public enum TerrainPhase { Ordinary, Tunnel, RichDeposit, FreeRun }
+
+    // Freeze screen dimensions and entrance positions before streaming a section.
+    // Revisiting the retained world cannot move a passage or change its rocks.
+    private const int TunnelAnchorCapacity = 128;
+    private readonly Dictionary<int, int> tunnelAnchors = new(TunnelAnchorCapacity);
+    private readonly Queue<int> tunnelAnchorOrder = new(TunnelAnchorCapacity);
+    private sealed class TunnelPath
+    {
+        public int[] Left, Right;
+    }
+    private readonly Dictionary<int, TunnelPath> tunnelPaths = new(TunnelAnchorCapacity);
+    private int runTunnelSeed;
+    public int RunTunnelSeed => runTunnelSeed;
+    private int screenRows, tunnelRows, experienceRows, freeRunRows, firstTunnelRow, tunnelPeriodRows, maximumTunnelPeriodRows;
+    private int brownPool = -1, experiencePool = -1, simplePool = -1;
+
     [Header("Appearance")]
     [SerializeField, Tooltip("Choose a spawn angle from Rock Rotation Angles. Stable per cell and World Seed.")]
     private bool randomizeRockRotation = true;
@@ -97,11 +131,10 @@ public sealed class RockGridSpawner : MonoBehaviour
     private List<Vector2Int> unloadBuffer;
     private Queue<Vector2Int> pending;
     private RecentDugCells history;
-    // Small endpoint/retreat set; the pending route has incremental references.
+    // The pursuer protects its endpoints and short retreat separately from retained tunnel cells.
     private const int ChazerProtectionLimit = 74;
     private readonly HashSet<Vector2Int> protectedDugCells = new(ChazerProtectionLimit);
-    // Reference counts preserve repeated visits to the same cell. Only the
-    // unconsumed chase lead grows; pooled rock objects remain viewport-bounded.
+    // Reference counts preserve repeated visits until they leave the retained tunnel history.
     private readonly Dictionary<Vector2Int,int> queuedChazerCells = new(128);
     private RockPool[] pools;
     private Transform inactiveRoot;
@@ -114,6 +147,7 @@ public sealed class RockGridSpawner : MonoBehaviour
     private PlayerRockEffects playerEffects;
     private RunItemController runItems;
     private PilotDefinition.PanelKind selectedPanelKind;
+    private RunEncounterDirector encounterDirector;
     private readonly Dictionary<Vector2Int,RockTarget> rockLives=new(1024);
     private readonly Queue<RockTarget> lifeOrder=new(1024);
     private uint nextLife;
@@ -150,9 +184,12 @@ public sealed class RockGridSpawner : MonoBehaviour
 
     public event Action<RockDestroyedInfo> RockDestroyed;
     public event Action<Vector3> BoostRockBroken;
+    public event Action<Vector2Int> RockHit;
 
     private void Awake()
     {
+        // Independent of combat rolls, catalog choices and Unity's global RNG.
+        runTunnelSeed = randomizeTunnelsEachRun ? Guid.NewGuid().GetHashCode() : tunnelSeed;
         destructionEffects = GetComponent<RockDestructionEffects>();
         if (destructionEffects == null) destructionEffects = gameObject.AddComponent<RockDestructionEffects>();
         if (player == null)
@@ -165,6 +202,7 @@ public sealed class RockGridSpawner : MonoBehaviour
         if (player != null) gridOrigin = player.position + Vector3.down * (Mathf.Abs(cellSize.y) * hubExitCells);
         if(player!=null)playerEffects=player.GetComponent<PlayerRockEffects>();
         if(player!=null)runItems=player.GetComponent<RunItemController>();
+        encounterDirector=GetComponent<RunEncounterDirector>();
 
         maxRockObjects = Mathf.Max(1, maxRockObjects);
         cells = new Dictionary<Vector2Int, CellState>(maxRockObjects);
@@ -221,7 +259,135 @@ public sealed class RockGridSpawner : MonoBehaviour
         pools = valid.ToArray();
         // Stable IDs make selection independent of the catalog's Inspector order.
         Array.Sort(pools, (left, right) => left.TypeId.CompareTo(right.TypeId));
+        brownPool = Array.FindIndex(pools, p => p.TypeId == 9);
+        experiencePool = Array.FindIndex(pools, p => p.TypeId == 2);
+        simplePool = Array.FindIndex(pools, p => p.TypeId == 1);
+        ConfigureTunnelLayout();
         return pools.Length > 0;
+    }
+
+    private void ConfigureTunnelLayout()
+    {
+        float height = worldCamera != null && worldCamera.orthographic ? worldCamera.orthographicSize * 2f : 36f;
+        float size = Mathf.Max(.0001f, Mathf.Abs(cellSize.y));
+        screenRows = Mathf.Max(4, Mathf.CeilToInt(height / size));
+        tunnelRows = Mathf.Max(4, Mathf.RoundToInt(screenRows * tunnelScreens));
+        experienceRows = Mathf.Max(1, Mathf.RoundToInt(screenRows * experienceScreens));
+        freeRunRows = Mathf.Max(1, Mathf.RoundToInt(screenRows * freeRunScreens));
+        firstTunnelRow = Mathf.Max(2, Mathf.CeilToInt(firstTunnelDepth / size));
+        tunnelPeriodRows = Mathf.Max(tunnelRows + experienceRows + freeRunRows + screenRows, Mathf.CeilToInt(tunnelSpacing / size));
+        maximumTunnelPeriodRows = Mathf.Max(tunnelPeriodRows, Mathf.FloorToInt(maximumTunnelSpacing / size));
+        tunnelAnchors.Clear();
+        tunnelAnchorOrder.Clear();
+        tunnelPaths.Clear();
+    }
+
+    private bool TryGetTunnelSection(Vector2Int cell, out int section, out int row)
+    {
+        section = row = 0;
+        if (!generateTunnels || tunnelPeriodRows <= 0 || -cell.y < firstTunnelRow) return false;
+        int offset = -cell.y - firstTunnelRow;
+        int pairLength = tunnelPeriodRows + maximumTunnelPeriodRows;
+        int pair = offset / pairLength;
+        int withinPair = offset % pairLength;
+        int split = TunnelPairSplit(pair);
+        section = pair * 2 + (withinPair >= split ? 1 : 0);
+        row = withinPair >= split ? withinPair - split : withinPair;
+        return row < tunnelRows + experienceRows + freeRunRows;
+    }
+
+    private int TunnelPairSplit(int pair)
+        => tunnelPeriodRows + (int)(HashCell(new Vector2Int(pair, -1), (uint)runTunnelSeed ^ 0x3E5F17A9u)
+            % (uint)(maximumTunnelPeriodRows - tunnelPeriodRows + 1));
+
+    private int GetTunnelStartRow(int section)
+        => firstTunnelRow + section / 2 * (tunnelPeriodRows + maximumTunnelPeriodRows)
+            + (section % 2 == 0 ? 0 : TunnelPairSplit(section / 2));
+
+    public TerrainPhase GetTerrainPhaseAt(Vector3 position)
+    {
+        var cell = WorldToCell(position);
+        if (!initialized || !TryGetTunnelSection(cell, out _, out int row) || !IsPoolEligible(brownPool, -cell.y))
+            return TerrainPhase.Ordinary;
+        if (row < tunnelRows) return TerrainPhase.Tunnel;
+        if (!IsPoolEligible(experiencePool, -cell.y) || !IsPoolEligible(simplePool, -cell.y)) return TerrainPhase.Ordinary;
+        return row < tunnelRows + experienceRows ? TerrainPhase.RichDeposit : TerrainPhase.FreeRun;
+    }
+
+    private int TunnelAnchor(int section)
+    {
+        if (tunnelAnchors.TryGetValue(section, out int anchor)) return anchor;
+        anchor = player != null ? WorldToCell(player.position).x : 0;
+        if (tunnelAnchors.Count >= TunnelAnchorCapacity)
+        {
+            int oldest = tunnelAnchorOrder.Dequeue();
+            tunnelAnchors.Remove(oldest);
+            tunnelPaths.Remove(oldest);
+        }
+        tunnelAnchors.Add(section, anchor);
+        tunnelAnchorOrder.Enqueue(section);
+        return anchor;
+    }
+
+    private TunnelPath GetTunnelPath(int section)
+    {
+        if (tunnelPaths.TryGetValue(section, out var path)) return path;
+        int anchor = TunnelAnchor(section);
+        var random = new System.Random(unchecked((int)HashCell(new Vector2Int(section, 0), (uint)runTunnelSeed ^ 0x718A9C43u)));
+        path = new TunnelPath { Left = new int[tunnelRows], Right = new int[tunnelRows] };
+        int row = 1, offset = 0;
+        while (row < tunnelRows)
+        {
+            int straightRows = random.Next(2, 6);
+            for (int i = 0; i < straightRows && row < tunnelRows; i++, row++)
+                path.Left[row] = path.Right[row] = anchor + offset;
+            if (row >= tunnelRows) break;
+            if (row == tunnelRows - 1)
+            {
+                path.Left[row] = path.Right[row] = anchor + offset;
+                break;
+            }
+            int direction = random.Next(2) == 0 ? -1 : 1;
+            if (offset <= -2) direction = 1;
+            if (offset >= 2) direction = -1;
+            int next = Mathf.Clamp(offset + direction * random.Next(1, 3), -2, 2);
+            // A horizontal bridge joins the two vertical runs. At least two
+            // straight rows separate bridges, preventing branches and loops.
+            path.Left[row] = anchor + Mathf.Min(offset, next);
+            path.Right[row] = anchor + Mathf.Max(offset, next);
+            offset = next;
+            row++;
+        }
+        tunnelPaths.Add(section, path);
+        return path;
+    }
+
+    private bool IsPoolEligible(int index, int depth)
+        => index >= 0 && pools[index].EnabledForRun && depth >= pools[index].MinimumDepth &&
+            (pools[index].MaximumDepth == 0 || depth <= pools[index].MaximumDepth);
+
+    private bool TrySelectTunnelPool(Vector2Int cell, out int poolIndex)
+    {
+        poolIndex = -1;
+        int depth = -cell.y;
+        if (!TryGetTunnelSection(cell, out int section, out int row) || !IsPoolEligible(brownPool, depth)) return false;
+        if (row < tunnelRows)
+        {
+            // An open entrance apron connects every approach to the single passage.
+            if (row == 0) return true;
+            var path = GetTunnelPath(section);
+            bool passage = cell.x >= path.Left[row] && cell.x <= path.Right[row];
+            poolIndex = passage ? -1 : brownPool;
+            return true;
+        }
+        if (!IsPoolEligible(experiencePool, depth) || !IsPoolEligible(simplePool, depth)) return false;
+        // The deposit reserves most cells for XP. Its remaining cells and the
+        // following free run use the player's selected soft rock mixture.
+        if (row >= tunnelRows + experienceRows) return false;
+        float roll = (HashCell(cell, (uint)runTunnelSeed ^ 0xA72F09D1u) & 0x00FFFFFFu) * (1f / 16777216f);
+        if (roll >= experienceDensity) return false;
+        poolIndex = experiencePool;
+        return true;
     }
 
     private RockPool CreatePool(int id, GameObject prefab, float weight, int minDepth, int maxDepth)
@@ -291,16 +457,21 @@ public sealed class RockGridSpawner : MonoBehaviour
                 history.Remember(cell);
             return default;
         }
+        if (damage > 0) RockHit?.Invoke(cell);
+        if (encounterDirector != null && encounterDirector.BlocksRock(cell))
+            return new RockHitResult(true, false, state.Health > 0 ? state.Health : pools[poolIndex].MaxHealth, pools[poolIndex].MaxHealth);
         int maximum = pools[poolIndex].MaxHealth;
         int health = state.Health > 0 ? state.Health : GetRememberedHealth(cell, maximum);
         int appliedDamage = pools[poolIndex].CountsHits ? (damage > 0 ? 1 : 0) : Mathf.Max(0, damage);
         if (forceBreak && damage > 0) appliedDamage = health;
-        if(damage>0&&pools[poolIndex].TypeId==9&&runItems!=null&&runItems.Has(1))appliedDamage=health;
         int remaining = (int)Math.Max(0L, (long)health - appliedDamage);
         if (remaining == 0)
         {
-            TryDestroyRockAt(worldPosition,secondary,direction);
-            return new RockHitResult(true, true, 0, maximum);
+            bool destroyed = TryDestroyRockAt(worldPosition, secondary, direction);
+            // Forced breaks and rocks that count hits do not have a damage remainder.
+            int excess = destroyed && !forceBreak && !pools[poolIndex].CountsHits
+                ? appliedDamage - health : 0;
+            return new RockHitResult(true, destroyed, destroyed ? 0 : health, maximum, excess);
         }
         if (damage > 0)
         {
@@ -368,9 +539,17 @@ public sealed class RockGridSpawner : MonoBehaviour
 
     /// <returns>True only when a rock is cleared, not when revisiting an empty cell.</returns>
     public bool TryDestroyRockAt(Vector3 worldPosition,bool secondary=false,Vector2Int direction=default)
+        => DestroyRockCell(worldPosition, secondary, direction, true);
+
+    /// <summary>Enemy terrain damage opens the cell and plays fragments without player rewards or procs.</summary>
+    public bool DestroyRockFromPursuerAt(Vector3 worldPosition)
+        => DestroyRockCell(worldPosition, true, Vector2Int.zero, false);
+
+    private bool DestroyRockCell(Vector3 worldPosition, bool secondary, Vector2Int direction, bool grantRewards)
     {
         Vector2Int cell = WorldToCell(worldPosition);
         if (cell.y >= 0 || history == null || !initialized) return false;
+        if (grantRewards && encounterDirector != null && encounterDirector.BlocksRock(cell)) return false;
         bool drilled = HasSolidRock(cell, out CellState state, out int poolIndex);
         bool loaded = cells.ContainsKey(cell);
         // Panels are open floor, not destructible rocks or excavation rewards.
@@ -393,9 +572,10 @@ public sealed class RockGridSpawner : MonoBehaviour
                 : (int)(HashCell(cell, 0x91E10DA5u) % (uint)Mathf.Max(1, pool.Randomizer != null ? pool.Randomizer.SpriteCount : 1));
             if ((!loaded || state.Rock == null) && pool.Definition != null && pool.Definition.RockSprites != null
                 && variant < pool.Definition.RockSprites.Length) destroyedSprite = pool.Definition.RockSprites[variant];
-            destroyedInfo = new RockDestroyedInfo(
-                destroyedPosition, pool.TypeId, destroyedSprite, pool.BaseExperience, variant,secondary,direction,
-                playerEffects!=null?playerEffects.ConsumeCoinBonus():0);
+            if (grantRewards)
+                destroyedInfo = new RockDestroyedInfo(
+                    destroyedPosition, pool.TypeId, destroyedSprite, pool.BaseExperience, variant,secondary,direction,
+                    playerEffects!=null?playerEffects.ConsumeCoinBonus():0);
             SpriteRenderer appearance = loaded && state.Rock != null ? state.Rock.SpriteRenderer : pool.Appearance;
             if (appearance != null)
             {
@@ -416,7 +596,8 @@ public sealed class RockGridSpawner : MonoBehaviour
             // Retain empty cells while loaded. Expiring history must not refill visible holes.
             cells[cell] = new CellState { Status = CellStatus.Empty };
         }
-        if (drilled)
+        if (drilled && !grantRewards) encounterDirector?.OnPursuerDestroyedRock(cell);
+        if (drilled && grantRewards)
         {
             DestroyedRockCount++;
             if(runItems!=null)destroyedInfo=runItems.ResolveDestroyed(destroyedInfo);
@@ -456,6 +637,18 @@ public sealed class RockGridSpawner : MonoBehaviour
     }
     public bool IsVisibleRock(Vector2Int cell)
     {return cells.TryGetValue(cell,out CellState state)&&state.Status==CellStatus.Rock&&state.Rock!=null&&state.Rock.Transform.gameObject.activeInHierarchy;}
+    internal int VisibleRockTypeAt(Vector2Int cell)
+    {
+        if(!cells.TryGetValue(cell,out CellState state)||state.Status!=CellStatus.Rock||state.PoolIndex<0||
+            state.Rock==null||!state.Rock.Object.activeInHierarchy)return 0;
+        return pools[state.PoolIndex].TypeId;
+    }
+    public bool IsEncounterRock(Vector2Int cell)
+    {
+        if (GetTerrainPhaseAt(CellToWorld(cell)) != TerrainPhase.Ordinary) return false;
+        return cells.TryGetValue(cell,out CellState state) && state.Status==CellStatus.Rock && state.Rock!=null &&
+            state.Rock.Object.activeInHierarchy && state.PoolIndex>=0 && !pools[state.PoolIndex].IsDashPanel;
+    }
     public bool HasVisiblePendingCells()
     {
         if(!initialized||worldCamera==null)return false;
@@ -494,7 +687,13 @@ public sealed class RockGridSpawner : MonoBehaviour
     }
     private float EffectiveWeight(RockPool pool,int depth)
     {
-        if(pool.IsDashPanel||pool.Definition==null||pool.Definition.RequiredInPool)return pool.Weight;
+        if (pool.TypeId == 9)
+        {
+            float progress = Mathf.Clamp01(depth * Mathf.Abs(cellSize.y) / Mathf.Max(1f, brownFullDensityDepth));
+            return pool.Weight * Mathf.Lerp(1f, Mathf.Max(1f, brownMaximumWeightMultiplier), progress);
+        }
+        if(pool.IsDashPanel) return pool.Weight;
+        if(pool.Definition==null||pool.Definition.RequiredInPool)return pool.Weight;
         float multiplier=1;
         for(int i=0;i<weightBandCount;i++)if(depth>=weightBandDepth[i])multiplier=weightBandMultiplier[i];
         return pool.Weight*multiplier;
@@ -508,6 +707,14 @@ public sealed class RockGridSpawner : MonoBehaviour
         int poolIndex = SelectPool(cell);
         if (poolIndex < 0 || pools[poolIndex].IsDashPanel) return true;
         return cells.TryGetValue(cell, out CellState state) && state.Status == CellStatus.Empty;
+    }
+    internal bool IsPursuitCellOpen(Vector2Int cell)
+    {
+        if(!initialized)return false;
+        if(cell.y>=0)return true;
+        if(cells.TryGetValue(cell,out var state))
+            return state.Status==CellStatus.Empty||state.PoolIndex>=0&&pools[state.PoolIndex].IsDashPanel;
+        return history.Contains(cell)||IsChazerCellProtected(cell)||SelectPool(cell)<0;
     }
 
     // Legacy bounded snapshot API; the live pursuer updates queued references
@@ -760,9 +967,15 @@ public sealed class RockGridSpawner : MonoBehaviour
     {
         int depth = -cell.y;
         furthestChosenDepth=Mathf.Max(furthestChosenDepth,depth);
+        if (TrySelectTunnelPool(cell, out int tunnelPool)) return tunnelPool;
+        // Regular terrain retains a soft vertical lane every five columns.
+        // Increasing the brown density can never create an all-brown barrier.
+        var phase = GetTerrainPhaseAt(CellToWorld(cell));
+        bool safeLane = cell.x % 5 == 0;
         float totalWeight = 0f;
         foreach (var pool in pools)
-            if (pool.EnabledForRun && depth >= pool.MinimumDepth && (pool.MaximumDepth == 0 || depth <= pool.MaximumDepth))
+            if (AllowedInPhase(pool, phase, safeLane) &&
+                pool.EnabledForRun && depth >= pool.MinimumDepth && (pool.MaximumDepth == 0 || depth <= pool.MaximumDepth))
                 totalWeight += EffectiveWeight(pool,depth);
         if (totalWeight <= 0f) return -1;
         uint hash = HashCell(cell, 0);
@@ -771,12 +984,26 @@ public sealed class RockGridSpawner : MonoBehaviour
         for (int i = 0; i < pools.Length; i++)
         {
             RockPool pool = pools[i];
+            if (!AllowedInPhase(pool, phase, safeLane)) continue;
             if (!pool.EnabledForRun || depth < pool.MinimumDepth || (pool.MaximumDepth > 0 && depth > pool.MaximumDepth)) continue;
             lastEligible = i;
             choice -= EffectiveWeight(pool,depth);
             if (choice < 0f) return i;
         }
         return lastEligible;
+    }
+
+    private static bool AllowedInPhase(RockPool pool, TerrainPhase phase, bool safeLane)
+    {
+        if (safeLane && pool.MaxHealth > 1) return false;
+        if (phase == TerrainPhase.RichDeposit || phase == TerrainPhase.FreeRun)
+        {
+            // Keep equipped special rocks at their authored health and reward
+            // values. Only dense clay and five-hit red boulders are excluded.
+            if (pool.TypeId == 9 || pool.TypeId == 3) return false;
+            if (phase == TerrainPhase.RichDeposit && (pool.TypeId == 2 || pool.IsDashPanel)) return false;
+        }
+        return true;
     }
 
     private Quaternion GetRockRotation(Vector2Int cell, Quaternion prefabRotation)
@@ -886,5 +1113,14 @@ public sealed class RockGridSpawner : MonoBehaviour
         maxActivationsPerFrame = Mathf.Max(1, maxActivationsPerFrame);
         warmPoolPerType = Mathf.Max(0, warmPoolPerType);
         rememberedDugCells = Mathf.Clamp(rememberedDugCells, 1, 50);
+        brownFullDensityDepth = Mathf.Max(1f, brownFullDensityDepth);
+        brownMaximumWeightMultiplier = Mathf.Max(1f, brownMaximumWeightMultiplier);
+        firstTunnelDepth = Mathf.Max(0f, firstTunnelDepth);
+        tunnelSpacing = Mathf.Max(1f, tunnelSpacing);
+        maximumTunnelSpacing = Mathf.Max(tunnelSpacing, maximumTunnelSpacing);
+        tunnelScreens = Mathf.Max(1f, tunnelScreens);
+        experienceScreens = Mathf.Max(1f, experienceScreens);
+        experienceDensity = Mathf.Clamp01(experienceDensity);
+        freeRunScreens = Mathf.Max(1f, freeRunScreens);
     }
 }

@@ -9,6 +9,17 @@ public sealed class RunItemController : MonoBehaviour
     [SerializeField] private RockEconomy economy;
     [SerializeField] private PlayerRockEffects rockEffects;
     [SerializeField] private PilotDefinition pilot;
+    [SerializeField] private KatokRunBonuses opponent;
+    private System.Random jammerRandom;
+    public KatokRunBonuses Opponent
+    {
+        get
+        {
+            if(opponent==null||opponent.Player!=player)
+                foreach(var source in FindObjectsByType<KatokRunBonuses>(FindObjectsInactive.Include,FindObjectsSortMode.None))if(source.Player==player){opponent=source;break;}
+            return opponent!=null&&opponent.Player==player?opponent:null;
+        }
+    }
     public RunItemInventory Inventory {get;}=new RunItemInventory();
     public RunItemModifiers Modifiers {get;private set;}=RunItemModifiers.Default;
     public PlayerSystem Player=>player;
@@ -28,7 +39,9 @@ public sealed class RunItemController : MonoBehaviour
     private System.Random combatRandom;
     private int resolutionDepth;
     private float speedRemaining,speedBonus;
+    public float SpeedRemaining=>speedRemaining;
     private bool dashHitUsed;
+    private double fractionalCoins;
     private struct RockMemory {public RockTarget Target;public int DirectHits;public bool RepeatReady,RepeatUsed;}
     private readonly RockMemory[] memories=new RockMemory[1024];
     private int memoryCursor;
@@ -50,9 +63,18 @@ public sealed class RunItemController : MonoBehaviour
         if(grid==null)grid=FindFirstObjectByType<RockGridSpawner>();
         if(economy==null)economy=FindFirstObjectByType<RockEconomy>();
         combatRandom=new System.Random(unchecked(Environment.TickCount^GetInstanceID()));
+        jammerRandom=new System.Random(unchecked(Environment.TickCount*31+GetInstanceID()));
     }
-    private void OnEnable(){if(player!=null){player.Died+=Clear;player.DepthChanged+=DepthChanged;}}
-    private void OnDisable(){if(player!=null){player.Died-=Clear;player.DepthChanged-=DepthChanged;}Clear();}
+    public void RefreshCapacity()
+    {
+        if(player==null)return;
+        int bonuses=player.BonusSlotCapacity,attachments=player.AttachmentSlotCapacity;
+        if(Inventory.BonusCapacity==bonuses&&Inventory.AttachmentCapacity==attachments)return;
+        Inventory.SetCapacities(bonuses,attachments);
+        Changed?.Invoke();
+    }
+    private void OnEnable(){if(player!=null){player.Died+=Clear;player.DepthChanged+=DepthChanged;player.UpgradesChanged+=RefreshCapacity;}RefreshCapacity();}
+    private void OnDisable(){if(player!=null){player.Died-=Clear;player.DepthChanged-=DepthChanged;player.UpgradesChanged-=RefreshCapacity;}Clear();}
     private void Update(){if(player!=null&&player.IsPlaying&&!player.IsDead&&Time.timeScale>0&&Time.deltaTime>0)Advance(Time.deltaTime);}
     public void Advance(float seconds)
     {
@@ -71,21 +93,45 @@ public sealed class RunItemController : MonoBehaviour
     }
     public bool TryTake(ArtifactDefinition item)
     {
+        RefreshCapacity();
         if(player==null||player.IsDead||!Inventory.CanTake(item)||!MeetsRequirements(item))return false;
+        if(item.ItemNumber==PassiveModuleCatalog.AntennaNumber&&!Opponent.TryJamRandomBonus(jammerRandom,out _))return false;
         int oldMoves=player.MaxMoves,oldHealth=player.MaxHealth;
         if(!Inventory.TryTake(item))return false;
         var slot=Inventory.Find(item.ItemNumber);
         if(item.ItemNumber==20&&slot.Rank==1)slot.Counter=Mathf.FloorToInt(player.MaximumDepth/100);
         Recalculate();
         player.ItemsChanged(oldMoves,oldHealth);
-        Changed?.Invoke();ItemTaken?.Invoke(item.ItemNumber);return true;
+        Changed?.Invoke();ItemTaken?.Invoke(item.ItemNumber);
+        if(item.ItemNumber==PassiveModuleCatalog.AntennaNumber)ShowItemEffect(item.ItemNumber);
+        return true;
     }
     private void Recalculate()
     {
-        var stats=RunItemModifiers.Default;
-        for(int i=0;i<Inventory.Count;i++){var slot=Inventory.Get(i);RunItemEffectRegistry.Get(slot.Number).Accumulate(slot,ref stats);}
+        var stats=CalculateModifiers();
         Modifiers=stats;
         if(grid!=null)grid.SetOptionalWeightMultiplier(stats.OreWeight);
+    }
+    private RunItemModifiers CalculateModifiers(ArtifactDefinition replacement=null,int rank=1)
+    {
+        var stats=RunItemModifiers.Default;
+        for(int i=0;i<Inventory.Count;i++)
+        {
+            var slot=Inventory.Get(i);if(replacement!=null&&slot.Number==replacement.ItemNumber)continue;
+            RunItemEffectRegistry.Get(slot.Number).Accumulate(slot,ref stats);
+        }
+        if(replacement!=null){var next=new RunItemSlot{Definition=replacement,Rank=rank};RunItemEffectRegistry.Get(next.Number).Accumulate(next,ref stats);}
+        return stats;
+    }
+    public string StatPreview(ArtifactDefinition item,int rank)
+    {
+        if(!PassiveModuleCatalog.Contains(item.ItemNumber))return "";
+        var next=CalculateModifiers(item,rank);bool english=DrillLanguage.IsEnglish;
+        if(item.ItemNumber==5||item.ItemNumber==36)
+        {int future=player.MaxMovesWith(next);string value=future.ToString();if(future<player.MaxMoves)value=RunItemDescriptions.Penalty(value);return "\n"+(english?"Move capacity: ":"Запас ходов: ")+player.MaxMoves+" → "+value;}
+        if(item.ItemNumber==10||item.ItemNumber==23)
+        {float future=player.RecoveryTimeWith(next);string value=future.ToString("0.##");if(future>player.MoveRecoveryTime+.00001f)value=RunItemDescriptions.Penalty(value);return "\n"+(english?"Move recovery: ":"Восстановление хода: ")+player.MoveRecoveryTime.ToString("0.##")+" → "+value+(english?" s":" с");}
+        return "";
     }
     public bool HasRockEffect(RockEffectKind kind)
     {
@@ -95,6 +141,8 @@ public sealed class RunItemController : MonoBehaviour
     }
     public bool MeetsRequirements(ArtifactDefinition item)
     {
+        if(item.ItemNumber==PassiveModuleCatalog.AntennaNumber)
+        {var target=Opponent;if(target==null||target.IsSpinning||target.Run==null||target.Run.OwnedBonusCount==0)return false;}
         var r=item.Requirements;
         if((r&ItemRequirement.Dash)!=0&&(pilot==null||!pilot.HasDashPanels))return false;
         if((r&ItemRequirement.OptionalRocks)!=0&&(economy?.Progression==null||economy.Progression.EnabledOptionalCount==0))return false;
@@ -102,7 +150,7 @@ public sealed class RunItemController : MonoBehaviour
         if((r&ItemRequirement.AreaAttack)!=0&&!HasArea)return false;
         if((r&ItemRequirement.Explosion)!=0&&!HasExplosion)return false;
         if((r&ItemRequirement.Health)!=0&&player.MaxHealth<2)return false;
-        if((r&ItemRequirement.TimedRock)!=0&&!HasRockEffect(RockEffectKind.Speed))return false;
+        if((r&ItemRequirement.TimedRock)!=0&&!HasRockEffect(RockEffectKind.Speed)&&!HasRockEffect(RockEffectKind.Shield)&&!HasRockEffect(RockEffectKind.MoneyCombo))return false;
         if((r&ItemRequirement.ChargedRock)!=0&&!HasRockEffect(RockEffectKind.Luck)&&!HasRockEffect(RockEffectKind.Gold)&&!HasRockEffect(RockEffectKind.FreeSteps))return false;
         if((r&ItemRequirement.EffectRock)!=0&&!HasAnyEffectRock())return false;
         if(item.ItemNumber==40&&!HasSupportedRock())return false;
@@ -134,6 +182,7 @@ public sealed class RunItemController : MonoBehaviour
     public bool TryPayStep(Vector3 targetPosition,out bool paid,out bool freeRepeat)
     {
         paid=freeRepeat=false;
+        if(player!=null&&player.HasInfiniteEnergy)return true;
         if(Has(4)&&grid!=null&&grid.TryCaptureRock(targetPosition,out RockTarget target))
         {
             int i=Memory(target);
@@ -158,6 +207,7 @@ public sealed class RunItemController : MonoBehaviour
             if(dashing)dashHitUsed=true;
             for(int i=0;i<Inventory.Count;i++){var s=Inventory.Get(i);RunItemEffectRegistry.Get(s.Number).ModifyAttack(this,s,ref attack);}
             attack.Critical=combatRandom.NextDouble()<player.CriticalHitChance;
+            if(attack.Critical&&Has(15))ShowItemEffect(15);
             if(attack.Critical)attack.Damage=(int)Math.Min(int.MaxValue,(long)attack.Damage*2);
             attack.Damage=rockEffects!=null?rockEffects.ConsumeAttackDamage(attack.Damage):attack.Damage;
             int memory=Memory(target);memories[memory].DirectHits++;
@@ -183,10 +233,18 @@ public sealed class RunItemController : MonoBehaviour
                 ExperienceBonus=rockEffects!=null?rockEffects.ConsumeExperienceBonus():0,CoinBonus=info.BonusCoins};
             if(!info.Secondary)
                 for(int i=0;i<Inventory.Count;i++){var s=Inventory.Get(i);RunItemEffectRegistry.Get(s.Number).PrepareReward(this,s,ref reward);}
+            int moduleCoins=0;
+            if(!info.Secondary&&Modifiers.CoinBonusPercent>0&&type!=null)
+            {
+                moduleCoins=AccumulateCoinBonus(Mathf.Clamp(type.CoinValue+reward.CoinBonus,0,5),Modifiers.CoinBonusPercent,ref fractionalCoins);
+                if(type.CoinValue+reward.CoinBonus>0)ShowItemEffect(17);
+            }
             var resolved=new RockDestroyedInfo(info.WorldPosition,info.TypeId,info.Sprite,info.BaseExperience+reward.ExperienceBonus,
                 info.VariantIndex,info.Secondary,info.Direction,reward.CoinBonus,true);
             economy?.RecordResolved(resolved);
-            player.GrantRockExperience(resolved,Modifiers.Experience);
+            if(moduleCoins>0)economy?.Inventory?.AddBonus(moduleCoins);
+            player.GrantRockExperience(resolved,info.Secondary?1:Modifiers.Experience);
+            if(!info.Secondary&&Has(18)&&resolved.BaseExperience>0)ShowItemEffect(18);
             if(!info.Secondary)
             {
                 rockEffects?.ApplyDestroyedEffect(info);
@@ -255,7 +313,13 @@ public sealed class RunItemController : MonoBehaviour
     public void Clear()
     {
         Inventory.Clear();Array.Clear(pending,0,pending.Length);Array.Clear(memories,0,memories.Length);PendingHitCount=0;memoryCursor=0;
-        speedRemaining=speedBonus=Invulnerability=0;CopyPrepared=false;LastPositiveEffect=RockEffectKind.None;Modifiers=RunItemModifiers.Default;
+        speedRemaining=speedBonus=Invulnerability=0;fractionalCoins=0;CopyPrepared=false;LastPositiveEffect=RockEffectKind.None;Modifiers=RunItemModifiers.Default;
+        if(grid!=null)grid.SetOptionalWeightMultiplier(1);
         Changed?.Invoke();
+    }
+    public static int AccumulateCoinBonus(int baseCoins,float percent,ref double remainder)
+    {
+        remainder+=Math.Max(0,baseCoins)*Math.Round(Math.Max(0,percent),6);
+        int whole=(int)Math.Min(int.MaxValue,Math.Floor(remainder+1e-7));remainder-=whole;return whole;
     }
 }

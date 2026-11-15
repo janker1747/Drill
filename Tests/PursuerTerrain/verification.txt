@@ -1,0 +1,32 @@
+PASS Flying rockets do not damage terrain before landing
+PASS Paused flight does not excavate terrain
+PASS Rocket landing destroys a two-hit brown rock immediately
+PASS Landing clears rock type 1
+PASS Impact preserves adjacent terrain for type 1
+PASS Landing clears rock type 2
+PASS Impact preserves adjacent terrain for type 2
+PASS Landing clears rock type 3
+PASS Impact preserves adjacent terrain for type 3
+PASS Landing clears rock type 10
+PASS Impact preserves adjacent terrain for type 10
+PASS Landing clears rock type 12
+PASS Impact preserves adjacent terrain for type 12
+PASS Landing clears rock type 13
+PASS Impact preserves adjacent terrain for type 13
+PASS Landing clears rock type 14
+PASS Impact preserves adjacent terrain for type 14
+PASS Landing clears rock type 16
+PASS Impact preserves adjacent terrain for type 16
+PASS Landing clears rock type 19
+PASS Impact preserves adjacent terrain for type 19
+PASS Enemy destruction grants no coins, XP, excavation credit or player rock events
+PASS Enemy destruction does not activate shields, speed, stored buffs or money combos
+PASS XP counter item can be equipped for hostile-hit regression
+PASS Enemy impacts neither consume player buff charges nor advance item counters
+PASS Cleared impact cells cannot be claimed for a later reward
+PASS Loaded impact returns its visible rock to the pool
+PASS A visible explosion opens the collision cell
+PASS Destroying a locked encounter rock cancels the objective without a prize
+PASS The player's own drill still earns normal rock XP and events
+PASS Real player and saved progression remain unchanged
+RESULT: 31 passed, 0 failed

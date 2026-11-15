@@ -31,10 +31,15 @@ public sealed class ShopWindowLayout : MonoBehaviour
     private Rect previousRoomBounds;
     private Texture previousRoomTexture,previousFloorTexture;
     private bool roomReady;
+    private FirstRunTutorialView tutorial;
     private int count=-1,columns=2;
     public void SetItemCount(int value){if(value==count)return;count=value;UpdateContent();}
     public void Invalidate(){previousSize=Vector2.zero;roomReady=false;Refresh();}
-    private void OnEnable(){Canvas.willRenderCanvases+=Refresh;roomReady=false;previousSize=Vector2.zero;Refresh();}
+    private void OnEnable()
+    {
+        if(Application.isPlaying)tutorial=FindFirstObjectByType<FirstRunTutorialView>(FindObjectsInactive.Include);
+        Canvas.willRenderCanvases+=Refresh;roomReady=false;previousSize=Vector2.zero;Refresh();
+    }
     private void OnDisable()=>Canvas.willRenderCanvases-=Refresh;
     [ContextMenu("Save Current Portrait Composition")]
     public void CapturePortraitComposition()
@@ -63,6 +68,7 @@ public sealed class ShopWindowLayout : MonoBehaviour
         Vector2 size=host.rect.size;
         var canvas=GetComponentInParent<Canvas>();
         Rect safe=approvedComposition&&canvas!=null?MenuViewport.ToLocal(host.rect,Screen.safeArea,canvas.rootCanvas.pixelRect.size):MenuViewport.SafeRect(host);
+        if(tutorial!=null&&tutorial.FooterVisible)safe=FirstRunTutorialView.ReserveFooter(safe);
         if(previousSize==size&&previousSafeArea==safe)return;
         previousSize=size;previousSafeArea=safe;
         if(workstation){RefreshWorkstation(safe);return;}

@@ -25,7 +25,6 @@ public sealed class KatokBonusCatalog : ScriptableObject
     [Min(1)] public float milestoneMeters=1000;
     [Min(.5f)] public float spinSeconds=1.8f;
     [Min(.2f)] public float resultSeconds=1.5f;
-    [Range(.1f,1f)] public float spinTimeScale=.25f;
     [Min(.1f)] public float entranceSeconds=.32f;
     [Min(.1f)] public float exitSeconds=.28f;
     [Range(0,1)] public float pairChance=.35f;
@@ -118,8 +117,22 @@ public sealed class KatokBonusCatalog : ScriptableObject
     public string Describe(KatokBonusKind kind,int rank)
     {
         var e=Get(kind);if(e==null)return "";
-        string duration=e.Duration(rank).ToString("0.#",System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
+        string duration=e.Duration(rank).ToString("0.#",DrillLanguage.IsEnglish?System.Globalization.CultureInfo.InvariantCulture:System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
         int percent=Mathf.RoundToInt(e.Power(rank)*100);
+        if(DrillLanguage.IsEnglish)
+        {
+            switch(kind)
+            {
+                case KatokBonusKind.Motor:return "Roller speed +"+percent+"% for the rest of the run.";
+                case KatokBonusKind.Turbo:return "Boost: +"+percent+"% speed for "+duration+" s.";
+                case KatokBonusKind.Ice:return "Rocket freezes your drill for "+duration+" s.";
+                case KatokBonusKind.Slime:return "Rocket slows your drill by "+percent+"% for "+duration+" s.";
+                case KatokBonusKind.Drain:return "Rocket removes "+Mathf.RoundToInt(e.Power(rank))+" moves without dealing health damage.";
+                case KatokBonusKind.Heat:return "Move recovery takes "+percent+"% longer for "+duration+" s.";
+                case KatokBonusKind.Damage:return "Rocket deals "+Mathf.RoundToInt(e.Power(rank))+" health damage.";
+                default:return "A hit increases Roller speed by "+percent+"% for "+duration+" s.";
+            }
+        }
         switch(kind)
         {
             case KatokBonusKind.Motor:return "Скорость Катка +"+percent+"%. До конца забега.";
@@ -156,6 +169,15 @@ public sealed class KatokBonusRun
     public KatokBonusRun(int seed){random=new System.Random(seed);Result[0]=KatokBonusKind.Motor;Result[1]=KatokBonusKind.Ice;Result[2]=KatokBonusKind.Heat;}
     public int Rank(KatokBonusKind kind)=>ranks[(int)kind];
     public int RocketCount(KatokBonusKind kind)=>kind>=KatokBonusKind.Ice&&ranks[(int)kind]>0?Mathf.Clamp(rockets[(int)kind],1,rocketLimit):0;
+    public int OwnedBonusCount {get {int count=0;for(int i=0;i<ranks.Length;i++)if(ranks[i]>0)count++;return count;}}
+    public bool TryRemoveRandomBonus(System.Random selection,out KatokBonusKind removed)
+    {
+        removed=default;int count=OwnedBonusCount;if(count==0||selection==null)return false;
+        int chosen=selection.Next(count);
+        for(int i=0;i<ranks.Length;i++)if(ranks[i]>0&&chosen--==0)
+        {removed=(KatokBonusKind)i;ranks[i]=rockets[i]=0;return true;}
+        return false;
+    }
     bool Eligible(int n,int rank)=>ranks[n]<rank||(n>=2&&rockets[n]<rocketLimit);
     public float NextBonusChance(KatokBonusCatalog config)=>!HasUpgradesAvailable||config==null?0:
         Mathf.Clamp01(Mathf.Clamp01(config.pairChance+config.tripleChance)+FailureStreak*Mathf.Clamp01(config.missChanceIncrease));

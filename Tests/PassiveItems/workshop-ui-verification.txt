@@ -1,0 +1,17 @@
+Real Unity UI validation, 2026-11-05
+PASS Hull, two attachment cards and one item card use correct surfaces.
+PASS Explicit ОБВЕС / I and ПРЕДМЕТ / I labels.
+PASS Primary and secondary actions use matching armor materials.
+PASS Portrait text fits (1080x1920).
+PASS Landscape text fits (1280x720).
+PASS Animation phase advances while Time.timeScale is zero.
+PASS All four penalty-bearing modules have red penalty descriptions.
+PASS Red future recovery value shown for the engine; positive values stay in base text color.
+PASS Actual rendered animation encoded as 18-frame looping GIF.
+PASS No Unity runtime errors in final preview.
+PASS Fitted portrait cards: 300x136, 10-unit gaps, descriptions below the rank label.
+PASS Fitted landscape cards: 292x194, 12-unit gaps.
+PASS All 40 upgrade descriptions in all 3 slots: 120 portrait cases, no overflow.
+PASS All 40 upgrade descriptions in all 3 slots: 120 landscape cases, no overflow.
+PASS Actions raised by 18 portrait / 14 landscape layout units.
+PASS Spark bursts increased to 10 particles per screw every 0.72 seconds, with two trail segments.

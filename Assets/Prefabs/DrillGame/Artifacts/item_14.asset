@@ -13,35 +13,39 @@ MonoBehaviour:
   m_Name: item_14
   m_EditorClassIdentifier: 
   artifactId: item_14
-  displayName: "\u0413\u0440\u0430\u0432\u0438\u0439\u043D\u044B\u0439 \u0430\u043C\u043E\u0440\u0442\u0438\u0437\u0430\u0442\u043E\u0440"
+  displayName: "\u0423\u0441\u0438\u043B\u0435\u043D\u043D\u0430\u044F \u043F\u043E\u0434\u0432\u0435\u0441\u043A\u0430"
   description: "\u041E\u0442\u0441\u043A\u043E\u043A \u043E\u0442 \u0432\u044B\u0436\u0438\u0432\u0448\u0435\u0433\u043E
     \u043A\u0430\u043C\u043D\u044F \u0431\u044B\u0441\u0442\u0440\u0435\u0435 \u043D\u0430
     40%."
-  icon: {fileID: 21300000, guid: 88df7781846d80142aad4e98fa72588c, type: 3}
-  unlockPrice: 140
-  purchasable: 1
+  icon: {fileID: -1529792758, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  visualPrefab: {fileID: 8067779956669497192, guid: 0af89a02bd127854086956e9512c124b, type: 3}
+  unlockPrice: 0
+  purchasable: 0
   effect: 0
   magnitude: 1
   triggerEvery: 0
   itemNumber: 14
+  stackable: 0
+  rarity: 0
+  selectionWeight: 1
   unlockedByDefault: 1
   buildTags: 8
-  category: 2
+  category: 1
   requirements: 0
   ranks:
-  - amount: 0.4
+  - amount: 0.15
     every: 0
     cooldown: 0
     duration: 0
     auxiliary: 0
-  - amount: 0.5
+  - amount: 0.25
     every: 0
     cooldown: 0
     duration: 0
     auxiliary: 0
-  - amount: 0.6
+  - amount: 0.35
     every: 0
     cooldown: 0
     duration: 0
     auxiliary: 0
-  runItemsSetupVersion: 2
+  runItemsSetupVersion: 4

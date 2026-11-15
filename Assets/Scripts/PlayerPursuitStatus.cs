@@ -37,6 +37,7 @@ public sealed class PlayerPursuitStatus : MonoBehaviour
     public bool ApplyRocket(KatokBonusKind kind,int rank)
     {
         if(player==null||!player.IsPlaying||player.IsDead||catalog==null||rank<1)return false;
+        if((kind==KatokBonusKind.Damage||kind==KatokBonusKind.Drain)&&player.HasInfiniteEnergy)return false;
         if(player.AbsorbHostileEffect())return false;
         var entry=catalog.Get(kind);if(entry==null)return false;
         float power=entry.Power(rank),duration=entry.Duration(rank);

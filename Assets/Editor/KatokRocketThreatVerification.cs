@@ -57,7 +57,10 @@ public static class KatokRocketThreatVerification
                 {
                     var original=Object.FindFirstObjectByType<KatokReelsView>();holder=new GameObject("Offscreen attack UI fixture",typeof(RectTransform));holder.SetActive(false);holder.transform.SetParent(original.transform.parent,false);
                     var root=(RectTransform)holder.transform;root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;root.offsetMin=root.offsetMax=Vector2.zero;
-                    var clone=Object.Instantiate(original.gameObject,holder.transform,false);var view=clone.GetComponent<KatokReelsView>();Set(view,"source",f.B);Set(view,"statuses",f.S);holder.SetActive(true);
+                    var clone=Object.Instantiate(original.gameObject,holder.transform,false);var view=clone.GetComponent<KatokReelsView>();Set(view,"source",f.B);Set(view,"statuses",f.S);
+                    // The scene uses the overhead HUD; explicitly opt this
+                    // isolated legacy-panel fixture into its own status panel.
+                    Set(view,"showStatusPanel",true);holder.SetActive(true);
                     Call(view,"LateUpdate");var panel=Get<RectTransform>(view,"statusPanel");var cabinet=Get<RectTransform>(view,"cabinet");var text=Get<TMP_Text>(view,"statusText");text.ForceMeshUpdate();
                     Check(panel.gameObject.activeSelf&&!cabinet.gameObject.activeSelf&&!string.IsNullOrEmpty(text.text)&&!text.isTextOverflowing,"Slowdown status stays readable when the reels are hidden");
                     f.S.Clear();Call(view,"LateUpdate");Check(!panel.gameObject.activeSelf,"The status indicator disappears when the effect expires");
@@ -76,7 +79,7 @@ public static class KatokRocketThreatVerification
                     Vector3 from=f.Actor.transform.position,to=from+Vector3.down*3;f.Actor.transform.position=to;
                     f.Camera.transform.position=to+new Vector3(0,3,-10);record(from,to,true);f.B.AdvanceAbilities(.1f);
                 }
-                Check(f.C.RelocationCount>0&&f.B.ShotsFired>0,"Repeated 50-cell relocations no longer cancel an announced shot");
+                Check(f.C.RelocationCount==0&&f.B.ShotsFired>0,"A long lead neither teleports the pursuer nor cancels an announced shot");
                 Check(f.B.ProjectileHits>0&&f.S.SpeedMultiplier<1,"Continuing straight at ten cells per second enters the predicted landing and is slowed");
             }
             using(var f=new KatokBonusesVerification.Fixture())

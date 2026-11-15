@@ -1,0 +1,98 @@
+[
+  {
+    "part": 1,
+    "cartoon_start": 30.0,
+    "duration": 105.57,
+    "game_start": 12.0,
+    "game_speed": 0.5,
+    "file": "TikTok_01.mp4"
+  },
+  {
+    "part": 2,
+    "cartoon_start": 135.57,
+    "duration": 105.912,
+    "game_start": 64.785,
+    "game_speed": 0.5,
+    "file": "TikTok_02.mp4"
+  },
+  {
+    "part": 3,
+    "cartoon_start": 241.482,
+    "duration": 105.492,
+    "game_start": 117.741,
+    "game_speed": 0.5,
+    "file": "TikTok_03.mp4"
+  },
+  {
+    "part": 4,
+    "cartoon_start": 346.974,
+    "duration": 101.284,
+    "game_start": 170.487,
+    "game_speed": 0.5,
+    "file": "TikTok_04.mp4"
+  },
+  {
+    "part": 5,
+    "cartoon_start": 448.258,
+    "duration": 112.226,
+    "game_start": 221.129,
+    "game_speed": 0.5,
+    "file": "TikTok_05.mp4"
+  },
+  {
+    "part": 6,
+    "cartoon_start": 560.484,
+    "duration": 94.856,
+    "game_start": 277.242,
+    "game_speed": 0.5,
+    "file": "TikTok_06.mp4"
+  },
+  {
+    "part": 7,
+    "cartoon_start": 655.34,
+    "duration": 116.307,
+    "game_start": 324.67,
+    "game_speed": 0.5,
+    "file": "TikTok_07.mp4"
+  },
+  {
+    "part": 8,
+    "cartoon_start": 771.647,
+    "duration": 97.928,
+    "game_start": 382.824,
+    "game_speed": 0.5,
+    "file": "TikTok_08.mp4"
+  },
+  {
+    "part": 9,
+    "cartoon_start": 869.575,
+    "duration": 107.339,
+    "game_start": 431.788,
+    "game_speed": 0.5,
+    "file": "TikTok_09.mp4"
+  },
+  {
+    "part": 10,
+    "cartoon_start": 976.914,
+    "duration": 101.994,
+    "game_start": 485.457,
+    "game_speed": 0.5,
+    "file": "TikTok_10.mp4"
+  },
+  {
+    "part": 11,
+    "cartoon_start": 1078.908,
+    "duration": 113.19,
+    "game_start": 536.454,
+    "game_speed": 0.5,
+    "file": "TikTok_11.mp4"
+  },
+  {
+    "part": 12,
+    "cartoon_start": 1192.098,
+    "duration": 102.902,
+    "game_start": 593.049,
+    "game_speed": 0.5,
+    "file": "TikTok_12.mp4"
+  }
+]

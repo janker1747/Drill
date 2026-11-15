@@ -118,7 +118,7 @@ public static class HubDeparturePreview
             typeof(CanvasScaler).GetMethod("Handle", Fields).Invoke(ui.GetComponent<CanvasScaler>(), null);
             Canvas.ForceUpdateCanvases(); Object.FindFirstObjectByType<HubView>()?.Layout(); Canvas.ForceUpdateCanvases();
             Object.FindFirstObjectByType<BackgroundScroll>()?.RefreshBackground();
-            RenderPipeline.SubmitRenderRequest(camera, new RenderPipeline.StandardRequest { destination = target });
+            camera.Render();
             RenderTexture.active = target; var pixels = new Texture2D(width, height, TextureFormat.RGB24, false);
             try { pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0); pixels.Apply(); File.WriteAllBytes("Tests/HubDeparture/Previews/" + name + ".png", pixels.EncodeToPNG()); }
             finally { Object.DestroyImmediate(pixels); }

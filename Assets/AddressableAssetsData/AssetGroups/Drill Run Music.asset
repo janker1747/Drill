@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Drill Run Music
+  m_EditorClassIdentifier: 
+  m_GroupName: Drill Run Music
+  m_GUID: 7ddabf5a000951341941dd3fc8eee27a
+  m_SerializeEntries:
+  - m_GUID: e2470d76e1ef7db48b4a14cf1ad1eac7
+    m_Address: e2470d76e1ef7db48b4a14cf1ad1eac7
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 04f24359e8d85314d8a39df0f8d04e9a, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 4f1b910f72a2e9547b40a2b19acc0716, type: 2}
+    - {fileID: 11400000, guid: 2308b734d00c7b84a9f76720b3f993cf, type: 2}

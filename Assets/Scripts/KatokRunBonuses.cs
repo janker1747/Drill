@@ -12,8 +12,12 @@ public sealed class KatokRunBonuses : MonoBehaviour
     [SerializeField] private PlayerPursuitStatus statuses;
     [SerializeField] private RunPauseController pause;
     [SerializeField] private Camera gameCamera;
+    [SerializeField] private RockGridSpawner rockSpawner;
     [SerializeField] private SpriteRenderer rocket,rocketExhaust,warningIcon,turboExhaust;
     [SerializeField] private LineRenderer targetOutline,targetCountdown,impactOutline;
+    [SerializeField] private ControlSpriteLibrary controlSprites;
+    private SpriteRenderer targetReticle;
+    private float reticleClock;
     public KatokBonusRun Run {get;private set;}
     public KatokBonusCatalog Catalog=>catalog;
     public PlayerSystem Player=>player;
@@ -30,6 +34,24 @@ public sealed class KatokRunBonuses : MonoBehaviour
     public Vector3 AimPosition {get;private set;}
     public Vector3 ProjectilePosition=>projectilePosition;
     public float FlightRemaining=>flight;
+    internal enum SalvoDisplay { Unarmed, Countdown, Ready, Aiming, Firing, Paused }
+    internal SalvoDisplay GetSalvoDisplay(out float seconds,out float duration)
+    {
+        seconds=0;duration=1;
+        if(catalog==null||Run==null||!HasWeapons())return SalvoDisplay.Unarmed;
+        if(IsWinding&&PreparingKind!=KatokBonusKind.Turbo)
+        {
+            seconds=windup;duration=Mathf.Max(.1f,warningDuration);
+            return SalvoDisplay.Aiming;
+        }
+        if(HasProjectile||SalvoRemaining>0)return SalvoDisplay.Firing;
+        if(controller==null||!controller.IsChasing||controller.TutorialHeld||controller.IsRetreating)return SalvoDisplay.Paused;
+        duration=Mathf.Max(.1f,catalog.rocketCooldown);
+        seconds=Mathf.Max(rocketWait,Mathf.Max(gap,impactSeconds));
+        seconds=Mathf.Max(seconds,controller.StoppedSeconds+controller.CooldownRemaining);
+        if(IsWinding)seconds=Mathf.Max(seconds,windup+catalog.abilityGap);
+        return seconds>0?SalvoDisplay.Countdown:SalvoDisplay.Ready;
+    }
     public int SalvoRemaining {get;private set;}
     public float TurboSeconds {get;private set;}
     public float MarkSeconds {get;private set;}
@@ -63,6 +85,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
     readonly Vector2Int[] volleyTargets=new Vector2Int[30];
     readonly Vector3[] mineQueue=new Vector3[128];
     readonly Vector3[] dangerQueue=new Vector3[128];
+    readonly Vector3[] beaconHits=new Vector3[128];
     readonly HashSet<Vector2Int> dangerCells=new HashSet<Vector2Int>();
     readonly LineRenderer[] dangerLines=new LineRenderer[128];
     int volleyLength,volleyIndex,targetCount;
@@ -92,6 +115,15 @@ public sealed class KatokRunBonuses : MonoBehaviour
             hub=player.GetComponent<HubController>();
         }
         if(gameCamera==null)gameCamera=Camera.main;
+        if(rockSpawner==null)rockSpawner=FindFirstObjectByType<RockGridSpawner>();
+        if(controlSprites!=null)
+        {
+            var obj=new GameObject("Animated landing reticle");
+            obj.transform.SetParent(targetOutline!=null?targetOutline.transform.parent:transform,false);
+            targetReticle=obj.AddComponent<SpriteRenderer>();
+            targetReticle.sortingOrder=85;
+            targetReticle.enabled=false;
+        }
         mines=FindFirstObjectByType<RockMines>();
         if(rocket!=null)rocketScale=rocket.transform.localScale;
         if(targetOutline!=null)for(int i=0;i<dangerLines.Length;i++)
@@ -111,6 +143,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
         if(controller!=null)controller.Stopped-=Interrupt;
         EndRun();
     }
+    void OnDestroy(){if(targetReticle!=null)Destroy(targetReticle.gameObject);}
     void ObserveDepth(float depth)
     {
         if(Run==null||catalog==null)return;
@@ -120,6 +153,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
     void Update()
     {
         if(catalog==null||player==null||Run==null)return;
+        if(controller!=null&&controller.TutorialHeld){if(player.IsPlaying&&!player.IsDead)ObserveDepth(player.MaximumDepth);return;}
         if(IsSpinning)
         {
             if(player.IsDead||!player.IsPlaying){EndRun();return;}
@@ -135,13 +169,14 @@ public sealed class KatokRunBonuses : MonoBehaviour
     }
     public bool BeginSpin()
     {
+        if(controller!=null&&controller.TutorialHeld)return false;
         if(IsSpinning||Run==null||Run.Pending<=0||catalog==null||player==null||!player.IsPlaying||player.IsDead||pause==null)return false;
         if(player.IsHubLaunching&&(hub==null||!hub.IsReactiveBoosting))return false;
         if(pause.Reasons!=RunPauseReason.None||Time.timeScale<=0)return false;
         SpinMilestoneDepth=catalog.MilestoneAt(Run.CompletedMilestones);
         Run.Roll(catalog);SpinElapsed=0;resolved=false;IsSpinning=true;
         IsQuickSpin=Run.CompletedMilestones<quickThroughMilestone;
-        if(!IsQuickSpin)pause.SetKatokSlowdown(true,1);SpinStarted?.Invoke(IsQuickSpin);Changed?.Invoke();return true;
+        SpinStarted?.Invoke(IsQuickSpin);Changed?.Invoke();return true;
     }
     public bool TryBeginPendingSpin()
     {
@@ -159,9 +194,6 @@ public sealed class KatokRunBonuses : MonoBehaviour
             float stop=catalog.spinSeconds*(.6f+i*.2f);
             if(previousReel<stop&&ReelElapsed>=stop)ReelStopped?.Invoke(i,IsQuickSpin);
         }
-        float enter=Mathf.SmoothStep(0,1,Mathf.Clamp01(SpinElapsed/Mathf.Max(.1f,catalog.entranceSeconds)));
-        float leave=Mathf.SmoothStep(0,1,Mathf.Clamp01((SpinElapsed-(PresentationSeconds-catalog.exitSeconds))/Mathf.Max(.1f,catalog.exitSeconds)));
-        if(!IsQuickSpin)pause?.SetKatokSlowdown(true,Mathf.Lerp(1,catalog.spinTimeScale,enter)*(1-leave)+leave);
         if(!resolved&&ReelElapsed>=catalog.spinSeconds)
         {
             var kind=Run.ResultKind;int oldRank=Run.Rank(kind);
@@ -171,12 +203,25 @@ public sealed class KatokRunBonuses : MonoBehaviour
             SpinResolved?.Invoke(Run.ResultRank,IsQuickSpin);Changed?.Invoke();
         }
         if(SpinElapsed>=PresentationSeconds)
-        {IsSpinning=false;if(!IsQuickSpin)pause?.SetKatokSlowdown(false);IsQuickSpin=false;Changed?.Invoke();}
+        {IsSpinning=false;IsQuickSpin=false;Changed?.Invoke();}
     }
     public void ApplyMark(int rank)
     {
         var e=catalog.Get(KatokBonusKind.Mark);markPower=Mathf.Max(MarkSeconds>0?markPower:0,e.Power(rank));
         MarkSeconds=Mathf.Max(MarkSeconds,e.Duration(rank));
+    }
+    public bool TryJamRandomBonus(System.Random selection,out KatokBonusKind removed)
+    {
+        removed=default;if(IsSpinning||Run==null||!Run.TryRemoveRandomBonus(selection,out removed))return false;
+        if(removed==KatokBonusKind.Turbo)TurboSeconds=0;
+        if(IsWinding&&PreparingKind==removed){IsWinding=false;windup=0;gap=Mathf.Max(gap,.25f);}
+        // Purge this weapon from the queued salvo. Already launched rockets
+        // retain their physical flight, and other owned weapons keep their turns.
+        int write=volleyIndex;
+        for(int read=volleyIndex;read<volleyLength;read++)if(volley[read]!=removed)
+        {volley[write]=volley[read];volleyRanks[write++]=volleyRanks[read];}
+        volleyLength=write;SalvoRemaining=Mathf.Max(0,volleyLength-volleyIndex);
+        RenderVisuals(0);Changed?.Invoke();return true;
     }
     public void AdvanceAbilities(float dt)
     {
@@ -350,16 +395,21 @@ public sealed class KatokRunBonuses : MonoBehaviour
             bool hit=Mathf.Abs(atImpact.x-AimPosition.x)<radiusX&&Mathf.Abs(atImpact.y-AimPosition.y)<radiusY;
             if(mineKind==RockMineKind.Beacon)hit=InCross(atImpact,AimPosition,cell);
             bool marked=mineKind==RockMineKind.Beacon&&hit;
+            int beaconHitCount=0;if(marked)beaconHits[beaconHitCount++]=AimPosition;
             if(mineKind==RockMineKind.PursuerSpeed)mineSpeedBonus+=.001f;
             if(mine){int head=0,tail=1;mineQueue[0]=AimPosition;while(head<tail){Vector3 origin=mineQueue[head++];for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
                 if(x==0&&y==0)continue;Vector3 pos=origin+new Vector3(x*cell.x,y*cell.y,0);var k=mines.DetonateKind(pos);if(k==RockMineKind.None)continue;
                 if(k==RockMineKind.PursuerSpeed)mineSpeedBonus+=.001f;
-                if(k==RockMineKind.Beacon&&InCross(atImpact,pos,cell))marked=true;
+                if(k==RockMineKind.Beacon&&InCross(atImpact,pos,cell)){marked=true;if(beaconHitCount<beaconHits.Length)beaconHits[beaconHitCount++]=pos;}
                 if(k==RockMineKind.Area){if(Mathf.Abs(atImpact.x-pos.x)<cell.x*1.5f&&Mathf.Abs(atImpact.y-pos.y)<cell.y*1.5f)hit=true;if(tail<mineQueue.Length)mineQueue[tail++]=pos;}
             }}}
             if(hit)
             {ProjectileHits++;statuses?.ApplyRocket(projectileKind,projectileRank);}
-            if(marked)statuses?.ApplyRocket(KatokBonusKind.Mark,1);
+            if(marked&&statuses!=null&&statuses.ApplyRocket(KatokBonusKind.Mark,1))
+                for(int i=0;i<beaconHitCount;i++)mines.NotifyBeaconHit(beaconHits[i]);
+            // Flying over rocks is safe. Only the announced landing cell is
+            // destroyed, after mine effects have read the intact ground.
+            rockSpawner?.DestroyRockFromPursuerAt(AimPosition);
             projectilePosition=AimPosition;HasProjectile=false;
             gap=SalvoRemaining>0?Mathf.Max(.05f,catalog.salvoGap):catalog.abilityGap;
             if(SalvoRemaining<=0)rocketWait=catalog.rocketCooldown;
@@ -377,7 +427,7 @@ public sealed class KatokRunBonuses : MonoBehaviour
         if(active&&mines!=null&&movement!=null&&dangerLines[0]!=null)
         {
             var first=mines.KindAt(center);Vector2 size=movement.CellSize;
-            if(first==RockMineKind.Area||first==RockMineKind.Beacon)
+            if(first==RockMineKind.Area)
             {
                 dangerCells.Clear();int head=0,tail=1;dangerQueue[0]=center;
                 while(head<tail&&shown<dangerLines.Length)
@@ -385,13 +435,12 @@ public sealed class KatokRunBonuses : MonoBehaviour
                     Vector3 origin=dangerQueue[head++];var kind=mines.KindAt(origin);
                     for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)
                     {
-                        if(kind==RockMineKind.Beacon&&Mathf.Abs(x)+Mathf.Abs(y)>1)continue;
                         Vector3 pos=origin+new Vector3(x*size.x,y*size.y,0);
                         var key=new Vector2Int(Mathf.RoundToInt(pos.x/size.x),Mathf.RoundToInt(pos.y/size.y));
                         if(!dangerCells.Add(key))continue;
                         if(shown<dangerLines.Length){var line=dangerLines[shown++];line.enabled=InView(pos);if(line.enabled)Square(line,pos,Mathf.Min(size.x,size.y)*.48f,color);}
                         var next=mines.KindAt(pos);
-                        if(kind==RockMineKind.Area&&(next==RockMineKind.Area||next==RockMineKind.Beacon)&&tail<dangerQueue.Length)dangerQueue[tail++]=pos;
+                        if(kind==RockMineKind.Area&&next==RockMineKind.Area&&tail<dangerQueue.Length)dangerQueue[tail++]=pos;
                     }
                 }
             }
@@ -405,17 +454,18 @@ public sealed class KatokRunBonuses : MonoBehaviour
         IsWinding=false;SalvoRemaining=0;TurboSeconds=0;windup=0;gap=catalog!=null?catalog.abilityGap:3;
         rocketWait=Mathf.Max(rocketWait,3);turboWait=Mathf.Max(turboWait,3);
         if(!HasProjectile){if(targetOutline!=null)targetOutline.enabled=false;if(targetCountdown!=null)targetCountdown.enabled=false;}
+        if(!HasProjectile&&targetReticle!=null)targetReticle.enabled=false;
         if(warningIcon!=null)warningIcon.enabled=false;
         if(turboExhaust!=null)turboExhaust.enabled=false;
         Changed?.Invoke();
     }
     public void OnTrailRelocated()
     {
-        // Keep the already announced rocket and its salvo through route rebases.
+        // Keep the announced rocket if the scripted launch repositions Katok.
         // Only an offscreen turbo animation is cancelled; real stuns interrupt
         // attacks separately through Interrupt().
         if(IsWinding&&PreparingKind==KatokBonusKind.Turbo&&!InView(transform.position))
-        {IsWinding=false;windup=0;if(warningIcon!=null)warningIcon.enabled=false;if(targetOutline!=null)targetOutline.enabled=false;}
+        {IsWinding=false;windup=0;if(warningIcon!=null)warningIcon.enabled=false;if(targetOutline!=null)targetOutline.enabled=false;if(targetReticle!=null)targetReticle.enabled=false;}
         Changed?.Invoke();
     }
     bool InView(Vector3 position)
@@ -423,6 +473,13 @@ public sealed class KatokRunBonuses : MonoBehaviour
         if(gameCamera==null||!gameCamera.isActiveAndEnabled)return false;
         var p=gameCamera.WorldToViewportPoint(position);
         return p.z>=gameCamera.nearClipPlane&&p.z<=gameCamera.farClipPlane&&p.x>=.03f&&p.x<=.97f&&p.y>=.04f&&p.y<=.96f;
+    }
+    internal bool TryGetVisibleRocketTarget(out Vector3 position)
+    {
+        position=AimPosition;
+        return (HasProjectile||(IsWinding&&PreparingKind!=KatokBonusKind.Turbo))&&InView(position)&&
+            ((targetReticle!=null&&targetReticle.enabled&&targetReticle.gameObject.activeInHierarchy&&targetReticle.sprite!=null)||
+             (targetOutline!=null&&targetOutline.enabled&&targetOutline.gameObject.activeInHierarchy));
     }
     void RenderVisuals(float dt)
     {
@@ -432,13 +489,27 @@ public sealed class KatokRunBonuses : MonoBehaviour
         var markerKind=HasProjectile?projectileKind:PreparingKind;
         bool marked=(landing||warning)&&InView(marker);
         Color tint=catalog.Get(markerKind).color;
+        reticleClock=Mathf.Repeat(reticleClock+dt,60f);
         RenderMineDanger(marker,tint,landing&&marked);
         float remaining=HasProjectile?flight:windup+plannedFlight;
         float fraction=Mathf.Clamp01(remaining/Mathf.Max(.1f,warningDuration+(HasProjectile?flightDuration:plannedFlight)));
+        if(targetReticle!=null)
+        {
+            targetReticle.enabled=marked;
+            if(marked)
+            {
+                targetReticle.sprite=controlSprites.Crosshair(reticleClock);
+                targetReticle.color=Color.Lerp(tint,Color.white,.25f);
+                targetReticle.transform.position=marker+new Vector3(0,0,-.6f);
+                float diameter=ImpactRadius*2.5f;
+                float frameWidth=targetReticle.sprite!=null?targetReticle.sprite.bounds.size.x:1f;
+                targetReticle.transform.localScale=Vector3.one*(diameter/Mathf.Max(.001f,frameWidth));
+            }
+        }
         if(targetOutline!=null)
         {
             targetOutline.enabled=marked;
-            if(marked){var c=Color.Lerp(tint,Color.white,.2f+.2f*Mathf.Sin((1-fraction)*28));var mineKind=mines!=null?mines.KindAt(marker):RockMineKind.None;float danger=landing&&(mineKind==RockMineKind.Area||mineKind==RockMineKind.Beacon)&&movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y)*1.5f:ImpactRadius;Square(targetOutline,marker,landing?danger:1.28f,c);}
+            if(marked){var c=Color.Lerp(tint,Color.white,.2f+.2f*Mathf.Sin((1-fraction)*28));var mineKind=mines!=null?mines.KindAt(marker):RockMineKind.None;float danger=landing&&mineKind==RockMineKind.Area&&movement!=null?Mathf.Min(movement.CellSize.x,movement.CellSize.y)*1.5f:ImpactRadius;Square(targetOutline,marker,landing?danger:1.28f,c);}
         }
         if(targetCountdown!=null)
         {targetCountdown.enabled=marked&&landing;if(targetCountdown.enabled)Square(targetCountdown,marker,Mathf.Max(.12f,ImpactRadius*fraction),tint);}
@@ -494,12 +565,13 @@ public sealed class KatokRunBonuses : MonoBehaviour
     {
         if(rocket!=null)rocket.enabled=false;if(rocketExhaust!=null)rocketExhaust.enabled=false;
         if(warningIcon!=null)warningIcon.enabled=false;if(turboExhaust!=null)turboExhaust.enabled=false;
+        if(targetReticle!=null)targetReticle.enabled=false;
         if(targetOutline!=null)targetOutline.enabled=false;if(targetCountdown!=null)targetCountdown.enabled=false;if(impactOutline!=null)impactOutline.enabled=false;
         for(int i=0;i<dangerLines.Length;i++)if(dangerLines[i]!=null)dangerLines[i].enabled=false;
     }
     void EndRun()
     {
         IsSpinning=IsQuickSpin=IsWinding=HasProjectile=false;quickThroughMilestone=0;SalvoRemaining=0;TurboSeconds=MarkSeconds=impactSeconds=mineSpeedBonus=0;
-        pause?.SetKatokSlowdown(false);HideVisuals();Changed?.Invoke();
+        HideVisuals();Changed?.Invoke();
     }
 }

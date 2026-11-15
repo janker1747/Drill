@@ -8,11 +8,15 @@ public static class SuperUpgradeArt
     public const string Folder="Assets/Art/SuperUpgrades";
     private static readonly Color32 Dark=new Color32(10,15,27,255),Edge=new Color32(24,31,47,255),Steel=new Color32(66,82,103,255),Light=new Color32(143,167,185,255),White=new Color32(223,242,244,255);
     public static void Generate()
+        => GenerateSprites(new[]{"Mine-Area","Mine-Speed","Mine-Fire","Mine-Freeze","Icon-Launch","Icon-Double","Icon-Freeze","Fire-1","Fire-2"},false);
+    public static void GenerateRicochet()
+        => GenerateSprites(new[]{"Icon-Double"},true);
+    private static void GenerateSprites(string[] names,bool overwrite)
     {
         if(!AssetDatabase.IsValidFolder(Folder))AssetDatabase.CreateFolder("Assets/Art","SuperUpgrades");
-        foreach(string name in new[]{"Mine-Area","Mine-Speed","Mine-Fire","Mine-Freeze","Icon-Launch","Icon-Double","Icon-Freeze","Fire-1","Fire-2"})
+        foreach(string name in names)
         {
-            string path=Folder+"/"+name+".png";if(File.Exists(path))continue;
+            string path=Folder+"/"+name+".png";if(File.Exists(path)&&!overwrite)continue;
             var t=new Texture2D(32,32,TextureFormat.RGBA32,false);var px=new Color32[1024];
             if(name.StartsWith("Mine"))DrawMine(px,name);
             else if(name.StartsWith("Icon"))DrawIcon(px,name);
@@ -52,7 +56,13 @@ public static class SuperUpgradeArt
         if(name=="Icon-Launch")
         {for(int y=10;y<24;y++){int half=Mathf.Clamp((24-y)/3,1,5);Box(p,16-half,y,half*2,1,y<13?accent:White);}Box(p,14,8,4,4,accent);}
         else if(name=="Icon-Double")
-        {for(int y=10;y<23;y++){int d=Mathf.Abs(y-16)/2;Box(p,7+d,y,3,1,accent);Box(p,15+d,y,3,1,White);}}
+        {
+            var orange=new Color32(247,137,24,255);
+            var gold=new Color32(255,210,91,255);
+            Box(p,11,12,8,12,Dark);Box(p,12,13,6,10,orange);
+            Box(p,14,14,3,8,gold);Box(p,13,11,4,2,orange);Box(p,14,9,2,2,gold);
+            Box(p,20,14,2,2,Light);Box(p,22,12,2,2,Light);Box(p,24,14,2,2,Light);
+        }
         else
         {Box(p,15,9,2,15,accent);Box(p,9,15,15,2,accent);for(int i=0;i<11;i++){Box(p,10+i,10+i,2,1,White);Box(p,20-i,10+i,2,1,White);}}
     }

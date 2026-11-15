@@ -1,0 +1,21 @@
+PASS Spin filter shader is supported
+PASS Spins now target 65 percent game speed
+PASS Normal gameplay has no time filter
+PASS Milestone starts the normal spin flow
+PASS Time and filter ease into the spin together
+PASS Full spin keeps a readable 65 percent pace and full filter
+PASS Spin slowdown leaves gameplay input unpaused
+PASS The real GPU filter visibly changes world colors
+PASS The filter preserves scene alpha
+PASS Pixel boundaries retain contrast without blur
+PASS Opening a menu pauses the spin and fades its filter
+PASS Closing a menu resumes the same slowdown and filter
+PASS Completing the spin restores normal time and colors
+PASS Reactive launch uses its quick-spin path
+PASS Quick spins do not add slowdown or a misleading filter
+PASS A short hit slowdown does not trigger the spin filter
+PASS A later normal spin can start again
+PASS Disabling visual feedback clears the filter without overriding the time owner
+PASS Death releases slow time and the filter
+PASS Verification preserves the real profile
+RESULT: 20 passed, 0 failed

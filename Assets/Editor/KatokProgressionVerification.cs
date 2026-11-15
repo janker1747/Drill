@@ -83,40 +83,30 @@ public static class KatokProgressionVerification
             using(var f=new KatokBonusesVerification.Fixture())
             {
                 f.B.Run.Grant(KatokBonusKind.Turbo,2);Prop(f.B,"TurboSeconds",2f);f.B.ApplyMark(2);Prop(f.C,"StoppedSeconds",2f);Prop(f.C,"CooldownRemaining",1f);
-                Fill(f.C,new Vector3(40000,-30,0),51);
-                Check(f.C.PendingStepCount==50&&f.C.LastRelocationPosition==new Vector3(40000,-33,0),"The 51st step relocates to the exact oldest discarded route cell");
-                Check(f.C.StoppedSeconds==2&&f.C.CooldownRemaining==1&&f.B.TurboSeconds==2&&f.B.MarkSeconds>0,"Relocation preserves stops, existing cooldown and speed buffs");
-                Check(!Get<bool>(f.C,"hasPreviousRelative")&&Get<int>(f.C,"recentCount")==1,"No old collision sweep or backtrack survives the relocation");
+                Vector3 origin=new(40000,-30,0);f.C.transform.position=origin;
+                Fill(f.C,origin,51);
+                Check(f.C.PendingStepCount==51&&f.C.RelocationCount==0&&f.C.transform.position==origin,
+                    "Recording more than 50 cells retains the tunnel without repositioning Katok");
+                Check(f.C.StoppedSeconds==2&&f.C.CooldownRemaining==1&&f.B.TurboSeconds==2&&f.B.MarkSeconds>0,
+                    "Recording terrain leaves stops, cooldown and speed buffs intact");
             }
             using(var f=new KatokBonusesVerification.Fixture())
             {
-                var record=Record(f.C);Vector3 origin=new(40000,-30,0);f.C.transform.position=origin;
-                for(int i=0;i<50;i++)record(origin+Vector3.right*i*3,origin+Vector3.right*(i+1)*3,true);
-                f.Actor.transform.position=origin+Vector3.right*1.5f;Set(f.C,"hasPreviousRelative",true);Set(f.C,"previousRelative",Vector2.right*1.5f);
-                record(origin+Vector3.right*150,origin+Vector3.right*153,true);
-                Call(f.C,"CheckCatch");Check(f.P.CurrentHealth==2,"Relocation across the player does not apply swept contact damage");
-            }
-            using(var f=new KatokBonusesVerification.Fixture())
-            {
-                Vector3 origin=new(40000,-30,0);f.C.transform.position=origin;Fill(f.C,origin,51);
-                f.Actor.transform.position=origin+Vector3.right*300;Call(f.C,"Advance",.1f);float grace=Get<float>(f.C,"relocationGrace");
-                var record=Record(f.C);record(origin+Vector3.down*153,origin+Vector3.down*156,true);record(origin+Vector3.down*156,origin+Vector3.down*159,true);
-                Check(Get<float>(f.C,"relocationGrace")<=grace+.0001f,"Rapid subsequent relocations cannot renew contact protection indefinitely");
-            }
-            using(var f=new KatokBonusesVerification.Fixture())
-            {
-                Vector3 origin=new(40000,-30,0);f.C.transform.position=origin;Fill(f.C,origin,50);Call(f.C,"BeginNextCell");
-                var recent=Get<Vector3[]>(f.C,"recentTrail");for(int i=0;i<11;i++)recent[i]=origin+Vector3.up*(10-i)*3;
-                Set(f.C,"recentHead",0);Set(f.C,"recentCount",11);f.C.transform.position=origin+Vector3.down*1.5f;
+                Vector3 origin=new(40000,-30,0);
+                var recent=Get<Vector3[]>(f.C,"recentTrail");
+                for(int i=0;i<11;i++)recent[i]=origin+Vector3.up*(10-i)*3;
+                f.C.transform.position=origin;
+                Set(f.C,"recentHead",0);Set(f.C,"recentCount",11);
                 Call(f.C,"BeginRetreat");
-                Check(f.C.PendingStepCount+f.C.ReturnStepCount<=50&&Get<Vector3[]>(f.C,"route").Length==50&&!f.C.IsRetreating,"Retreat replay cannot overflow the fixed 50-step budget");
-                Check(Get<Vector3[]>(f.C,"route")[Get<int>(f.C,"head")]==origin+Vector3.down*3,"An unfinished forward target is not overwritten by bounded retreat handling");
+                Check(f.C.IsRetreating&&f.C.ReturnStepCount==10&&
+                    Get<Vector3>(f.C,"retreatDestination")==origin+Vector3.up*30,
+                    "The hit retreat still follows the last ten cells actually traversed");
             }
             using(var f=new KatokBonusesVerification.Fixture())
             {
                 f.B.Run.Grant(KatokBonusKind.Ice,1,3);f.ReadyRocket(KatokBonusKind.Ice);f.Fire();var aim=f.B.AimPosition;
                 Fill(f.C,new Vector3(40000,-30,0),51);
-                Check(f.B.HasProjectile&&f.B.AimPosition==aim&&f.B.SalvoRemaining==2&&Get<LineRenderer>(f.B,"targetOutline").enabled,"Relocation preserves the announced rocket and its queued salvo");
+                Check(f.B.HasProjectile&&f.B.AimPosition==aim&&f.B.SalvoRemaining==2&&Get<LineRenderer>(f.B,"targetOutline").enabled,"A long lead preserves the announced rocket and its queued salvo");
             }
             Check(save==PlayerPrefs.GetString("Drill.RockEconomy.v1","")&&health==Object.FindFirstObjectByType<PlayerSystem>().CurrentHealth,"Live profile and health unchanged");
         }

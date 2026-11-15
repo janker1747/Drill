@@ -9,7 +9,7 @@ public sealed class WorkshopStatIcon : MaskableGraphic
     private bool selected;
     public bool Selected{get=>selected;set{if(selected==value)return;selected=value;SetVerticesDirty();}}
     public void Configure(PlayerUpgradeStat value){stat=value;raycastTarget=false;SetVerticesDirty();}
-    private static readonly Color32 Edge=new(3,11,22,255),Silver=new(186,204,221,255),White=new(231,245,255,255),Steel=new(83,110,140,255),Cyan=new(32,222,248,255),Orange=new(255,157,22,255),Red=new(235,44,68,255);
+    private static readonly Color32 Edge=new(36,32,41,255),Silver=new(186,181,195,255),White=new(238,228,206,255),Steel=new(112,105,122,255),Cyan=new(169,193,176,255),Orange=new(224,126,38,255),Red=new(226,104,80,255);
     protected override void OnPopulateMesh(VertexHelper mesh)
     {
         mesh.Clear();Rect r=rectTransform.rect;float cell=Mathf.Min(r.width/32,r.height/32);
@@ -29,6 +29,12 @@ public sealed class WorkshopStatIcon : MaskableGraphic
     private Color32 Pixel(int x,int y)
     {
         var empty=new Color32(0,0,0,0);
+        if(stat==PlayerUpgradeStat.BonusSlots||stat==PlayerUpgradeStat.AttachmentSlots)
+        {
+            bool slot=x>=4&&x<28&&y>=6&&y<26&&(x-4)%9<6&&(y-6)%11<8;
+            if(!slot)return empty;
+            return selected?Edge:stat==PlayerUpgradeStat.BonusSlots?Cyan:Orange;
+        }
         if(stat==PlayerUpgradeStat.Moves)
         {
             for(int i=0;i<3;i++)

@@ -18,12 +18,12 @@ public static class RunItemEffectRegistry
     private static readonly RunItemEffectHandler[] handlers=Create();
     private static RunItemEffectHandler[] Create()
     {
-        var result=new RunItemEffectHandler[41];var stat=new StatEffects();var attack=new AttackEffects();var moves=new MoveEffects();
+        var result=new RunItemEffectHandler[42];var stat=new StatEffects();var attack=new AttackEffects();var moves=new MoveEffects();
         var rewards=new RewardEffects();var area=new AreaEffects();var defence=new DefenceEffects();var rocks=new RockEffects();
         for(int i=0;i<result.Length;i++)result[i]=stat;
         foreach(int n in new[]{2,3,4,6,7,11,12,22,25})result[n]=attack;
         foreach(int n in new[]{8,9,14,24})result[n]=moves;
-        foreach(int n in new[]{17,19,20})result[n]=rewards;
+        foreach(int n in new[]{19,20})result[n]=rewards;
         foreach(int n in new[]{21,32,33,34,35})result[n]=area;
         foreach(int n in new[]{26,27,28,29,30})result[n]=defence;
         foreach(int n in new[]{37,38,39,40})result[n]=rocks;
@@ -38,10 +38,13 @@ public static class RunItemEffectRegistry
             float a=s.Settings.amount;
             switch(s.Number)
             {
-                case 1:m.Damage+=Mathf.RoundToInt(a);break;case 5:m.Moves+=Mathf.RoundToInt(a);break;
-                case 10:m.Recovery*=1-a;break;case 13:m.Health+=Mathf.RoundToInt(a);break;case 15:m.Critical+=a;break;
-                case 16:m.OreWeight*=1+a;break;case 18:m.Experience*=1+a;break;case 23:m.Speed*=1+a;break;
-                case 31:m.AreaDamage+=Mathf.RoundToInt(a);break;case 36:m.RockDuration*=1+a;break;
+                case 1:m.Damage+=Mathf.RoundToInt(a);break;case 5:m.MoveCapacityPercent+=a;m.Speed+=s.Settings.auxiliary;break;
+                case 10:m.Recovery-=a;break;case 13:m.Health+=Mathf.RoundToInt(a);break;case 15:m.Critical+=a;break;
+                case 16:m.OreWeight+=a;break;case 18:m.Experience+=a;break;
+                case 23:m.Speed+=a;m.Recovery+=s.Settings.auxiliary;break;
+                case 17:m.CoinBonusPercent+=a;m.Speed+=s.Settings.auxiliary;break;
+                case 31:m.AreaDamage+=Mathf.RoundToInt(a);break;
+                case 36:m.RockDuration+=a;m.MoveCapacityPercent+=s.Settings.auxiliary;break;
             }
         }
     }
@@ -82,7 +85,7 @@ public static class RunItemEffectRegistry
     private sealed class RewardEffects:RunItemEffectHandler
     {
         public override void PrepareReward(RunItemController c,RunItemSlot s,ref ItemRockReward r)
-        {if(s.Number==17&&Tick(s)){r.CoinBonus+=Mathf.RoundToInt(s.Settings.amount);c.ShowItemEffect(s.Number);}if(s.Number==19&&Tick(s)){r.ExperienceBonus+=Mathf.RoundToInt(s.Settings.amount);c.ShowItemEffect(s.Number);}}
+        {if(s.Number==19&&Tick(s)){r.ExperienceBonus+=Mathf.RoundToInt(s.Settings.amount);c.ShowItemEffect(s.Number);}}
     }
     private sealed class AreaEffects:RunItemEffectHandler
     {

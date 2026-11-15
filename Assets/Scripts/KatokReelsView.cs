@@ -13,22 +13,24 @@ public sealed class KatokReelsView : MonoBehaviour
     [SerializeField] private KatokRunBonuses source;
     [SerializeField] private PlayerPursuitStatus statuses;
     [SerializeField] private RectTransform cabinet,tooltip;
-    [SerializeField] private TMP_Text counter,tooltipTitle,tooltipDescription,statusText;
+    [SerializeField] private TMP_Text counter,statusText;
+    [SerializeField] private bool showStatusPanel = true;
     [SerializeField] private Reel[] reels;
     [SerializeField] private Badge[] badges;
     readonly StringBuilder text=new(140);
-    float tipSeconds;
     int previousDistance=-1,previousStatus=-1;
     Vector2 previousSize;
     Rect previousSafe;
     bool dirty=true,previousSpin,previousResult;
     Vector2 restingPosition;
     float layoutScale=1,offscreenX;
+    HubController hub;
     KatokReelsImpactGraphic impact;
     RectTransform statusPanel;
     void Awake()
     {
-        for(int i=0;i<badges.Length;i++){int index=i;badges[i].button.onClick.AddListener(()=>ShowBadge(index));}
+        if(source!=null&&source.Player!=null)hub=source.Player.GetComponent<HubController>();
+        if(tooltip!=null)tooltip.gameObject.SetActive(false);
         impact=cabinet.GetComponentInChildren<KatokReelsImpactGraphic>(true);
         if(impact==null)
         {
@@ -56,23 +58,16 @@ public sealed class KatokReelsView : MonoBehaviour
     void OnEnable(){if(source!=null)source.Changed+=Dirty;if(statuses!=null)statuses.Changed+=Dirty;dirty=true;}
     void OnDisable(){if(source!=null)source.Changed-=Dirty;if(statuses!=null)statuses.Changed-=Dirty;}
     void Dirty()=>dirty=true;
-    void ShowBadge(int n)
-    {
-        int rank=source.Run.Rank((KatokBonusKind)n);if(rank<=0)return;
-        tooltipTitle.text=source.Catalog.Get((KatokBonusKind)n).title+" "+(rank==2?"II":"I");
-        tooltipDescription.text=source.Catalog.Describe((KatokBonusKind)n,rank);tipSeconds=4;tooltip.gameObject.SetActive(true);
-    }
     void LateUpdate()
     {
         if(source==null||source.Run==null||source.Catalog==null)return;
         bool playing=source.Player!=null&&source.Player.IsPlaying&&!source.Player.IsDead;
         Layout();RefreshStatuses(playing);
-        bool visible=playing&&source.IsSpinning;
+        bool visible=playing&&source.IsSpinning&&(hub==null||!hub.IsReactiveBoosting);
         if(cabinet.gameObject.activeSelf!=visible)cabinet.gameObject.SetActive(visible);
-        if(!visible){tooltip.gameObject.SetActive(false);previousSpin=false;dirty=true;return;}
+        if(!visible){previousSpin=false;dirty=true;return;}
         bool spin=source.IsSpinning,result=source.ResultVisible;
         if(previousSpin!=spin||previousResult!=result){dirty=true;previousSpin=spin;previousResult=result;}
-        if(tipSeconds>0&&!spin){tipSeconds=Mathf.Max(0,tipSeconds-Time.deltaTime);if(tipSeconds==0)tooltip.gameObject.SetActive(false);}
         float elapsed=source.ReelElapsed,total=source.Catalog.spinSeconds;
         AnimateCabinet();
         Vector3 bumps=Vector3.zero;
@@ -116,41 +111,13 @@ public sealed class KatokReelsView : MonoBehaviour
                 badge.icon.color=rank==0?new Color(1,1,1,.22f):i==(int)KatokBonusKind.Damage?new Color(1f,.4f,.3f):Color.white;
                 badge.rank.text=rank==0?"":rank==2?"II":"I";badge.button.interactable=rank>0&&!spin;
             }
-            if(spin)
-            {
-                tipSeconds=0;tooltip.gameObject.SetActive(true);
-                if(!result){tooltipTitle.text="ПРОВЕРКА КАТКА";tooltipDescription.text="Три разных символа — без усиления.";}
-                else if(source.Run.ResultRank==0)
-                {
-                    tooltipTitle.text=source.Run.HasUpgradesAvailable?"ПРОНЕСЛО!":"КАТОК УСИЛЕН";
-                    tooltipDescription.text=source.Run.HasUpgradesAvailable?
-                        "Нет бонуса. Следующий шанс:\n"+Mathf.RoundToInt(source.Run.NextBonusChance(source.Catalog)*100)+"%.":
-                        "Все бонусы уже усилены до II уровня.";
-                }
-                else
-                {
-                    var kind=source.Run.ResultKind;int rank=source.Run.ResultRank;
-                    tooltipTitle.text=!source.Run.ResultChanged?"УЖЕ УСТАНОВЛЕНО":rank==2?"УСИЛЕННЫЙ БОНУС":"БОНУС КАТКА";
-                    tooltipDescription.text=source.Catalog.Get(kind).title+
-                        (kind>=KatokBonusKind.Ice?" · ЗАЛП ×"+source.Run.RocketCount(kind):"")+"\n"+
-                        source.Catalog.Describe(kind,source.Run.Rank(kind)>0?source.Run.Rank(kind):rank);
-                }
-                if(source.IsQuickSpin&&result)
-                {
-                    tooltipTitle.text=source.Run.ResultRank==0?"ПРОНЕСЛО!":source.Catalog.Get(source.Run.ResultKind).title;
-                    tooltipDescription.text=source.Run.ResultRank==0?"":source.Run.ResultKind>=KatokBonusKind.Ice?"ЗАЛП ×"+source.Run.RocketCount(source.Run.ResultKind):"УРОВЕНЬ "+source.Run.Rank(source.Run.ResultKind);
-                }
-            }
-            else if(tipSeconds<=0)tooltip.gameObject.SetActive(false);
             dirty=false;
         }
-        // No modal surface: the world and swipe controls remain live. Only the
-        // final explanation is shown; it leaves with the cabinet.
-        tooltip.gameObject.SetActive(result);
     }
     void RefreshStatuses(bool playing)
     {
         if(statuses==null||statusPanel==null||statusText==null)return;
+        if(!showStatusPanel){if(statusPanel.gameObject.activeSelf)statusPanel.gameObject.SetActive(false);return;}
         int ice=Mathf.CeilToInt(statuses.FrozenSeconds*10),slime=Mathf.CeilToInt(statuses.SlimeSeconds),heat=Mathf.CeilToInt(statuses.HeatSeconds),mark=Mathf.CeilToInt(statuses.MarkSeconds);
         int fire= statuses.FireStacks;
         bool visible=playing&&(ice>0||slime>0||heat>0||mark>0||fire>0);
@@ -172,7 +139,7 @@ public sealed class KatokReelsView : MonoBehaviour
         var host=(RectTransform)transform;var safe=MenuViewport.SafeRect(host);
         if(previousSize==host.rect.size&&previousSafe==safe)return;
         previousSize=host.rect.size;previousSafe=safe;
-        float scale=Mathf.Min(safe.width*.23f/76,safe.height*.48f/292);
+        float scale=Mathf.Min(safe.width*.17f/76,safe.height*.36f/292);
         scale=Mathf.Max(.1f,scale);
         MenuViewport.Pin(cabinet,new Vector2(.5f,.5f),new Vector2(0,.5f),new Vector2(safe.xMin+4*scale,safe.center.y+8*scale),new Vector2(76,248));
         restingPosition=cabinet.anchoredPosition;layoutScale=scale;
@@ -180,17 +147,13 @@ public sealed class KatokReelsView : MonoBehaviour
         if(statusPanel!=null)
         {
             float height=statusPanel.sizeDelta.y>0?statusPanel.sizeDelta.y:20;
-            GameplayHudLayout.GetSlots(safe,out _,out _,out Rect slot);
+            GameplayHudLayout.GetEffectSlots(safe,out _,out Rect slot);
             float statusScale=Mathf.Min(1.4f,Mathf.Min(slot.width/130f,slot.height/Mathf.Max(58f,height)));
             MenuViewport.Pin(statusPanel,new Vector2(.5f,.5f),new Vector2(.5f,1),
                 new Vector2(slot.center.x,slot.yMax),new Vector2(130,height));
             statusPanel.localScale=Vector3.one*statusScale;
         }
-        // Keep the active player's central view clear. The result sits above
-        // the cabinet, within its reserved upper-left region on every aspect.
-        float width=Mathf.Min(184,Mathf.Max(100,(safe.width/scale)-88));
-        MenuViewport.Pin(tooltip,new Vector2(0,.5f),new Vector2(0,.5f),new Vector2(0,172),new Vector2(width,88));
-        offscreenX=host.rect.xMin-(80+width+24)*scale;
+        offscreenX=host.rect.xMin-88*scale;
     }
     void AnimateCabinet()
     {

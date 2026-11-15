@@ -177,14 +177,9 @@ public static class KatokVerification
             }
             foreach (var r in animation.GetComponentsInChildren<SpriteRenderer>()) r.gameObject.layer = 30;
             camera.enabled = true; camera.orthographic = true; camera.orthographicSize = 3.5f; camera.aspect = 1.5f;
-            var mainData = Camera.main.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
-            var previewData = camera.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
-            previewData.SetRenderer(new SerializedObject(mainData).FindProperty("m_RendererIndex").intValue);
             camera.transform.position = new Vector3(40000, 40000, -10); camera.transform.rotation = Quaternion.identity;
             camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color32(8, 17, 31, 255);
-            // URP also culls Light2D objects by the camera's GameObject layer mask.
-            // Keep the real global light visible while isolating this distant stage.
-            camera.cullingMask = (1 << 30) | (1 << Object.FindFirstObjectByType<UnityEngine.Rendering.Universal.Light2D>().gameObject.layer);
+            camera.cullingMask = 1 << 30;
             camera.targetTexture = target;
             Set(animation, "gameCamera", camera);
             var tick = (Action<float>)Delegate.CreateDelegate(typeof(Action<float>), animation, typeof(KatokAnimation).GetMethod("Advance", Flags));
@@ -192,7 +187,7 @@ public static class KatokVerification
             for (int i = 0; i < 16; i++)
             {
                 Set(animation, "previousPosition", actor.position + Vector3.up * .01f); tick(1f / 24);
-                RenderPipeline.SubmitRenderRequest(camera, new RenderPipeline.StandardRequest { destination = target });
+                camera.Render();
                 RenderTexture.active = target; pixels.ReadPixels(new Rect(0, 0, 720, 480), 0, 0); pixels.Apply();
                 File.WriteAllBytes("Docs/Previews/Katok/Frames/frame-" + i.ToString("D2") + ".png", pixels.EncodeToPNG());
                 if (i == 0) File.WriteAllBytes("Docs/Previews/Katok/player-comparison.png", pixels.EncodeToPNG());

@@ -1,0 +1,206 @@
+PASS Opening animation prevents purchases
+PASS Mechanic is deformed by the 2D Animation SpriteSkin
+PASS Mechanic animates with unscaled menu time
+PASS Moves pointer selects its own catalog price
+PASS Moves tile displays the live catalog price
+PASS Moves has a distinct orange pixel selection
+PASS Moves selection does not buy anything
+PASS Recovery pointer selects its own catalog price
+PASS Recovery tile displays the live catalog price
+PASS Recovery has a distinct orange pixel selection
+PASS Recovery selection does not buy anything
+PASS Damage pointer selects its own catalog price
+PASS Damage tile displays the live catalog price
+PASS Damage has a distinct orange pixel selection
+PASS Damage selection does not buy anything
+PASS Health pointer selects its own catalog price
+PASS Health tile displays the live catalog price
+PASS Health has a distinct orange pixel selection
+PASS Health selection does not buy anything
+PASS Speed pointer selects its own catalog price
+PASS Speed tile displays the live catalog price
+PASS Speed has a distinct orange pixel selection
+PASS Speed selection does not buy anything
+PASS BonusSlots pointer selects its own catalog price
+PASS BonusSlots tile displays the live catalog price
+PASS BonusSlots has a distinct orange pixel selection
+PASS BonusSlots selection does not buy anything
+PASS AttachmentSlots pointer selects its own catalog price
+PASS AttachmentSlots tile displays the live catalog price
+PASS AttachmentSlots has a distinct orange pixel selection
+PASS AttachmentSlots selection does not buy anything
+PASS Selecting an upgrade shows the questioning pose
+PASS Selecting an upgrade displays the questioning face
+PASS Successful purchase triggers one nod
+PASS Purchase plays the nod animation
+PASS Purchase restores the friendly default face
+PASS Pointer purchase charges once and applies actual extra move
+PASS Purchase displays the next configured price
+PASS Tile price updates after purchase
+PASS Benefit describes the actual extra move
+PASS Recovery purchases reduce the real interval and show seconds
+PASS Recovery benefit correctly shows a decreasing time
+PASS Health cap disables purchases and keeps accurate values
+PASS Capped tile and benefit show maximum instead of a misleading price
+PASS BonusSlots purchase adds one actual capacity slot and charges once
+PASS AttachmentSlots purchase adds one actual capacity slot and charges once
+PASS Purchased levels and wallet restore from the existing save format
+PASS Repeated opening creates no UI objects
+PASS Repeated opening does not duplicate purchase callbacks
+PASS Closed window rejects direct purchase callbacks
+PASS Insufficient funds are clearly displayed and block purchase
+PASS Insufficient funds show the exact missing amount
+PASS Insufficient funds cannot charge or grant an upgrade
+PASS Failed purchase does not trigger a nod
+PASS Moves English labels and benefit are localized and fit
+PASS Recovery English labels and benefit are localized and fit
+PASS Damage English labels and benefit are localized and fit
+PASS Health English labels and benefit are localized and fit
+PASS Speed English labels and benefit are localized and fit
+PASS BonusSlots English labels and benefit are localized and fit
+PASS AttachmentSlots English labels and benefit are localized and fit
+PASS device-3-Portrait fits safe area
+PASS device-3-Portrait art scales uniformly
+PASS device-3-Portrait complete labels fit 
+PASS device-3-Portrait all selectors and purchase receive pointer
+PASS device-3-Portrait detail panel stays clear of category buttons
+PASS device-3-Portrait mechanic stays fully clear of upgrade panel
+PASS device-3-Portrait room UVs stay inside its atlas region
+PASS device-3-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-3-Portrait decorative panel corners stay inside their frames
+PASS device-3-LandscapeLeft fits safe area
+PASS device-3-LandscapeLeft art scales uniformly
+PASS device-3-LandscapeLeft complete labels fit 
+PASS device-3-LandscapeLeft all selectors and purchase receive pointer
+PASS device-3-LandscapeLeft detail panel stays clear of category buttons
+PASS device-3-LandscapeLeft mechanic stays fully clear of upgrade panel
+PASS device-3-LandscapeLeft room UVs stay inside its atlas region
+PASS device-3-LandscapeLeft room contains no stretched rows or columns of edge pixels
+PASS device-3-LandscapeLeft decorative panel corners stay inside their frames
+PASS device-3-Portrait fits safe area
+PASS device-3-Portrait art scales uniformly
+PASS device-3-Portrait complete labels fit 
+PASS device-3-Portrait all selectors and purchase receive pointer
+PASS device-3-Portrait detail panel stays clear of category buttons
+PASS device-3-Portrait mechanic stays fully clear of upgrade panel
+PASS device-3-Portrait room UVs stay inside its atlas region
+PASS device-3-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-3-Portrait decorative panel corners stay inside their frames
+PASS device-0-Portrait fits safe area
+PASS device-0-Portrait art scales uniformly
+PASS device-0-Portrait complete labels fit 
+PASS device-0-Portrait all selectors and purchase receive pointer
+PASS device-0-Portrait detail panel stays clear of category buttons
+PASS device-0-Portrait mechanic stays fully clear of upgrade panel
+PASS device-0-Portrait room UVs stay inside its atlas region
+PASS device-0-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-0-Portrait decorative panel corners stay inside their frames
+PASS device-0-LandscapeLeft fits safe area
+PASS device-0-LandscapeLeft art scales uniformly
+PASS device-0-LandscapeLeft complete labels fit 
+PASS device-0-LandscapeLeft all selectors and purchase receive pointer
+PASS device-0-LandscapeLeft detail panel stays clear of category buttons
+PASS device-0-LandscapeLeft mechanic stays fully clear of upgrade panel
+PASS device-0-LandscapeLeft room UVs stay inside its atlas region
+PASS device-0-LandscapeLeft room contains no stretched rows or columns of edge pixels
+PASS device-0-LandscapeLeft decorative panel corners stay inside their frames
+PASS device-0-Portrait fits safe area
+PASS device-0-Portrait art scales uniformly
+PASS device-0-Portrait complete labels fit 
+PASS device-0-Portrait all selectors and purchase receive pointer
+PASS device-0-Portrait detail panel stays clear of category buttons
+PASS device-0-Portrait mechanic stays fully clear of upgrade panel
+PASS device-0-Portrait room UVs stay inside its atlas region
+PASS device-0-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-0-Portrait decorative panel corners stay inside their frames
+PASS device-5-Portrait fits safe area
+PASS device-5-Portrait art scales uniformly
+PASS device-5-Portrait complete labels fit 
+PASS device-5-Portrait all selectors and purchase receive pointer
+PASS device-5-Portrait detail panel stays clear of category buttons
+PASS device-5-Portrait mechanic stays fully clear of upgrade panel
+PASS device-5-Portrait room UVs stay inside its atlas region
+PASS device-5-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-5-Portrait decorative panel corners stay inside their frames
+PASS device-5-LandscapeLeft fits safe area
+PASS device-5-LandscapeLeft art scales uniformly
+PASS device-5-LandscapeLeft complete labels fit 
+PASS device-5-LandscapeLeft all selectors and purchase receive pointer
+PASS device-5-LandscapeLeft detail panel stays clear of category buttons
+PASS device-5-LandscapeLeft mechanic stays fully clear of upgrade panel
+PASS device-5-LandscapeLeft room UVs stay inside its atlas region
+PASS device-5-LandscapeLeft room contains no stretched rows or columns of edge pixels
+PASS device-5-LandscapeLeft decorative panel corners stay inside their frames
+PASS device-5-Portrait fits safe area
+PASS device-5-Portrait art scales uniformly
+PASS device-5-Portrait complete labels fit 
+PASS device-5-Portrait all selectors and purchase receive pointer
+PASS device-5-Portrait detail panel stays clear of category buttons
+PASS device-5-Portrait mechanic stays fully clear of upgrade panel
+PASS device-5-Portrait room UVs stay inside its atlas region
+PASS device-5-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-5-Portrait decorative panel corners stay inside their frames
+PASS device-6-Portrait fits safe area
+PASS device-6-Portrait art scales uniformly
+PASS device-6-Portrait complete labels fit 
+PASS device-6-Portrait all selectors and purchase receive pointer
+PASS device-6-Portrait detail panel stays clear of category buttons
+PASS device-6-Portrait mechanic stays fully clear of upgrade panel
+PASS device-6-Portrait room UVs stay inside its atlas region
+PASS device-6-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-6-Portrait decorative panel corners stay inside their frames
+PASS device-6-LandscapeLeft fits safe area
+PASS device-6-LandscapeLeft art scales uniformly
+PASS device-6-LandscapeLeft complete labels fit 
+PASS device-6-LandscapeLeft all selectors and purchase receive pointer
+PASS device-6-LandscapeLeft detail panel stays clear of category buttons
+PASS device-6-LandscapeLeft mechanic stays fully clear of upgrade panel
+PASS device-6-LandscapeLeft room UVs stay inside its atlas region
+PASS device-6-LandscapeLeft room contains no stretched rows or columns of edge pixels
+PASS device-6-LandscapeLeft decorative panel corners stay inside their frames
+PASS device-6-Portrait fits safe area
+PASS device-6-Portrait art scales uniformly
+PASS device-6-Portrait complete labels fit 
+PASS device-6-Portrait all selectors and purchase receive pointer
+PASS device-6-Portrait detail panel stays clear of category buttons
+PASS device-6-Portrait mechanic stays fully clear of upgrade panel
+PASS device-6-Portrait room UVs stay inside its atlas region
+PASS device-6-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-6-Portrait decorative panel corners stay inside their frames
+PASS device-10-Portrait fits safe area
+PASS device-10-Portrait art scales uniformly
+PASS device-10-Portrait complete labels fit 
+PASS device-10-Portrait all selectors and purchase receive pointer
+PASS device-10-Portrait detail panel stays clear of category buttons
+PASS device-10-Portrait mechanic stays fully clear of upgrade panel
+PASS device-10-Portrait room UVs stay inside its atlas region
+PASS device-10-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-10-Portrait decorative panel corners stay inside their frames
+PASS device-10-LandscapeLeft fits safe area
+PASS device-10-LandscapeLeft art scales uniformly
+PASS device-10-LandscapeLeft complete labels fit 
+PASS device-10-LandscapeLeft all selectors and purchase receive pointer
+PASS device-10-LandscapeLeft detail panel stays clear of category buttons
+PASS device-10-LandscapeLeft mechanic stays fully clear of upgrade panel
+PASS device-10-LandscapeLeft room UVs stay inside its atlas region
+PASS device-10-LandscapeLeft room contains no stretched rows or columns of edge pixels
+PASS device-10-LandscapeLeft decorative panel corners stay inside their frames
+PASS device-10-Portrait fits safe area
+PASS device-10-Portrait art scales uniformly
+PASS device-10-Portrait complete labels fit 
+PASS device-10-Portrait all selectors and purchase receive pointer
+PASS device-10-Portrait detail panel stays clear of category buttons
+PASS device-10-Portrait mechanic stays fully clear of upgrade panel
+PASS device-10-Portrait room UVs stay inside its atlas region
+PASS device-10-Portrait room contains no stretched rows or columns of edge pixels
+PASS device-10-Portrait decorative panel corners stay inside their frames
+PASS Room and mechanic share one loaded atlas texture
+PASS Atlas regions use the shared UI material and do not intercept clicks
+PASS Wall and floor surround has an active renderer and does not intercept clicks
+PASS Foreground has no moving/shared clipping masks
+PASS Run phase rejects upgrades
+PASS Real save and wallet remain unchanged
+PASS Actual workshop close button returns control to hub
+PASS Actual hub button opens the workshop through pointer
+PASS Hub open/close leaves the real save unchanged
+RESULT: 205 passed, 0 failed

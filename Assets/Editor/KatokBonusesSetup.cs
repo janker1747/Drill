@@ -46,7 +46,7 @@ public static class KatokBonusesSetup
         var material=AssetDatabase.LoadAssetAtPath<Material>(materialPath);
         if(material==null)
         {
-            var shader=Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default")??Shader.Find("Sprites/Default");
+            var shader=Shader.Find("Sprites/Default");
             material=new Material(shader);AssetDatabase.CreateAsset(material,materialPath);
         }
         var previous=GameObject.Find("Katok Bonus VFX");if(previous!=null)Object.DestroyImmediate(previous);
@@ -113,10 +113,7 @@ public static class KatokBonusesSetup
         }
         so.ApplyModifiedPropertiesWithoutUndo();
         Ref(view,"statusText",Label("Negative effects",cabinet,"",8,new Vector2(0,-144),new Vector2(76,40)));
-        var tooltip=Rect("Bonus explanation",cabinet,new Vector2(80,0),new Vector2(184,88));Panel(tooltip,HubPanelGraphic.PanelStyle.Panel);
-        Ref(view,"tooltip",tooltip);Ref(view,"tooltipTitle",Label("Title",tooltip,"",11,new Vector2(0,27),new Vector2(168,22)));
-        var description=Label("Description",tooltip,"",10,new Vector2(0,-10),new Vector2(168,48));description.alignment=TextAlignmentOptions.TopLeft;Ref(view,"tooltipDescription",description);
-        tooltip.gameObject.SetActive(false);view.Layout();cabinet.gameObject.SetActive(false);
+        view.Layout();cabinet.gameObject.SetActive(false);
         EditorUtility.SetDirty(config);EditorSceneManager.MarkSceneDirty(player.gameObject.scene);EditorSceneManager.SaveScene(player.gameObject.scene);AssetDatabase.SaveAssets();
         return "Seven Katok bonuses, original sheet rockets, preallocated VFX and responsive three-reel HUD saved.";
     }

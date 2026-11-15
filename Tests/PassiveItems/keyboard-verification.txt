@@ -1,0 +1,21 @@
+PASS Open a real paused reward draft
+PASS Opening clears focus from the underlying menu
+PASS Submit during the reveal delay cannot choose an item
+PASS First card receives keyboard focus after reveal
+PASS Down arrow moves to the second card
+PASS Right arrow moves to the third card
+PASS Left arrow returns to the second card
+PASS Up arrow returns to the first card
+PASS Arrow navigation reaches the reroll button
+PASS Arrow navigation reaches the skip button
+PASS Shift-Tab cycles backward through controls
+PASS Submit grants exactly the focused card and consumes one reward
+PASS A repeated submit cannot consume the next reward during its delay
+PASS Digit shortcut goes through the same guarded choice path
+PASS Closing restores the previous focus
+PASS Choice confirmation discards movement input for the current frame
+PASS Navigation skips an unaffordable reroll
+PASS A shortcut cannot select a missing third offer
+PASS Numpad selection confirms an available offer
+PASS Keyboard verification leaves the real profile unchanged
+RESULT: 20 passed, 0 failed

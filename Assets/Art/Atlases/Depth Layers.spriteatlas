@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Depth Layers
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 2
+      m_CompressionQuality: 100
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 4746896585239815681, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+    - {fileID: 5407798723026205344, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+    - {fileID: -1734546251271932549, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+    - {fileID: -5612852219933515490, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+    bindAsDefault: 0
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - e267ba25f4706bd4f84edefc28247d7d: -1734546251271932549
+    - e267ba25f4706bd4f84edefc28247d7d: -5612852219933515490
+    - e267ba25f4706bd4f84edefc28247d7d: 4746896585239815681
+    - e267ba25f4706bd4f84edefc28247d7d: 5407798723026205344
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: -1734546251271932549, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+  - {fileID: -5612852219933515490, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+  - {fileID: 4746896585239815681, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+  - {fileID: 5407798723026205344, guid: e267ba25f4706bd4f84edefc28247d7d, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Depth_Slate
+  - Depth_Volcanic
+  - Depth_Blue
+  - Depth_Green
+  m_RenderDataMap: {}
+  m_Tag: Depth Layers
+  m_IsVariant: 0

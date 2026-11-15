@@ -28,6 +28,17 @@ public sealed class RockShopView : MonoBehaviour
     public bool IsResearchTab => rocksTab;
     public IReadOnlyList<ShopItemCard> Cards => cards;
     public ShopItemCard Selected => rocksTab?selectedRock:selectedArtifact;
+    internal RectTransform TutorialOpenTarget=>(RectTransform)openButton.transform;
+    internal RectTransform TutorialCloseTarget=>(RectTransform)closeButton.transform;
+    internal RectTransform TutorialPurchaseTarget=>(RectTransform)purchaseButton.transform;
+    internal RectTransform TutorialTabTarget(bool research)=>(RectTransform)(research?rocksButton:artifactsButton).transform;
+    internal ShopItemCard TutorialOffer(bool research)
+    {
+        foreach(var card in cards)
+            if(research?card.Rock?.TypeId==RockProgression.TutorialRockId:
+                card.Artifact?.Id==RockProgression.TutorialArtifactId)return card;
+        return null;
+    }
     private bool CanEdit => economy?.Progression!=null && player!=null && player.CanUpgrade;
 
     private void Awake()
@@ -73,6 +84,13 @@ public sealed class RockShopView : MonoBehaviour
         Refresh();
     }
     public void Open()
+    {
+        if(!CanEdit||panel==null)return;
+        var loader=FindFirstObjectByType<DeferredWorkstationArt>();
+        if(loader!=null){loader.RequestShop(OpenLoaded);return;}
+        OpenLoaded();
+    }
+    private void OpenLoaded()
     {
         if(!CanEdit||panel==null)return;
         if(scanSelection!=null)scanSelection.Close();

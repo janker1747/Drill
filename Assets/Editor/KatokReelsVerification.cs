@@ -66,9 +66,9 @@ public static class KatokReelsVerification
             var hr=(RectTransform)holder.transform;hr.anchorMin=Vector2.zero;hr.anchorMax=Vector2.one;hr.offsetMin=hr.offsetMax=Vector2.zero;
             var clone=Object.Instantiate(source.gameObject,holder.transform,false);var view=clone.GetComponent<KatokReelsView>();Set(view,"source",f.B);Set(view,"statuses",f.S);holder.SetActive(true);
             var cabinet=Get<RectTransform>(view,"cabinet");var tooltip=Get<RectTransform>(view,"tooltip");
-            var reels=Get<KatokReelsView.Reel[]>(view,"reels");var badges=Get<KatokReelsView.Badge[]>(view,"badges");
+            var reels=Get<KatokReelsView.Reel[]>(view,"reels");
             var masks=reels.Select(r=>r.window.anchoredPosition).ToArray();
-            Prop(f.B,"IsSpinning",false);Call(view,"LateUpdate");Check(!cabinet.gameObject.activeSelf&&!tooltip.gameObject.activeSelf,"Reels and explanation are hidden between milestones");
+            Prop(f.B,"IsSpinning",false);Call(view,"LateUpdate");Check(!cabinet.gameObject.activeSelf,"Reels are hidden between milestones");
             foreach(int index in new[]{3,0,5,10})
             {
                 device.SetValue(main,index);window.Focus();yield return Wait(.35f);screen=main.GetType().GetProperty("ScreenSimulation",F).GetValue(main);
@@ -82,6 +82,7 @@ public static class KatokReelsVerification
                     Prop(f.B,"SpinElapsed",f.Config.entranceSeconds+f.Config.spinSeconds+.6f);Call(view,"Dirty");Call(view,"LateUpdate");
                     var safe=MenuViewport.SafeRect(host);
                     Check(Fits(cabinet,host,safe),tag+" complete cabinet fits safe area");
+                    Check(cabinet.rect.width*cabinet.localScale.x<=safe.width*.17f+.01f,tag+" cabinet fits the reduced width");
                     Check(Mathf.Abs(cabinet.localScale.x-cabinet.localScale.y)<.0001f,tag+" reel geometry keeps aspect");
                     f.S.ApplyRocket(KatokBonusKind.Slime,1);Call(view,"LateUpdate");var statusPanel=Get<RectTransform>(view,"statusPanel");
                     var statusLabel=Get<TMP_Text>(view,"statusText");
@@ -89,20 +90,10 @@ public static class KatokReelsVerification
                     Prop(f.B,"IsSpinning",false);Call(view,"LateUpdate");
                     Check(statusPanel.gameObject.activeSelf&&!cabinet.gameObject.activeSelf,tag+" hostile status remains visible after reels hide");
                     f.S.Clear();Prop(f.B,"IsSpinning",true);Call(view,"Dirty");Call(view,"LateUpdate");
-                    var bad=new List<string>();
-                    for(int i=0;i<7;i++)
-                    {
-                        Call(view,"ShowBadge",i);Call(view,"LateUpdate");
-                        foreach(var t in tooltip.GetComponentsInChildren<TMP_Text>())if(!TextFits(t))bad.Add(i+"/"+t.name);
-                    }
-                    Check(bad.Count==0,tag+" all seven enhanced descriptions fit "+string.Join(",",bad));
-                    Check(Fits(tooltip,host,safe),tag+" explanation stays on screen");
                     var ranks=Get<int[]>(f.B.Run,"ranks");ranks[0]=0;Prop(f.B.Run,"FailureStreak",4);f.Config.missChanceIncrease=.15f;
                     Prop(f.B.Run,"ResultRank",0);Call(view,"Dirty");Call(view,"LateUpdate");
-                    Check(tooltip.GetComponentsInChildren<TMP_Text>().All(TextFits)&&Get<TMP_Text>(view,"tooltipDescription").text.Contains("100%"),tag+" guaranteed-next-spin explanation fits");
+                    Check(tooltip==null||!tooltip.gameObject.activeSelf,tag+" miss does not show a next-spin panel");
                     f.B.Run.Grant(KatokBonusKind.Motor,2);Prop(f.B.Run,"FailureStreak",0);Call(view,"Dirty");
-                    tooltip.GetWorldCorners(edge);var lower=host.InverseTransformPoint(edge[0]);
-                    Check(lower.y>safe.center.y+safe.height*.08f,tag+" result explanation leaves central gameplay clear");
                     for(int i=0;i<3;i++)f.B.Run.Result[i]=KatokBonusKind.Ice;
                     Prop(f.B,"IsSpinning",true);Prop(f.B,"SpinElapsed",f.Config.entranceSeconds+.4f);Call(view,"Dirty");Call(view,"LateUpdate");
                     var positions=reels.Select(r=>r.symbols[1].rectTransform.anchoredPosition).ToArray();
@@ -111,13 +102,13 @@ public static class KatokReelsVerification
                     Prop(f.B.Run,"ResultKind",KatokBonusKind.Ice);Prop(f.B.Run,"ResultRank",2);Prop(f.B.Run,"ResultChanged",true);
                     Prop(f.B,"SpinElapsed",f.Config.entranceSeconds+f.Config.spinSeconds+.1f);Call(view,"Dirty");Call(view,"LateUpdate");
                     Check(reels.All(r=>r.symbols[1].sprite==f.Config.Get(KatokBonusKind.Ice).icon),tag+" three final symbols match awarded bonus");
-                    Check(tooltip.GetComponentsInChildren<TMP_Text>().All(TextFits),tag+" enhanced result text fits");
+                    Check(tooltip==null||!tooltip.gameObject.activeSelf,tag+" win keeps the result on the reels");
                     Canvas.ForceUpdateCanvases();var accent=view.GetComponentInChildren<KatokReelsImpactGraphic>();var mesh=accent.canvasRenderer.GetMesh();
                     Check(mesh!=null&&mesh.vertexCount>0&&!accent.raycastTarget,tag+" pixel impact renders using a reusable non-blocking mesh");
                     yield return Wait(.15f);
                     typeof(MenuDeviceVerification).GetMethod("CaptureSimulator",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{window,Output+"/reels-"+tag+".png"});
-                    Prop(f.B,"SpinElapsed",f.B.PresentationSeconds-.001f);Call(view,"LateUpdate");tooltip.GetWorldCorners(edge);
-                    Check(edge.All(v=>host.InverseTransformPoint(v).x<=host.rect.xMin+.5f),tag+" explanation and cabinet slide fully offscreen on exit");
+                    Prop(f.B,"SpinElapsed",f.B.PresentationSeconds-.001f);Call(view,"LateUpdate");cabinet.GetWorldCorners(edge);
+                    Check(edge.All(v=>host.InverseTransformPoint(v).x<=host.rect.xMin+.5f),tag+" cabinet slides fully offscreen on exit");
                     Prop(f.B,"IsSpinning",false);Call(view,"Dirty");Call(view,"LateUpdate");
                 }
             }

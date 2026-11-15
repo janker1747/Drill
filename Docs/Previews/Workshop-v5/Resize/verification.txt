@@ -1,0 +1,9 @@
+PASS 640x360 resize: no stretched edge pixels, labels fit
+PASS 960x440 resize: no stretched edge pixels, labels fit
+PASS 1280x550 resize: no stretched edge pixels, labels fit
+PASS 1600x600 resize: no stretched edge pixels, labels fit
+PASS 960x960 resize: no stretched edge pixels, labels fit
+PASS 540x960 resize: no stretched edge pixels, labels fit
+PASS 1280x720 resize: no stretched edge pixels, labels fit
+PASS Preview leaves wallet unchanged
+RESULT: 8 passed, 0 failed

@@ -13,36 +13,40 @@ MonoBehaviour:
   m_Name: item_36
   m_EditorClassIdentifier: 
   artifactId: item_36
-  displayName: "\u0417\u0435\u043B\u0451\u043D\u044B\u0439 \u043A\u0430\u0442\u0430\u043B\u0438\u0437\u0430\u0442\u043E\u0440"
+  displayName: "\u041F\u043B\u0430\u0442\u0430 \u0441\u0442\u0430\u0431\u0438\u043B\u0438\u0437\u0430\u0446\u0438\u0438"
   description: "\u041F\u043E\u043B\u043E\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435
     \u0432\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 \u044D\u0444\u0444\u0435\u043A\u0442\u044B
     \u043A\u0430\u043C\u043D\u0435\u0439 \u0434\u043B\u044F\u0442\u0441\u044F \u043D\u0430
     30% \u0434\u043E\u043B\u044C\u0448\u0435."
-  icon: {fileID: 21300000, guid: 4ccd76db2d4b30a469027132f44c081f, type: 3}
-  unlockPrice: 1100
+  icon: {fileID: -283657279, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  visualPrefab: {fileID: 9115239745993976187, guid: 30e02ac301ee37d43bfc3d307ea65150, type: 3}
+  unlockPrice: 220
   purchasable: 1
   effect: 0
   magnitude: 1
   triggerEvery: 0
   itemNumber: 36
+  stackable: 0
+  rarity: 0
+  selectionWeight: 1
   unlockedByDefault: 0
   buildTags: 32
   category: 1
   requirements: 64
   ranks:
-  - amount: 0.3
+  - amount: 0.25
     every: 0
     cooldown: 0
     duration: 0
-    auxiliary: 0
-  - amount: 0.5
+    auxiliary: -0.1
+  - amount: 0.4
     every: 0
     cooldown: 0
     duration: 0
-    auxiliary: 0
-  - amount: 0.75
+    auxiliary: -0.1
+  - amount: 0.6
     every: 0
     cooldown: 0
     duration: 0
-    auxiliary: 0
-  runItemsSetupVersion: 2
+    auxiliary: -0.1
+  runItemsSetupVersion: 4

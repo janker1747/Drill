@@ -15,13 +15,26 @@ public sealed class PlayerPrefsRockEconomyStorage : IRockEconomyStorage
 public sealed class RockProgression
 {
     public const int MaxOptionalRocks = 4;
+    internal const int ContinuousDriveId = 3;
+    internal const int TutorialRockId = 7;
+    internal const string TutorialArtifactId = "item_05";
+    internal const int TutorialStarterCoins = 365;
     [Serializable] private sealed class Preference { public int id; public bool owned, enabled; }
     [Serializable] private sealed class UpgradePreference { public string id; public int level; }
     [Serializable] private sealed class SaveData
     {
         public int version = 1;
+        public int tutorialVersion;
+        public bool tutorialCompleted;
+        public bool tutorialAfterFirstRun;
+        public int tutorialStarterBonus;
+        public bool tutorialWorkshopFinished;
+        public bool rocketTutorialSeen;
+        public bool tutorialRocksEnabled;
+        public int tutorialRocksSeen;
         public int startingRocksVersion;
         public int scanSlotsVersion,unlockedScanSlots;
+        public int passiveModulesVersion;
         public List<int> scanSlots=new();
         public long balance;
         public long runSequence, paidRunNumber;
@@ -33,6 +46,7 @@ public sealed class RockProgression
         public List<UpgradePreference> upgrades = new();
         public List<string> hiredPilots = new();
         public int superMilestone;
+        public bool continuousDriveUnlocked;
         public List<SuperPreference> superUpgrades = new();
         public string selectedPilot = "engineer";
     }
@@ -62,6 +76,29 @@ public sealed class RockProgression
         data.selectedPilot = id; Save(); return true;
     }
     public bool HasLastRun => data.hasLastRun;
+    public bool TutorialCompleted=>data.tutorialCompleted;
+    public bool TutorialAfterFirstRun=>data.tutorialAfterFirstRun;
+    internal int TutorialStarterBonus=>data.tutorialStarterBonus;
+    internal bool TutorialWorkshopFinished=>data.tutorialWorkshopFinished;
+    internal bool RocketTutorialSeen=>data.rocketTutorialSeen;
+    internal bool TutorialRocksEnabled=>data.tutorialRocksEnabled||!data.tutorialCompleted;
+    internal int TutorialRocksSeen=>data.tutorialRocksSeen;
+    internal void MarkRocketTutorialSeen()
+    {
+        if(data.rocketTutorialSeen)return;
+        data.rocketTutorialSeen=true;Save();
+    }
+    internal void MarkTutorialRockSeen(int typeId)
+    {
+        data.tutorialRocksSeen|=1<<typeId;Save();
+    }
+    internal void MarkTutorialWorkshopFinished()
+    {
+        if(data.tutorialWorkshopFinished)return;
+        data.tutorialWorkshopFinished=true;
+        Save();
+    }
+    public void CompleteTutorial(){if(data.tutorialCompleted)return;data.tutorialCompleted=true;data.tutorialAfterFirstRun=false;data.tutorialRocksEnabled=true;data.tutorialVersion=1;Save();}
     public float LastDepth => data.lastDepth;
     public float BestDepth => data.bestDepth;
     public long LastCoins => data.lastCoins;
@@ -88,6 +125,12 @@ public sealed class RockProgression
         catch (ArgumentException) { data = new SaveData(); }
         data ??= new SaveData(); data.rocks ??= new List<Preference>(); data.balance = Math.Max(0, data.balance);
         data.artifacts ??= new List<string>();
+        if(data.passiveModulesVersion<2&&artifactCatalog!=null)
+        {
+            // The catalog defines the three free modules. Keep recorded purchases
+            // and earlier granted ownership, without unlocking extra paid modules.
+            data.passiveModulesVersion=2;
+        }
         data.upgrades ??= new List<UpgradePreference>();
         data.hiredPilots ??= new List<string>();
         data.superUpgrades ??= new List<SuperPreference>();
@@ -96,6 +139,13 @@ public sealed class RockProgression
         data.lastDepth = SafeDepth(data.lastDepth);
         data.bestDepth = Mathf.Max(data.lastDepth, SafeDepth(data.bestDepth));
         data.lastCoins = Math.Max(0, data.lastCoins);
+        // Existing players keep their normal entry flow; new and interrupted
+        // tutorials retain their completion flag in the same progression save.
+        if(data.tutorialVersion<1)
+        {
+            data.tutorialCompleted=data.hasLastRun||data.bestDepth>0||data.balance>0||data.artifacts.Count>0||data.upgrades.Count>0||data.hiredPilots.Count>0;
+            data.tutorialVersion=1;
+        }
         if(data.startingRocksVersion<1&&catalog.Find(2)?.UnlockedByDefault==true&&catalog.Find(3)?.UnlockedByDefault==true)
         {
             for(int id=2;id<=3;id++){var preference=GetOrAdd(catalog.Find(id));preference.owned=true;preference.enabled=true;}
@@ -196,14 +246,26 @@ public sealed class RockProgression
     // Existing stone purchases are the same permanent research record; no save reset.
     public bool TryResearch(int id) => TryBuy(id);
     public bool IsArtifactOwned(string id) => !string.IsNullOrEmpty(id) && (artifactCatalog?.Find(id)?.UnlockedByDefault==true || data.artifacts.Contains(id));
-    public static int SuperDepth(int id)=>id==0?5000:id==1?10000:id==2?15000:int.MaxValue;
-    public static int SuperPrice(int id)=>id==0?5000:id==1?12000:id==2?25000:int.MaxValue;
-    public bool SuperUnlocked(int id)=>id>=0&&id<3&&(data.bestDepth>=SuperDepth(id)||data.superMilestone>=id+1);
+    public static int SuperDepth(int id)=>id switch {0=>5000,1=>10000,2=>15000,ContinuousDriveId=>6000,_=>int.MaxValue};
+    public static int SuperPrice(int id)=>id switch {0=>5000,1=>12000,2=>25000,ContinuousDriveId=>6000,_=>int.MaxValue};
+    public bool SuperUnlocked(int id)
+    {
+        if(id==ContinuousDriveId)
+            return data.continuousDriveUnlocked||data.bestDepth>=SuperDepth(id)||data.superMilestone>=2;
+        return id>=0&&id<3&&(data.bestDepth>=SuperDepth(id)||data.superMilestone>=id+1);
+    }
     private SuperPreference Super(int id){foreach(var p in data.superUpgrades)if(p!=null&&p.id==id)return p;return null;}
     public bool SuperOwned(int id)=>Super(id)?.owned==true;
     public bool SuperEnabled(int id)=>Super(id)?.enabled==true&&SuperOwned(id);
     public bool RecordSuperDepth(float depth)
-    {int milestone=depth>=15000?3:depth>=10000?2:depth>=5000?1:0;if(milestone<=data.superMilestone)return false;data.superMilestone=milestone;Save();return true;}
+    {
+        int milestone=depth>=15000?3:depth>=10000?2:depth>=5000?1:0;
+        bool unlockDrive=depth>=SuperDepth(ContinuousDriveId)&&!SuperUnlocked(ContinuousDriveId);
+        if(milestone<=data.superMilestone&&!unlockDrive)return false;
+        data.superMilestone=Math.Max(data.superMilestone,milestone);
+        if(unlockDrive)data.continuousDriveUnlocked=true;
+        Save();return true;
+    }
     public bool BuySuper(int id)
     {
         if(!SuperUnlocked(id)||SuperOwned(id)||Balance<SuperPrice(id))return false;
@@ -217,7 +279,7 @@ public sealed class RockProgression
     public bool TryBuyUpgrade(PlayerUpgradeCatalog catalog,PlayerUpgradeStat stat)
     {
         var entry=catalog!=null?catalog.Find(stat):null;int level=UpgradeLevel(stat);
-        if(entry==null||entry.step<=0||float.IsNaN(entry.step)||float.IsInfinity(entry.step)||level>=entry.maxLevels)return false;
+        if(entry==null||entry.step<=0||float.IsNaN(entry.step)||float.IsInfinity(entry.step)||entry.IsAtLevelLimit(level))return false;
         long price=entry.Price(level);if(Balance<price)return false;
         UpgradePreference preference=null;foreach(var item in data.upgrades)if(item!=null&&item.id==entry.Id){preference=item;break;}
         if(preference==null){preference=new UpgradePreference{id=entry.Id};data.upgrades.Add(preference);}
@@ -267,15 +329,30 @@ public sealed class RockProgression
     }
     private static float SafeDepth(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0 : Mathf.Max(0, value);
     public bool Settle(RunRockInventory run, float depth = 0)
+        => Settle(run, depth, false);
+    internal bool Settle(RunRockInventory run, float depth, bool firstRunTutorial)
     {
         if (run == null || !run.Frozen || run.RunNumber <= data.paidRunNumber || run.RunNumber > data.runSequence) return false;
         data.balance = Balance > long.MaxValue - run.Coins ? long.MaxValue : Balance + run.Coins;
+        if(firstRunTutorial)ApplyTutorialStarterBonus();
         data.lastDepth = SafeDepth(depth);
         data.lastCoins = run.Coins;
         data.lastRunWasRecord = data.lastDepth > data.bestDepth;
         data.bestDepth = Mathf.Max(data.bestDepth, data.lastDepth);
         data.hasLastRun = true;
         data.paidRunNumber = run.RunNumber; Save(); return true;
+    }
+    internal void ResumeFirstRunTutorial()
+    {
+        if((data.hasLastRun||data.tutorialAfterFirstRun)&&ApplyTutorialStarterBonus())Save();
+    }
+    private bool ApplyTutorialStarterBonus()
+    {
+        if(data.tutorialCompleted||data.tutorialStarterBonus>0)return false;
+        data.tutorialAfterFirstRun=true;
+        data.tutorialStarterBonus=TutorialStarterCoins;
+        data.balance=Math.Min(data.balance,long.MaxValue-TutorialStarterCoins)+TutorialStarterCoins;
+        return true;
     }
     private void Save() { storage.Save(JsonUtility.ToJson(data)); Changed?.Invoke(); }
 }
@@ -331,6 +408,9 @@ public sealed class RockEconomy : MonoBehaviour
     {
         if (Inventory == null || Inventory.Frozen) return;
         player?.GetComponent<PlayerRockEffects>()?.CashOutCombo();
-        Inventory.Freeze(); Progression.Settle(Inventory, player != null ? player.MaximumDepth : 0); Settled?.Invoke();
+        Inventory.Freeze();
+        Progression.Settle(Inventory, player != null ? player.MaximumDepth : 0,
+            player!=null&&player.GetComponent<FirstRunTutorial>()!=null);
+        Settled?.Invoke();
     }
 }

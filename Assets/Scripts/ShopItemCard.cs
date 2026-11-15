@@ -33,8 +33,9 @@ public sealed class ShopItemCard : MonoBehaviour
     private void Select()=>selected?.Invoke(this);
     public void Refresh(bool isSelected,bool owned,bool included)
     {
+        itemName.text=IsRock?Rock.DisplayName:Artifact.DisplayName;
         frame.Style=isSelected?CrusherPixelPanel.PanelStyle.SelectedCard:CrusherPixelPanel.PanelStyle.Card;
-        icon.material=!IsRock&&isSelected?hologram:null;
+        icon.material=!IsRock&&isSelected&&!PassiveModuleCatalog.Contains(Artifact.ItemNumber)?hologram:null;
         status.text=owned?(IsRock?(Rock.RequiredInPool?"БАЗОВАЯ":"ИЗУЧЕНО"):"ОТКРЫТ"):
             IsRock?(!Rock.Purchasable?"СКОРО":"АНАЛИЗ: "+Rock.UnlockPrice):Artifact.UnlockPrice+" МОНЕТ";
     }

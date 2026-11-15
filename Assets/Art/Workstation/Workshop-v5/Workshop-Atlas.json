@@ -1,0 +1,33 @@
+{
+    "width": 2048,
+    "height": 2048,
+    "room": {
+        "serializedVersion": "2",
+        "x": 0.000244140625,
+        "y": 0.000244140625,
+        "width": 0.48388671875,
+        "height": 0.77392578125
+    },
+    "mechanic": {
+        "serializedVersion": "2",
+        "x": 0.48828125,
+        "y": 0.0,
+        "width": 0.375,
+        "height": 0.71240234375
+    },
+    "questionFace": {
+        "serializedVersion": "2",
+        "x": 0.000244140625,
+        "y": 0.778564453125,
+        "width": 0.15576171875,
+        "height": 0.11669921875
+    },
+    "roomSize": {
+        "x": 992.0,
+        "y": 1586.0
+    },
+    "mechanicSize": {
+        "x": 768.0,
+        "y": 1459.0
+    }
+}

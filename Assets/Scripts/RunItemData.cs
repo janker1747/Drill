@@ -28,7 +28,22 @@ public sealed class RunItemSlot
 // Allocated once per run. ScriptableObject assets never hold mutable run state.
 public sealed class RunItemInventory
 {
-    public const int Capacity=6;
+    public const int Capacity=10;
+    public const int MaximumPerGroup=5;
+    public int BonusCapacity {get;private set;}=3;
+    public int AttachmentCapacity {get;private set;}=3;
+    public int AvailableCapacity=>BonusCapacity+AttachmentCapacity;
+    public int GroupCount(bool attachment)
+    {
+        int count=0;
+        for(int i=0;i<Count;i++)if(PassiveModuleCatalog.Contains(slots[i].Number)==attachment)count++;
+        return count;
+    }
+    public void SetCapacities(int bonuses,int attachments)
+    {
+        BonusCapacity=Mathf.Clamp(bonuses,3,MaximumPerGroup);
+        AttachmentCapacity=Mathf.Clamp(attachments,3,MaximumPerGroup);
+    }
     private readonly RunItemSlot[] slots=new RunItemSlot[Capacity];
     public int Count {get;private set;}
     public RunItemInventory(){for(int i=0;i<Capacity;i++)slots[i]=new RunItemSlot();}
@@ -36,9 +51,12 @@ public sealed class RunItemInventory
     public RunItemSlot Find(int number){for(int i=0;i<Count;i++)if(slots[i].Number==number)return slots[i];return null;}
     public bool CanTake(ArtifactDefinition item)
     {
-        if(item==null||item.ItemNumber<1||item.ItemNumber>40||item.MaxRank==0)return false;
+        if(item==null||item.ItemNumber<1||item.ItemNumber>41||item.MaxRank==0)return false;
         var existing=Find(item.ItemNumber);
-        return Count<Capacity?existing==null:existing!=null&&existing.Rank<item.MaxRank;
+        if(existing!=null&&item.Stackable)return existing.Rank<item.MaxRank;
+        bool attachment=PassiveModuleCatalog.Contains(item.ItemNumber);
+        bool full=GroupCount(attachment)>=(attachment?AttachmentCapacity:BonusCapacity);
+        return existing!=null ? full&&existing.Rank<item.MaxRank : !full&&Count<Capacity;
     }
     public bool TryTake(ArtifactDefinition item)
     {
@@ -54,6 +72,7 @@ public sealed class RunItemInventory
 public struct RunItemModifiers
 {
     public int Damage,Moves,Health,AreaDamage;
+    public float MoveCapacityPercent,CoinBonusPercent;
     public float Critical,Speed,Recovery,Experience,RockDuration,OreWeight;
     public static RunItemModifiers Default => new RunItemModifiers{Speed=1,Recovery=1,Experience=1,RockDuration=1,OreWeight=1};
 }

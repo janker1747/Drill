@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 /// <summary>Bounded 2D audio voices, with distance/rock attenuation for world events.</summary>
 [DisallowMultipleComponent]
@@ -9,6 +11,11 @@ public sealed class GameAudio : MonoBehaviour
     [SerializeField] private AudioClip[] footsteps,digging,impacts,explosions,clicks,machines,boosts;
     [SerializeField] private AudioClip warning,lowHealth,damage,death,level,power,shield,ambient;
     [SerializeField] private AudioClip runMusic,menuMusic,itemChoiceMusic;
+    [SerializeField] private string runMusicAddress;
+    private AsyncOperationHandle<AudioClip> runMusicHandle;
+    private bool runMusicRequested;
+    private int runMusicRequestFrame=-1;
+    private float nextMusicRetry;
     [SerializeField,Range(0,1)] private float effectsVolume=.36f;
     [SerializeField,Range(0,1)] private float ambienceVolume=.055f;
     [SerializeField,Range(0,1)] private float musicVolume=.045f;
@@ -73,6 +80,7 @@ public sealed class GameAudio : MonoBehaviour
     }
     private void OnDestroy()
     {
+        if(runMusicHandle.IsValid()){runMusicHandle.Completed-=OnRunMusicLoaded;Addressables.Release(runMusicHandle);}
         if(player!=null){player.Damaged-=OnDamage;player.Died-=OnDeath;player.LevelChanged-=OnLevel;}
         if(movement!=null)movement.StepStarted-=OnStep;
         if(grid!=null){grid.RockDestroyed-=OnRock;grid.BoostRockBroken-=OnBoostRock;}
@@ -143,6 +151,12 @@ public sealed class GameAudio : MonoBehaviour
     private void OnDeath()=>Play(death,.48f,5,0,false);
     private void OnShieldHit()=>Play(shield,.47f,4,0,false);
     private void OnLevel(int value)=>Play(level,.35f,3,0,false);
+    public void PlayTutorialSuccess()=>Play(level,.3f,3,0,false);
+    public void PlayTutorialCue()
+    {
+        if(Time.unscaledTime-lastClick<.5f)return;
+        lastClick=Time.unscaledTime;Play(Pick(clicks,ref prevClick),.16f,1);
+    }
     private void OnRocket(Vector3 position)=>PlayWorld(Pick(explosions,ref prevExplosion),position,.60f,4);
     private void OnPressureWarning()=>Play(warning,.32f,4,0,false);
     private void OnRockEffect(RockEffectKind kind)
@@ -165,6 +179,16 @@ public sealed class GameAudio : MonoBehaviour
     private void Update()
     {
         bool playing=player!=null&&player.IsPlaying&&!player.IsDead;
+        if(playing&&runMusic==null&&!string.IsNullOrEmpty(runMusicAddress)&&!runMusicRequested&&Time.unscaledTime>=nextMusicRetry)
+        {
+            if(runMusicRequestFrame<0)runMusicRequestFrame=Time.frameCount+2;
+            if(Time.frameCount>=runMusicRequestFrame)
+            {
+                runMusicRequested=true;
+                runMusicHandle=Addressables.LoadAssetAsync<AudioClip>(runMusicAddress);
+                runMusicHandle.Completed+=OnRunMusicLoaded;
+            }
+        }
         bool choosing=itemDraft!=null&&itemDraft.IsOpen&&player!=null&&!player.IsDead;
         bool choiceAudible=choosing&&(pauseController==null||(pauseController.Reasons&RunPauseReason.Focus)==0);
         bool boostActive=playing&&hub!=null&&hub.IsReactiveBoosting;
@@ -217,5 +241,18 @@ public sealed class GameAudio : MonoBehaviour
             if(choiceAudible&&!itemChoiceMusicSource.isPlaying)itemChoiceMusicSource.Play();
             if(!choiceAudible&&itemChoiceMusicSource.volume<=0&&itemChoiceMusicSource.isPlaying)itemChoiceMusicSource.Stop();
         }
+    }
+
+    private void OnRunMusicLoaded(AsyncOperationHandle<AudioClip> handle)
+    {
+        if(handle.Status==AsyncOperationStatus.Succeeded && handle.Result!=null)
+        {
+            runMusic=handle.Result;
+            if(musicSource!=null)musicSource.clip=runMusic;
+            return;
+        }
+        Debug.LogWarning("Run music could not be loaded; retrying later.");
+        if(handle.IsValid())Addressables.Release(handle);
+        runMusicRequested=false;runMusicRequestFrame=-1;nextMusicRetry=Time.unscaledTime+10f;
     }
 }

@@ -91,7 +91,7 @@ public static class GameplayBalanceVerification
             double choice=rng.NextDouble()*sum;RockTypeDefinition rock=options[options.Count-1];
             foreach(var r in options){choice-=r.SpawnWeight;if(choice<=0){rock=r;break;}}
             bool panel=rock.Kind==RockTypeDefinition.BlockKind.DashPanel;
-            int hits=panel?1:rock.HitsToBreak>0?(damage>=2&&rock.TypeId==9?1:rock.HitsToBreak):Mathf.CeilToInt((float)rock.MaxHealth/damage);
+            int hits=panel?1:rock.HitsToBreak>0?rock.HitsToBreak:Mathf.CeilToInt((float)rock.MaxHealth/damage);
             for(int h=0;h<hits;h++)
             {
                 if(moves==0)

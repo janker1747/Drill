@@ -1,0 +1,27 @@
+PASS forkPrefab references an editable prefab
+PASS cargoPrefab references an editable prefab
+PASS unstablePrefab references an editable prefab
+PASS mechanismPrefab references an editable prefab
+PASS Fork instantiates both authored reward labels
+PASS Tutorial fork hides the collected reward and completes after one choice
+PASS Normal fork remains until both rewards are collected
+PASS Normal fork completes after both choices
+PASS Cargo blocks its center until locks are broken
+PASS Cargo hides the correct lock and updates its authored counter
+PASS Cargo finishes after all three locks
+PASS Deposit uses the prefab countdown and crack frames
+PASS Deposit detonates at the end of its countdown
+PASS Drilling the deposit completes it immediately
+PASS Relay timer waits for the first hit
+PASS Relay timer updates the authored label after the first hit
+PASS Relay hides its completed objective group
+PASS All three relays complete the challenge
+PASS Relay timeout removes the prefab instance
+PASS Prefab edits to positions, colors and typography survive runtime creation
+PASS Cancelling a lesson releases the prefab view
+PASS Battery uses the new 32x48 pixel sprite with Point filtering
+PASS Pickup renderer uses the new battery and a valid material
+PASS Battery activation and paused duration are preserved
+PASS Battery expires after its configured duration
+PASS Verification preserves the real player profile
+RESULT: 26 passed, 0 failed

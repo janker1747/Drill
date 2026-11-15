@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Controls the authored Canvas panels; no UI is generated at runtime.</summary>
+/// <summary>Controls the super upgrade cards and the reactive launch overlay.</summary>
 public sealed class SuperUpgradeMenu : MonoBehaviour
 {
     [SerializeField] private Button openButton,closeButton,launchTap,launchButton;
@@ -23,8 +23,10 @@ public sealed class SuperUpgradeMenu : MonoBehaviour
     private bool initialized;
     private PlayerSystem launchPlayer;
     private RunPauseController pauseController;
-    private static readonly string[] Titles={"РЕАКТИВНЫЙ СТАРТ","ДВОЙНОЙ ШАГ","ЛЕДЯНОЙ СЛЕД"};
-    private static readonly string[] Descriptions={"Поймай момент и начни забег на глубине 500–2000 м.","Один свайп запускает два шага. Каждый расходует ход.","Каждый десятый шаг оставляет мину, замораживающую Каток на 3 с."};
+    private static readonly string[] Titles={"РЕАКТИВНЫЙ СТАРТ","РИКОШЕТ БУРА","ЛЕДЯНОЙ СЛЕД","НЕПРЕРЫВНЫЙ ХОД"};
+    private static readonly string[] Descriptions={"Поймай момент и начни забег на глубине 500–2000 м.","Остаток урона пробивает камни по прямой. До трёх камней за удар.","Каждый десятый шаг оставляет мину, замораживающую Каток на 3 с.",
+        "Зажми стрелку или WASD. На телефоне удерживай стрелку или палец после свайпа."};
+    private TMP_Text driveTitle;
     public void Initialize(MetaProgressionMenu owner,PlayerSystem player,RockEconomy bank)
     {
         menu=owner;economy=bank;launchPlayer=player;pauseController=player!=null?player.GetComponent<RunPauseController>():null;if(initialized)return;initialized=true;
@@ -32,9 +34,45 @@ public sealed class SuperUpgradeMenu : MonoBehaviour
         if(closeButton!=null)closeButton.onClick.AddListener(Close);
         if(launchTap!=null)launchTap.onClick.AddListener(FinishLaunch);
         if(launchButton!=null)launchButton.onClick.AddListener(FinishLaunch);
+        AddDriveCard();
         for(int i=0;i<buttons.Length;i++){int index=i;if(buttons[i]!=null)buttons[i].onClick.AddListener(()=>Click(index));}
         if(panel!=null)panel.SetActive(false);if(launchPanel!=null)launchPanel.SetActive(false);if(flash!=null)flash.SetActive(false);
     }
+    private void AddDriveCard()
+    {
+        int id=RockProgression.ContinuousDriveId;
+        if(buttons.Length!=id||buttons[id-1]==null)return;
+        var template=(RectTransform)buttons[id-1].transform.parent;
+        var card=Instantiate(template,template.parent);
+        card.name="Continuous drive upgrade";
+        Array.Resize(ref buttons,id+1);
+        Array.Resize(ref buttonText,id+1);
+        Array.Resize(ref detail,id+1);
+        Array.Resize(ref statusText,id+1);
+        buttons[id]=card.Find("Action").GetComponent<Button>();
+        buttonText[id]=buttons[id].GetComponentInChildren<TMP_Text>(true);
+        detail[id]=card.Find("Description").GetComponent<TMP_Text>();
+        statusText[id]=card.Find("Status").GetComponent<TMP_Text>();
+        driveTitle=card.Find("Name").GetComponent<TMP_Text>();
+        var icon=card.Find("Module icon").GetComponent<Image>();
+        icon.enabled=false;
+        var chevron=new GameObject("Hold direction icon",typeof(RectTransform),typeof(MobileArrowGraphic));
+        var chevronRect=(RectTransform)chevron.transform;
+        chevronRect.SetParent(icon.transform,false);
+        chevronRect.anchorMin=Vector2.zero;chevronRect.anchorMax=Vector2.one;
+        chevronRect.offsetMin=chevronRect.offsetMax=Vector2.zero;
+        var graphic=chevron.GetComponent<MobileArrowGraphic>();graphic.Pressed=true;graphic.raycastTarget=false;
+        int[] displayOrder={0,id,1,2};
+        for(int row=0;row<displayOrder.Length;row++)
+        {
+            var rect=(RectTransform)buttons[displayOrder[row]].transform.parent;
+            float top=.85f-row*.198f;
+            rect.anchorMin=new Vector2(rect.anchorMin.x,top-.181f);
+            rect.anchorMax=new Vector2(rect.anchorMax.x,top);
+        }
+    }
+    private static string UpgradeTitle(int id)=>id==RockProgression.ContinuousDriveId
+        ? DrillLanguage.Choose(Titles[id],"CONTINUOUS DRIVE"):Titles[id];
     private void Open()
     {
         if(menu==null||!menu.IsOpen||menu.IsTransitioning||panel==null)return;
@@ -46,16 +84,19 @@ public sealed class SuperUpgradeMenu : MonoBehaviour
         var profile=economy?.Progression;if(profile==null)return;
         if(profile.SuperOwned(id))profile.EnableSuper(id,!profile.SuperEnabled(id));
         else if(profile.BuySuper(id))
-        {flashClock=2f;if(flash!=null){flash.SetActive(true);flash.transform.SetAsLastSibling();}if(flashText!=null)flashText.text=Titles[id]+"\nУСТАНОВЛЕНО";}
+        {flashClock=2f;if(flash!=null){flash.SetActive(true);flash.transform.SetAsLastSibling();}if(flashText!=null)flashText.text=UpgradeTitle(id)+"\nУСТАНОВЛЕНО";}
         Refresh();
     }
     private void Refresh()
     {
         var profile=economy?.Progression;if(profile==null)return;
-        for(int i=0;i<3;i++)
+        if(driveTitle!=null)driveTitle.text=UpgradeTitle(RockProgression.ContinuousDriveId);
+        for(int i=0;i<buttons.Length;i++)
         {
             bool unlocked=profile.SuperUnlocked(i),owned=profile.SuperOwned(i),enabled=profile.SuperEnabled(i);
-            if(detail[i]!=null)detail[i].text=Descriptions[i];
+            if(detail[i]!=null)detail[i].text=i==RockProgression.ContinuousDriveId
+                ? DrillLanguage.Choose(Descriptions[i],"Hold an arrow or WASD. On phones, hold an on-screen arrow or keep your finger down after swiping.")
+                : Descriptions[i];
             if(statusText[i]!=null)statusText[i].text=!unlocked?"ОТКРОЕТСЯ НА "+RockProgression.SuperDepth(i)+" М":!owned?"ДОСТУПНО К ПОКУПКЕ":enabled?"УСТАНОВЛЕНО И ВКЛЮЧЕНО":"УСТАНОВЛЕНО - ВЫКЛЮЧЕНО";
             if(buttonText[i]!=null)buttonText[i].text=!unlocked?"ЗАБЛОКИРОВАНО":!owned?"УСТАНОВИТЬ  "+RockProgression.SuperPrice(i):enabled?"ВЫКЛЮЧИТЬ":"ВКЛЮЧИТЬ";
             if(buttons[i]!=null)buttons[i].interactable=unlocked&&(owned||profile.Balance>=RockProgression.SuperPrice(i));
