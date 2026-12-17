@@ -10,7 +10,7 @@ RockGridSpawner считает фактически разрушенные бл�
 
 RESTART загружает DrillGame заново: здоровье и ходы восстановлены, уровень равен 1, глубина и блоки равны 0, экран смерти скрыт. В сцене добавлен EventSystem для кликов и клавиатурной навигации.
 
-UI находится в Player UI → Run HUD и Player UI → Game Over. Картинки сердец: Assets/UI/HeartFull.png и HeartEmpty.png. Все связи доступны в компоненте UI Player. Tools → Drill → Configure Run UI повторно настраивает эти элементы и сохраняет сцену.
+UI находится в Player UI → Run HUD и Player UI → Game Over. Картинки сердец: Assets/Art/UI/Hud/HeartFull.png и HeartEmpty.png. Все связи доступны в компоненте UI Player. Tools → Drill → Configure Run UI повторно настраивает эти элементы и сохраняет сцену.
 
 Проверка: Tests/RunUI/Verify.ps1 запускает отдельную копию проекта в Temp/RunUIVerification. 04.10.2026 пройдены 26/26 проверок Play Mode, включая перезагрузку через обработчик настоящей кнопки Restart.
 

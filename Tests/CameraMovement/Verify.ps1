@@ -4,7 +4,8 @@ $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $verificationRoot = Join-Path $projectRoot 'Temp/CameraMovementVerification'
 New-Item -ItemType Directory -Force "$verificationRoot/Assets/Editor", "$verificationRoot/Packages", "$verificationRoot/ProjectSettings" | Out-Null
 foreach ($script in @('CameraFollow', 'PlayerMovement', 'PlayerSystem', 'RockGridSpawner', 'RockTypeDefinition', 'RecentDugCells', 'IRockPoolLifecycle', 'ChazerController')) {
-    Copy-Item -LiteralPath "$projectRoot/Assets/Scripts/$script.cs" -Destination "$verificationRoot/Assets/$script.cs"
+    $source = Get-ChildItem -LiteralPath "$projectRoot/Assets/Scripts" -Filter "$script.cs" -File -Recurse
+    Copy-Item -LiteralPath $source.FullName -Destination "$verificationRoot/Assets/$script.cs"
 }
 Copy-Item -LiteralPath "$PSScriptRoot/CameraMovementVerification.cs" -Destination "$verificationRoot/Assets/CameraMovementVerification.cs"
 Copy-Item -LiteralPath "$PSScriptRoot/CameraMovementVerificationEditor.cs" -Destination "$verificationRoot/Assets/Editor/CameraMovementVerificationEditor.cs"

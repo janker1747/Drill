@@ -30,10 +30,10 @@ for asset in list((clone/folder).glob('Future Rock *.asset'))+[clone/folder/'Roc
         dest=root/source.relative_to(clone)
         if dest.exists() and dest.read_bytes()!=source.read_bytes():raise RuntimeError('New asset path already has different data: '+str(dest))
         shutil.copyfile(source,dest)
-for source in (clone/'Assets/UI/Economy').rglob('*'):
+for source in (clone/'Assets/Art/UI/Economy').rglob('*'):
     if source.is_file():
         dest=root/source.relative_to(clone);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
-for rel in ['Assets/UI/Economy.meta','Assets/Art/Economy/Coin.png.meta']:
+for rel in ['Assets/Art/UI/Economy.meta','Assets/Art/Economy/Coin.png.meta']:
     if (clone/rel).exists():shutil.copyfile(clone/rel,root/rel)
 # Scene is copied last, after every referenced asset exists.
 shutil.copyfile(clone/'Assets/Scenes/DrillGame.unity',scene)

@@ -2,7 +2,7 @@
 
 Актуализация: обрезанное изображение заменено полным силуэтом. Текущие параметры и промпт находятся в [HubCarrier-complete-prompt.md](HubCarrier-complete-prompt.md). Описание ниже сохранено как история первой версии.
 
-Режим: встроенный imagegen, редактирование с двумя референсами, прозрачный фон. Первый референс — прежний корпус `Assets/Art/Hub/HubCarrier-v1.png`, второй — `Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png` как образец палитры и плотности деталей.
+Режим: встроенный imagegen, редактирование с двумя референсами, прозрачный фон. Первый референс — прежний корпус `Assets/Art/Hub/HubCarrier-v1.png`, второй — `Assets/Art/DigAssets/Sprites/DigAssets_Sheet-export.png` как образец палитры и плотности деталей.
 
 Генерация: `exec-606b5001-be0e-4399-9e57-989c856a9e90.png`. Игровой исходник: `Assets/Art/Hub/HubCarrier-Pixel-v2.png`. Старый исходник сохранён. В основной сцене заменена только ссылка Sprite у `Hub World/Carrier shell`; ручные смещение и масштаб корпуса сохранены. Проём и наружный фон содержат настоящую прозрачность.
 

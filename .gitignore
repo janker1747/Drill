@@ -112,3 +112,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local client configuration for the CrazyGames leaderboard
+/Assets/Resources/CrazyGamesLeaderboardKey.txt
+/Assets/Resources/CrazyGamesLeaderboardKey.txt.meta

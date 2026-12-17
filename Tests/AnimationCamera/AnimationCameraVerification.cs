@@ -31,7 +31,7 @@ public sealed class AnimationCameraVerification : MonoBehaviour
         var child = new GameObject(name, typeof(SpriteRenderer));
         child.transform.SetParent(root.transform, false);
         var animator = child.AddComponent<Animator>();
-        animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Prefabs/Animation/" + controller);
+        animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Art/Terrain/Animation/" + controller);
         return animator;
     }
 
@@ -67,12 +67,12 @@ public sealed class AnimationCameraVerification : MonoBehaviour
     private IEnumerator Run()
     {
         yield return null;
-        var sheet = AssetDatabase.LoadAllAssetsAtPath("Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png").OfType<Sprite>().ToArray();
+        var sheet = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/DigAssets/Sprites/DigAssets_Sheet-export.png").OfType<Sprite>().ToArray();
         Check(sheet.Length > 300, "Original sheet sprites import with their preserved IDs");
         string[] clips = { "WheelAnimation/RightWheelRide", "WheelAnimation/LeftWheelRide", "DrillAnimation/Drilling" };
         foreach (string path in clips)
         {
-            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Prefabs/Animation/" + path + ".anim");
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Art/Terrain/Animation/" + path + ".anim");
             var binding = AnimationUtility.GetObjectReferenceCurveBindings(clip).Single();
             var keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
             int expected = path.Contains("Drilling") ? 6 : 4;

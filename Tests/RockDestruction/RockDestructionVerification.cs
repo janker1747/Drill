@@ -112,7 +112,7 @@ public sealed class RockDestructionVerification : MonoBehaviour
         var material = new Material(shader); owned.Add(material);
         var sources = new[] { "Default Rock Type", "XP Rock Type", "Red Rock Type" }
             .Select(name => AssetDatabase.LoadAssetAtPath<RockTypeDefinition>("Assets/Prefabs/DrillGame/" + name + ".asset")).ToArray();
-        var sheet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png");
+        var sheet = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/DigAssets/Sprites/DigAssets_Sheet-export.png");
         foreach (RockTypeDefinition source in sources)
         {
             Check(source != null && source.DestructionFragments.Length == 3 && source.DestructionFragments.All(sprite => sprite != null && sprite.texture == sheet),

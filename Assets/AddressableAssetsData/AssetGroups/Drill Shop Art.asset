@@ -15,28 +15,8 @@ MonoBehaviour:
   m_GroupName: Drill Shop Art
   m_GUID: e65a11f3d18f88641b57163cef80cb2c
   m_SerializeEntries:
-  - m_GUID: 15516d3077d460f46b9135febe427b12
-    m_Address: 15516d3077d460f46b9135febe427b12
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4caef4c9c747a73479b977cb4dc51927
-    m_Address: 4caef4c9c747a73479b977cb4dc51927
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7628d13cb54c20a478c276a12e1cbe57
-    m_Address: 7628d13cb54c20a478c276a12e1cbe57
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cc579d56d7596154c830ad4aace3b7ad
-    m_Address: cc579d56d7596154c830ad4aace3b7ad
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e20954d8a9590a44fa774b1e2e046937
-    m_Address: e20954d8a9590a44fa774b1e2e046937
+  - m_GUID: 5ab10156088500c478c560db4e1573c4
+    m_Address: 5ab10156088500c478c560db4e1573c4
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

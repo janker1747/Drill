@@ -20,8 +20,6 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 8dd0fc91d64b2df4e83cccb1234d8418, type: 3}
     step: 1
     maxLevels: 10
-    firstPrice: 25
-    priceIncrease: 15
   - stat: 4
     title: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435"
     description: "\u041C\u0435\u043D\u044C\u0448\u0435 \u0441\u0435\u043A\u0443\u043D\u0434
@@ -29,8 +27,6 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: e0048664d008b0b4f9acf841825c9a40, type: 3}
     step: 0.025
     maxLevels: 6
-    firstPrice: 35
-    priceIncrease: 20
   - stat: 1
     title: "\u0423\u0440\u043E\u043D \u0431\u0443\u0440\u0430"
     description: "\u0423\u0440\u043E\u043D \u043E\u0434\u043D\u043E\u0433\u043E \u0443\u0434\u0430\u0440\u0430
@@ -38,8 +34,6 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 4c4294e8b82c3e4419d55d4df0cc5edc, type: 3}
     step: 1
     maxLevels: 4
-    firstPrice: 80
-    priceIncrease: 60
   - stat: 2
     title: "\u041F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u0430"
     description: "\u0411\u043E\u043B\u044C\u0448\u0435 \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u044F
@@ -47,8 +41,6 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: c179ca682f02231499458b11d126b3b6, type: 3}
     step: 1
     maxLevels: 1
-    firstPrice: 150
-    priceIncrease: 0
   - stat: 3
     title: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u044F"
     description: "\u0411\u044B\u0441\u0442\u0440\u0435\u0435 \u043F\u0435\u0440\u0435\u0435\u0437\u0434
@@ -56,21 +48,15 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 0ac60d792ab7676418c05e33cc51c2c9, type: 3}
     step: 1
     maxLevels: 10
-    firstPrice: 30
-    priceIncrease: 20
   - stat: 5
     title: "Слоты бонусов"
     description: "Ещё один обычный бонус в забеге. До пяти слотов."
     icon: {fileID: 21300000, guid: 8dd0fc91d64b2df4e83cccb1234d8418, type: 3}
     step: 1
     maxLevels: 2
-    firstPrice: 150
-    priceIncrease: 150
   - stat: 6
     title: "Крепления обвесов"
     description: "Ещё один обвес на машине. До пяти креплений."
     icon: {fileID: 21300000, guid: 0ac60d792ab7676418c05e33cc51c2c9, type: 3}
     step: 1
     maxLevels: 2
-    firstPrice: 150
-    priceIncrease: 150

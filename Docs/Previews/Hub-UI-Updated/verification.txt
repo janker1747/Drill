@@ -1,0 +1,5 @@
+Unity Play Mode
+1080x1920: pilot bounds above wallet. The contact badge opens the pilot selector and focuses its close button. The launch button underneath is no longer interactable until the selector closes. Escape returns focus to the contact badge.
+2778x1284 Device Simulator: preparation and launch on the left, last-run panel on the right. Raycast at the launch button center reaches Begin descent.
+Shop: tabs both disable the correct arrow at their first and last item. At 677 coins, research for 1100 shows a shortfall of 423.
+Super upgrades: an upgrade priced at 5000 shows a shortfall of 4323.

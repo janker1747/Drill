@@ -1,19 +1,58 @@
-PASS Fixture places a real visible beacon mine
-PASS Idle beacon mines do not highlight their area
-PASS Beacon uses its dedicated purple radio sprite
-PASS Preparing and flying rockets do not expose the beacon cross
-PASS Beacon targeting retains only the small rocket reticle
-PASS Rocket impact flashes exactly the five cross cells
-PASS A player outside the cross receives no mark or signal
-PASS The rocket destroys the rock beneath the detonated mine
-PASS Impact highlighting fades away
-PASS The next impact uses a separate intact beacon host
-PASS A player inside the cross receives the existing mark effect
-PASS An applied beacon mark emits a purple signal
-PASS Signal packets travel toward the ram with a short trail
-PASS A paused simulation freezes the travelling signal
-PASS Signal and cross have bounded lifetimes
-PASS Ending a run clears beacon visuals
+PASS Turrets are absent immediately before 1000m
+PASS Starting another run clears the previous turret order
+PASS Different run seeds change the unlock order and placement while preserving all six milestones
+PASS Only the first randomly selected turret type spawns at 1000m
+PASS Restreaming the same rocks keeps their layout within a run
+PASS A vehicle outside the scan row is safe
+PASS A player on the scanned row marks and briefly accelerates the pursuer
+PASS Beacon renders seven scanned cells, the reader, the beam and two animated wave fronts
+PASS Destroying the beacon briefly stalls the Roller
+PASS A destroyed turret releases its host cell
+PASS The streaming pass spawns Rifle
+PASS The Rifle idle pose renders
+PASS Rifle tracks first and holds its laser during the final second
+PASS Locked rifle corners mark the full firing lane through terrain
+PASS Rifle marks the entire clear firing lane
+PASS Turning the rifle replaces the old markers with the diagonal firing lane
+PASS Drilling a rifle turret grants an automatic round
+PASS The stored round removes an adjacent turret attachment and preserves its rock
+PASS A reinforced rock does not block rifle acquisition
+PASS The warning extends through both rocks to the drill
+PASS A rifle shot crosses ordinary and reinforced rock without damaging either rock or removing armor
+PASS The streaming pass spawns Slime
+PASS The Slime idle pose renders
+PASS Open corner markers cover the center and five cells on each diagonal
+PASS Visible resin flies toward the fifth cell before the slow can apply there
+PASS A splash landing on the fifth cell applies the slow
+PASS Resin cannot hit a sixth diagonal cell even on a long frame
+PASS The gap between diagonal streams is safe
+PASS The diagonal volley slows the vehicle
+PASS Breaking the slime turret clears slime and grants three seconds of immunity
+PASS The streaming pass spawns Compressor
+PASS The Compressor idle pose renders
+PASS Compressor marks the open cells in front of its nozzle
+PASS The compressor starts a real movement step
+PASS The compressor pushes one free cell without paying a move
+PASS The streaming pass spawns Arc-Coil
+PASS The Arc-Coil idle pose renders
+PASS Splitter marks only the two cells between the jaws
+PASS The arc hits once while the drill is between separated coils
+PASS The streaming pass spawns Barricade
+PASS The Barricade idle pose renders
+PASS The brace launcher targets actual rocks
+PASS The launcher found two neighboring solid rocks
+PASS The warning marks both rocks before adding armor
+PASS Both rocks receive one extra point of health
+PASS The grilles render over the reinforced rocks
+PASS Drill damage spends the bonus health and leaves the grille until the rock breaks
+PASS Both grilles survive the turret's attack cycle
+PASS Streaming the turret out hides the grille and preserves its extra health
+PASS Returning to the rocks restores both grilles, including the damaged one
+PASS Destroying a rock removes its grille
+PASS Destroying the source turret removes its remaining grille and the unused bonus without breaking the rock
+PASS Mines are absent before 5000m
+PASS Area and pursuit speed mines unlock at 5000m
+PASS Fire mines unlock at 6000m
 PASS Desktop keyboard launch enters the normal starter flow
 PASS Space cannot launch a second departure
 PASS Space cannot launch while a menu pauses the game
@@ -22,4 +61,4 @@ PASS Space does not launch through an open shop
 PASS Typing in an input field does not launch the run
 PASS Space does not restart an active run
 PASS Verification leaves the real player profile unchanged
-RESULT: 24 passed, 0 failed
+RESULT: 63 passed, 0 failed

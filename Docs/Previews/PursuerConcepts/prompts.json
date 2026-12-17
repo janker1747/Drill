@@ -1,7 +1,7 @@
 {
   "generator": "image_gen.imagegen (built-in)",
   "intent": "preview-only concept generation, no Unity assets or scene changes",
-  "reference": "C:/Users/kin4e/Desktop/Rep/Drill/Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png",
+  "reference": "C:/Users/kin4e/Desktop/Rep/Drill/Assets/Art/DigAssets/Sprites/DigAssets_Sheet-export.png",
   "concepts": [
     {
       "name": "01-Zhernov",

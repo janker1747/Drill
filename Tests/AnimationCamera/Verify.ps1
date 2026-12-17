@@ -7,11 +7,11 @@ $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $verificationRoot = Join-Path $projectRoot 'Temp/AnimationCameraVerification'
 $cacheRoot = Join-Path $projectRoot 'Library/PackageCache'
 New-Item -ItemType Directory -Force "$verificationRoot/Assets/Editor", "$verificationRoot/Packages", "$verificationRoot/ProjectSettings" | Out-Null
-foreach ($part in @('Scripts', 'Prefabs/Animation', 'Plugins/Demigiant')) {
+foreach ($part in @('Scripts', 'Art/Player/Animation', 'Plugins/Demigiant')) {
     & robocopy (Join-Path $projectRoot "Assets/$part") (Join-Path $verificationRoot "Assets/$part") /E /COPY:DAT /DCOPY:DAT /R:0 /W:0 /NFL /NDL /NJH /NJS /NP
     if ($LASTEXITCODE -ge 8) { throw "Copy failed: $part" }
 }
-$sheet = 'Assets/Scenes/DigAssets_VerySmallSquares/DigAssets/DigAssets_Sheet-export.png'
+$sheet = 'Assets/Art/DigAssets/Sprites/DigAssets_Sheet-export.png'
 $sheetDirectory = Split-Path (Join-Path $verificationRoot $sheet)
 New-Item -ItemType Directory -Force $sheetDirectory | Out-Null
 Copy-Item -LiteralPath (Join-Path $projectRoot $sheet) -Destination (Join-Path $verificationRoot $sheet)

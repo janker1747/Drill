@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-ANIMATIONS = ROOT / "Assets/Prefabs/Animation"
+ANIMATIONS = ROOT / "Assets/Art/Terrain/Animation"
 SHEET_GUID = "6f0250f70866d1348a7850d52a3859f9"
 template = (ANIMATIONS / "WheelAnimation/RightWheelRide.anim").read_text()
 

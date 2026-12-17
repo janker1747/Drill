@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "targets": [
+    "Assets/Scripts/Hub",
+    "Assets/Scripts/Tutorial",
+    "Assets/Scripts/UI/Hud"
+  ],
+  "items": []
+}

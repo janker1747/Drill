@@ -1,0 +1,17 @@
+2778x1284 safe (x:141.00, y:63.00, width:2496.00, height:1221.00)
+hub open: pilot=False journal=False scan=False shop=False workshop=False
+Pilot contact image hit Pilot contact image
+pilot open: pilot=True journal=False scan=False shop=False workshop=False
+Open field journal hit Open field journal
+journal open: pilot=False journal=True scan=False shop=False workshop=False
+Rock slot 4 hit Rock slot 4
+scan open: pilot=False journal=False scan=True shop=False workshop=False
+Shop hit Shop
+rocks open: pilot=False journal=False scan=False shop=True workshop=False
+artifacts open: pilot=False journal=False scan=False shop=True workshop=False
+Workshop hit Workshop
+workshop open: pilot=False journal=False scan=False shop=False workshop=True
+Super upgrades button hit Super upgrades button
+super open: pilot=False journal=False scan=False shop=False workshop=True
+Open pause settings hit Open pause settings
+settings open: pilot=False journal=False scan=False shop=False workshop=False

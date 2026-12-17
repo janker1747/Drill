@@ -96,31 +96,45 @@ const server = http.createServer((req, res) => {
       console.log('Settings screenshots captured before and after reload');
       return;
     }
+    // A new profile departs directly. The first item choice happens underground.
+    await page.waitForTimeout(1400);
     await click(game.x+game.width*.5,game.y+game.height*.94);
-    // The first descent opens the item draft before the carrier departs.
-    await page.waitForTimeout(1800);
-    await click(game.x+game.width*.5,game.y+game.height*.26);
     if(process.env.DRILL_TEST_OFFLINE){
       await page.waitForTimeout(8000);
       await page.screenshot({path:'Temp/CrazyGamesCurrent-offline.png'});
-      console.log('SDK script blocked: game continued after the initial item selection');
+      console.log('SDK script blocked: captured the first descent');
       return;
     }
     try {await page.waitForFunction(()=>window.__events.includes('start'),null,{timeout:30000});}
     catch(e){await page.screenshot({path:'Temp/CrazyGamesCurrent-after-click.png'});console.log('Unity logs:',logs.slice(-20).join('\n'));throw e;}
     if(process.env.DRILL_TEST_NETWORK){const start=await page.evaluate(()=>window.__startAt);const initial=served.filter(x=>x.started<=start);console.log('LOCAL BEFORE GAMEPLAY: '+JSON.stringify({bytes:initial.reduce((n,x)=>n+x.bytes,0),files:initial}));}
-    await click(game.x+game.width*.09,game.y+game.height*.125);
+    await page.waitForTimeout(4000);
+    await click(game.x+game.width*.925,game.y+game.height*.95);
     await page.waitForFunction(()=>window.__events.includes('stop'),null,{timeout:10000});
-    await page.keyboard.press('Escape');
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Escape',{delay:150});
     await page.waitForFunction(()=>window.__events.filter(x=>x==='start').length>=2,null,{timeout:10000});
     console.log('PASS SDK events: '+(await page.evaluate(()=>window.__events.join(' -> '))));
     if(process.env.DRILL_TEST_SAVE) {
       await page.waitForTimeout(8000);
       if(process.env.DRILL_TEST_NETWORK){const music=served.filter(x=>x.name.toLowerCase().includes('drillrunmusic')&&x.name.endsWith('.bundle'));if(!music.length)throw Error('Run music bundle was not requested after gameplay started');console.log('PASS run music requested after gameplay: '+JSON.stringify(music));}
-      for(let i=0;i<5;i++){await page.keyboard.press('ArrowDown');await page.waitForTimeout(450);}
+      await page.setViewportSize({width:375,height:667});
+      await page.waitForTimeout(800);
+      const session=touch?await page.context().newCDPSession(page):null;
+      for(let i=0;i<5;i++){
+        if(touch){
+          for(const [type,y] of [['touchStart',257],['touchMove',344],['touchEnd',0]]){
+            await session.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x:186,y}]:[]});
+            await page.waitForTimeout(130);
+          }
+        }else await page.keyboard.press('ArrowDown',{delay:150});
+        await page.waitForTimeout(330);
+      }
       await page.screenshot({path:'Temp/CrazyGamesCurrent-moved.png'});
       await page.evaluate(()=>window.__drillUnity.SendMessage('Player','TakeDamage',100));
-      await page.waitForTimeout(3000);
+      await page.waitForFunction(()=>window.__events.at(-1)==='stop',null,{timeout:10000});
+      await page.waitForTimeout(4000);
+      await page.screenshot({path:'Temp/CrazyGamesCurrent-results.png'});
       const records=await page.evaluate(async()=>{
         const output=[];
         for(const info of await indexedDB.databases()){
@@ -137,7 +151,11 @@ const server = http.createServer((req, res) => {
       for(const raw of records){texts.push(raw);for(const m of raw.matchAll(/[A-Za-z0-9+/=]{48,}/g)){try{texts.push(Buffer.from(m[0],'base64').toString('utf8'));}catch{}}}
       const save=texts.find(x=>x.includes('paidRunNumber'));
       if(!save)throw Error('Economy record not found in IndexedDB after death');
+      const depth=Number(save.match(/"lastDepth"\s*:\s*([\d.]+)/)?.[1]);
+      if(!(depth>0 && Number.isInteger(depth)))throw Error('Expected whole metres after completed steps, got '+depth);
+      console.log('PASS saved depth '+depth+' m');
       await page.reload();await page.waitForFunction(()=>typeof window.__settings==='function',null,{timeout:180000});
+      await page.waitForTimeout(1800);
       await page.screenshot({path:'Temp/CrazyGamesCurrent-save-reload.png'});
       console.log('PASS economy record exists in IndexedDB after a completed run; reload completed');
     }

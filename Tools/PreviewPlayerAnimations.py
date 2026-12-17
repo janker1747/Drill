@@ -4,7 +4,7 @@ import re
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-folder = ROOT / "Assets/Scenes/DigAssets_VerySmallSquares/DigAssets"
+folder = ROOT / "Assets/Art/DigAssets/Sprites"
 sheet = Image.open(folder / "DigAssets_Sheet-export.png").convert("RGBA")
 metadata = (folder / "DigAssets_Sheet-export.png.meta").read_text()
 rects = {}
@@ -28,7 +28,7 @@ for block in blocks:
 
 
 def frames(path):
-    text = (ROOT / "Assets/Prefabs/Animation" / path).read_text()
+    text = (ROOT / "Assets/Art/Terrain/Animation" / path).read_text()
     curve = text.split("  m_PPtrCurves:", 1)[1].split("    attribute:", 1)[0]
     return [int(v) for v in re.findall(r"      value: \{fileID: (-?\d+)", curve)][:-1]
 

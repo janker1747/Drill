@@ -1,0 +1,244 @@
+{
+  "layers": [
+    {
+      "name": "Lamp",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.46875,
+        "y": 0.640625,
+        "width": 0.087890625,
+        "height": 0.1005859375
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 730,
+        "y": 1150,
+        "width": 180,
+        "height": 206
+      }
+    },
+    {
+      "name": "Clipboard",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.560546875,
+        "y": 0.69873046875,
+        "width": 0.07666015625,
+        "height": 0.04248046875
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 576,
+        "y": 1352,
+        "width": 157,
+        "height": 87
+      }
+    },
+    {
+      "name": "Hand lens",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.64111328125,
+        "y": 0.7119140625,
+        "width": 0.04052734375,
+        "height": 0.029296875
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 542,
+        "y": 1344,
+        "width": 83,
+        "height": 60
+      }
+    },
+    {
+      "name": "Desk Rock 1",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.685546875,
+        "y": 0.71435546875,
+        "width": 0.0361328125,
+        "height": 0.02685546875
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 725,
+        "y": 1322,
+        "width": 74,
+        "height": 55
+      }
+    },
+    {
+      "name": "Desk Rock 2",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.7255859375,
+        "y": 0.71484375,
+        "width": 0.03125,
+        "height": 0.0263671875
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 805,
+        "y": 1349,
+        "width": 64,
+        "height": 54
+      }
+    },
+    {
+      "name": "Desk Rock 3",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.7607421875,
+        "y": 0.71875,
+        "width": 0.0380859375,
+        "height": 0.0224609375
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 724,
+        "y": 1370,
+        "width": 78,
+        "height": 46
+      }
+    },
+    {
+      "name": "Geologist",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.46875,
+        "y": 0.767578125,
+        "width": 0.4609375,
+        "height": 0.23046875
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 54,
+        "y": 1058,
+        "width": 720,
+        "height": 360
+      }
+    },
+    {
+      "name": "Room",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.001953125,
+        "y": 0.181640625,
+        "width": 0.45947265625,
+        "height": 0.81640625
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 0,
+        "y": 0,
+        "width": 941,
+        "height": 1672
+      }
+    }
+  ],
+  "actorParts": [
+    {
+      "name": "Legs and seat",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.46875,
+        "y": 0.39208984375,
+        "width": 0.4326171875,
+        "height": 0.21728515625
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 38,
+        "y": 0,
+        "width": 886,
+        "height": 445
+      }
+    },
+    {
+      "name": "Ponytail",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.46875,
+        "y": 0.24072265625,
+        "width": 0.12451171875,
+        "height": 0.1474609375
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 0,
+        "y": 170,
+        "width": 255,
+        "height": 302
+      }
+    },
+    {
+      "name": "Far arm",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.59716796875,
+        "y": 0.3056640625,
+        "width": 0.06201171875,
+        "height": 0.08251953125
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 285,
+        "y": 206,
+        "width": 127,
+        "height": 169
+      }
+    },
+    {
+      "name": "Torso",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.6630859375,
+        "y": 0.29052734375,
+        "width": 0.11376953125,
+        "height": 0.09765625
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 152,
+        "y": 76,
+        "width": 233,
+        "height": 200
+      }
+    },
+    {
+      "name": "Head",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.78076171875,
+        "y": 0.2763671875,
+        "width": 0.12060546875,
+        "height": 0.11181640625
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 78,
+        "y": 225,
+        "width": 247,
+        "height": 229
+      }
+    },
+    {
+      "name": "Near arm",
+      "uv": {
+        "serializedVersion": "2",
+        "x": 0.9052734375,
+        "y": 0.30908203125,
+        "width": 0.087890625,
+        "height": 0.0791015625
+      },
+      "placement": {
+        "serializedVersion": "2",
+        "x": 39,
+        "y": 148,
+        "width": 180,
+        "height": 162
+      }
+    }
+  ]
+}

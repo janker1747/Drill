@@ -1,17 +1,17 @@
-PASS Opening milestones through 1000m, then repeating +500/+200/+300m
-PASS Every opening and regular boundary triggers exactly at its depth
+PASS The authored rocket reel repeats every 700m
+PASS Every 700m boundary triggers exactly at its depth
 PASS Invalid depth never creates spurious rewards
-PASS A frame skipping several thresholds queues all twelve rewards through 3500m
+PASS A frame skipping several thresholds queues all five rewards through 3500m
 PASS Skipped milestones resolve once each in chronological order
 PASS Backtracking and repeated depth notifications never repeat an awarded spin
-PASS The next cycle reaches 3700m and 4000m without skipping either reward
+PASS The next two thresholds queue the 4200m and 4900m rewards
 PASS 10,000 schedule observations allocate 0 bytes
 PASS Malformed Inspector entries are skipped consistently by the label and scheduler
 PASS An empty opening sequence retains configurable uniform spacing
 PASS Horizontal depth grows smoothly during an open rightward step
-PASS A completed rightward cell awards exactly 3m
+PASS A completed rightward cell awards exactly 6m
 PASS LateUpdate cannot count a completed horizontal cell again
-PASS A leftward move, including an already cleared cell, also awards 3m
+PASS A leftward move, including an already cleared cell, also awards 6m
 PASS New vertical depth adds to horizontal progress
 PASS Moving upward and returning to the previous vertical maximum do not farm depth
 PASS Successful horizontal drilling uses the same progress completion as movement
@@ -19,11 +19,11 @@ PASS A surviving-rock rebound awards no partial or completed depth
 PASS Free hub departure does not contribute horizontal depth
 PASS Departure resets both progress components for the new run
 PASS Each horizontal dash cell contributes depth without adding move payments
-PASS Horizontal progress below 400m does not trigger early
-PASS Crossing 400m horizontally starts the first non-modal spin during the current step
+PASS Horizontal progress below 700m does not trigger early
+PASS Crossing 700m horizontally starts the first non-modal spin during the current step
 PASS Finishing the crossing cell does not duplicate its pending milestone
-PASS Reel counter shows the captured 400m milestone while spinning
-PASS Resolving the reward does not change its displayed depth to 500m
-PASS Next reward is captured at 500m and remains non-modal
+PASS Reel counter shows the captured 700m milestone while spinning
+PASS Resolving the reward does not change its displayed depth to 1400m
+PASS Next reward is captured at 1400m and remains non-modal
 PASS Real player health and saved progression remain unchanged
 RESULT: 28 passed, 0 failed

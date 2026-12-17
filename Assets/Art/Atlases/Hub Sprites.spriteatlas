@@ -47,31 +47,31 @@ SpriteAtlas:
     packables:
     - {fileID: 21300000, guid: e25e3f52db3d69b4aaac802aef2981d1, type: 3}
     - {fileID: 21300000, guid: 052b146188918804a8c558fc30362a0b, type: 3}
-    - {fileID: 21300000, guid: 965aea10234d51f43abc6b8c1294dcd2, type: 3}
-    - {fileID: 21300000, guid: 851710c9dcaf82e4eb6fa57f904e22c9, type: 3}
-    - {fileID: 21300000, guid: 3543f9c046945724cbda4f6d9e338c8f, type: 3}
+    - {fileID: -7920522351141155824, guid: beff22a019b520e4c8557233c9d86286, type: 3}
+    - {fileID: 8260124023424194052, guid: f88260644754a0d4d9be792bd3675915, type: 3}
+    - {fileID: 3367236848207615879, guid: 2ef0448d30f41864193d9cd111bdce65, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
-    - 965aea10234d51f43abc6b8c1294dcd2: 21300000
-    - 3543f9c046945724cbda4f6d9e338c8f: 21300000
+    - beff22a019b520e4c8557233c9d86286: -7920522351141155824
     - 052b146188918804a8c558fc30362a0b: 21300000
     - e25e3f52db3d69b4aaac802aef2981d1: 21300000
-    - 851710c9dcaf82e4eb6fa57f904e22c9: 21300000
+    - f88260644754a0d4d9be792bd3675915: 8260124023424194052
+    - 2ef0448d30f41864193d9cd111bdce65: 3367236848207615879
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
-  - {fileID: 21300000, guid: 965aea10234d51f43abc6b8c1294dcd2, type: 3}
-  - {fileID: 21300000, guid: 3543f9c046945724cbda4f6d9e338c8f, type: 3}
+  - {fileID: -7920522351141155824, guid: beff22a019b520e4c8557233c9d86286, type: 3}
   - {fileID: 21300000, guid: 052b146188918804a8c558fc30362a0b, type: 3}
   - {fileID: 21300000, guid: e25e3f52db3d69b4aaac802aef2981d1, type: 3}
-  - {fileID: 21300000, guid: 851710c9dcaf82e4eb6fa57f904e22c9, type: 3}
+  - {fileID: 8260124023424194052, guid: f88260644754a0d4d9be792bd3675915, type: 3}
+  - {fileID: 3367236848207615879, guid: 2ef0448d30f41864193d9cd111bdce65, type: 3}
   m_PackedSpriteNamesToIndex:
-  - PilotEngineer-v1
-  - PilotElectrician-v1
+  - PilotEngineer-v2
   - HubFloor
   - HubCarrier-Pixel-v2
-  - PilotDemolition-v1
+  - PilotElectrician-v2
+  - PilotDemolition-v2
   m_RenderDataMap: {}
   m_Tag: Hub Sprites
   m_IsVariant: 0

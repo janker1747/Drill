@@ -42,8 +42,8 @@ public sealed class BackgroundScrollVerification : MonoBehaviour
         back.transform.position = new Vector3(0f, 0f, 1f);
         back.transform.SetParent(player.transform);
         var renderer = back.AddComponent<SpriteRenderer>();
-        renderer.sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Textures/BackSoilHighRes.png");
-        renderer.sharedMaterial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Textures/BackScrolling.mat");
+        renderer.sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Terrain/Background/BackSoilHighRes.png");
+        renderer.sharedMaterial = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Terrain/Background/BackScrolling.mat");
         renderer.sortingOrder = -100;
         var scroll = back.AddComponent<BackgroundScroll>();
         scroll.enabled = false;
@@ -127,7 +127,7 @@ public sealed class BackgroundScrollVerification : MonoBehaviour
         Check(UnityEditor.ShaderUtil.GetShaderMessages(renderer.sharedMaterial.shader).Length == 0,
             "Background shader imports without diagnostics");
         var texture = renderer.sprite.texture;
-        var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath("Assets/Textures/BackSoilHighRes.png");
+        var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath("Assets/Art/Terrain/Background/BackSoilHighRes.png");
         Check(texture.width == 2048 && texture.height == 2048 && importer.maxTextureSize == 2048,
             "Final sprite imports at full 2048 x 2048 resolution");
         Check(texture.wrapMode == TextureWrapMode.Repeat && !texture.isReadable,

@@ -12,7 +12,7 @@
 
 ## Каталог артефактов
 
-`Assets/Prefabs/DrillGame/Artifact Catalog.asset` содержит ссылки на определения из папки `Artifacts`. Иконки взяты из `Assets/Scenes/DigAssets_VerySmallSquares/cons`, без замены исходных спрайтов.
+`Assets/Prefabs/DrillGame/Artifact Catalog.asset` содержит ссылки на определения из папки `Artifacts`. Иконки взяты из `Assets/Art/DigAssets/ItemIcons`, без замены исходных спрайтов.
 
 | ID | Артефакт | Иконка | Цена |
 | --- | --- | --- | ---: |

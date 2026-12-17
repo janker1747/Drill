@@ -77,17 +77,9 @@ MonoBehaviour:
     strongPower: 2
     normalDuration: 0
     strongDuration: 0
-  openingMilestones:
-  - 400
-  - 500
-  - 700
-  - 900
-  - 1000
-  repeatingIntervals:
-  - 500
-  - 200
-  - 300
-  milestoneMeters: 1000
+  openingMilestones: []
+  repeatingIntervals: []
+  milestoneMeters: 700
   spinSeconds: 1.8
   resultSeconds: 1.5
   entranceSeconds: 0.32
@@ -132,3 +124,14 @@ MonoBehaviour:
   - {fileID: -1519505447, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
   - {fileID: 1773823579, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
   - {fileID: -986780899, guid: 6f0250f70866d1348a7850d52a3859f9, type: 3}
+  rocketImpactFrames:
+  - {fileID: 21300000, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300002, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300004, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300006, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300008, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300010, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300012, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300014, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300016, guid: d59149ee21f2427192f4f072e56e5107, type: 3}
+  - {fileID: 21300018, guid: d59149ee21f2427192f4f072e56e5107, type: 3}

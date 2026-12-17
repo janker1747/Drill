@@ -24,29 +24,37 @@ public sealed class WorkshopVerification:MonoBehaviour
     private void ModelAndPlayer(RockEconomy source)
     {
         var catalog=FindFirstObjectByType<PlayerSystem>().UpgradeCatalog;
-        Check(catalog.Count==5&&catalog.Get(1).stat==PlayerUpgradeStat.Recovery,"Catalog offers exactly the five agreed base stats");
+        Check(catalog.Find(PlayerUpgradeStat.Moves)!=null&&catalog.Find(PlayerUpgradeStat.Recovery)!=null&&
+            catalog.Find(PlayerUpgradeStat.BonusSlots)!=null&&catalog.Find(PlayerUpgradeStat.AttachmentSlots)!=null,
+            "Catalog offers the base stats and slot upgrades");
         var store=new Memory{Json="{\"version\":1,\"balance\":2000,\"runSequence\":7,\"paidRunNumber\":7,\"rocks\":[{\"id\":2,\"owned\":true,\"enabled\":true}],\"artifacts\":[\"tip\"]}"};
         var p=new RockProgression(source.Catalog,store,source.Artifacts);
         Check(p.Balance==2000&&p.IsOwned(source.Catalog.Find(2))&&p.IsArtifactOwned("tip")&&p.UpgradeLevel(PlayerUpgradeStat.Moves)==0,"Old saves retain currency, research and artifacts without an upgrades field");
-        Check(p.TryBuyUpgrade(catalog,PlayerUpgradeStat.Moves)&&p.Balance==1975&&p.UpgradeLevel(PlayerUpgradeStat.Moves)==1&&store.Saves==1,"Upgrade purchase commits cost and level in one save");
-        Check(p.TryBuyUpgrade(catalog,PlayerUpgradeStat.Moves)&&p.Balance==1935&&store.Saves==2,"Next level uses the configured increasing price");
+        Check(p.ClaimDepthTokens(450f)==3 && p.ClaimDepthTokens(699f)==0,
+            "The third depth token covers two purchases and the fourth is held until 700 m");
+        Check(p.TryBuyUpgrade(catalog,PlayerUpgradeStat.Moves)&&p.DepthTokenBalance==2&&p.Balance==2000&&
+            p.UpgradeLevel(PlayerUpgradeStat.Moves)==1&&store.Saves==2,"Upgrade purchase commits the token cost and level in one save");
+        Check(p.TryBuyUpgrade(catalog,PlayerUpgradeStat.Moves)&&p.DepthTokenBalance==0&&store.Saves==3,"Next level costs two tokens");
         var restored=new RockProgression(source.Catalog,store,source.Artifacts);
-        Check(restored.Balance==1935&&restored.UpgradeLevel(PlayerUpgradeStat.Moves)==2&&restored.IsArtifactOwned("tip"),"Saved levels restore alongside the shared wallet");
-        Check(!new RockProgression(source.Catalog,new Memory()).TryBuyUpgrade(catalog,PlayerUpgradeStat.Health),"Insufficient money cannot buy upgrades");
+        Check(restored.Balance==2000&&restored.DepthTokenBalance==0&&restored.UpgradeLevel(PlayerUpgradeStat.Moves)==2&&
+            restored.IsArtifactOwned("tip"),"Saved levels and token purchases restore alongside the coin wallet");
+        Check(!new RockProgression(source.Catalog,new Memory()).TryBuyUpgrade(catalog,PlayerUpgradeStat.Health),"Insufficient tokens cannot buy upgrades");
         Check(!p.TryBuyUpgrade(catalog,(PlayerUpgradeStat)999)&&!p.TryBuyUpgrade(null,PlayerUpgradeStat.Moves),"Unknown upgrade and missing catalog cannot spend currency");
-        var actorStore=new Memory{Json="{\"balance\":10000}"};
+        var actorStore=new Memory{Json="{\"balance\":10000,\"bestDepth\":42000}"};
         var root=new GameObject("Player upgrade fixture");root.SetActive(false);var economy=root.AddComponent<RockEconomy>();economy.Initialize(source.Catalog,actorStore,source.Artifacts);
         var player=root.AddComponent<PlayerSystem>();Set(player,"upgradeCatalog",catalog);Set(player,"economy",economy);Set(player,"maxMoves",10);Set(player,"moveRecoveryTime",.25f);Set(player,"movementSpeed",10f);
         int lm=PlayerPrefs.GetInt("Drill.MetaProgression.Moves",0),ld=PlayerPrefs.GetInt("Drill.MetaProgression.Damage",0),lh=PlayerPrefs.GetInt("Drill.MetaProgression.Health",0);float ls=PlayerPrefs.GetFloat("Drill.MetaProgression.Speed",0);
         PlayerPrefs.SetInt("Drill.MetaProgression.Moves",2);PlayerPrefs.SetInt("Drill.MetaProgression.Damage",1);PlayerPrefs.SetInt("Drill.MetaProgression.Health",0);PlayerPrefs.SetFloat("Drill.MetaProgression.Speed",1);
         root.SetActive(true);player.enabled=false;
         Check(player.MaxMoves==12&&player.DrillDamage==2&&player.MaxHealth==1&&player.MovementSpeed==11,"Legacy permanent bonuses remain effective with the new catalog");
-        int current=player.CurrentMoves;long before=economy.Progression.Balance;
-        Check(player.TryPurchaseUpgrade(PlayerUpgradeStat.Moves)&&player.MaxMoves==13&&player.CurrentMoves==current+1&&economy.Progression.Balance==before-25,"Buying capacity applies immediately and adds exactly one current move");
+        int current=player.CurrentMoves;long before=economy.Progression.DepthTokenBalance;
+        Check(player.TryPurchaseUpgrade(PlayerUpgradeStat.Moves)&&player.MaxMoves==13&&player.CurrentMoves==current+1&&
+            economy.Progression.DepthTokenBalance==before-1,"Buying capacity applies immediately and costs one token");
         Check(player.TryPurchaseUpgrade(PlayerUpgradeStat.Recovery)&&Mathf.Abs(player.MoveRecoveryTime-.225f)<.00001f,"Recovery upgrade reduces the actual regeneration interval");
         for(int i=0;i<12;i++)player.TryPurchaseUpgrade(PlayerUpgradeStat.Recovery);
-        before=economy.Progression.Balance;
-        Check(Mathf.Abs(player.MoveRecoveryTime-.1f)<.00001f&&!player.TryPurchaseUpgrade(PlayerUpgradeStat.Recovery)&&economy.Progression.Balance==before,"Recovery stops at the existing 0.1-second limit without charging again");
+        before=economy.Progression.DepthTokenBalance;
+        Check(Mathf.Abs(player.MoveRecoveryTime-.1f)<.00001f&&!player.TryPurchaseUpgrade(PlayerUpgradeStat.Recovery)&&
+            economy.Progression.DepthTokenBalance==before,"Recovery stops at the existing 0.1-second limit without charging again");
         Check(player.TryPurchaseUpgrade(PlayerUpgradeStat.Health)&&player.CurrentHealth==2&&player.MaxHealth==2&&!player.TryPurchaseUpgrade(PlayerUpgradeStat.Health),"Health purchase grants the second heart and respects the two-health cap");
         for(int i=0;i<8;i++)player.TryPurchaseUpgrade(PlayerUpgradeStat.Damage);
         Check(player.DrillDamage==5&&!player.TryPurchaseUpgrade(PlayerUpgradeStat.Damage),"Damage respects the existing cap of five");
@@ -56,8 +64,9 @@ public sealed class WorkshopVerification:MonoBehaviour
         var loadedRoot=new GameObject("Reloaded player fixture");loadedRoot.SetActive(false);var loadedEconomy=loadedRoot.AddComponent<RockEconomy>();loadedEconomy.Initialize(source.Catalog,new Memory{Json=actorStore.Json},source.Artifacts);
         var loadedPlayer=loadedRoot.AddComponent<PlayerSystem>();Set(loadedPlayer,"upgradeCatalog",catalog);Set(loadedPlayer,"economy",loadedEconomy);Set(loadedPlayer,"maxMoves",10);Set(loadedPlayer,"moveRecoveryTime",.25f);Set(loadedPlayer,"movementSpeed",10f);loadedRoot.SetActive(true);
         Check(loadedPlayer.MaxMoves==player.MaxMoves&&loadedPlayer.DrillDamage==player.DrillDamage&&loadedPlayer.MaxHealth==player.MaxHealth&&Mathf.Approximately(loadedPlayer.MovementSpeed,player.MovementSpeed)&&Mathf.Approximately(loadedPlayer.MoveRecoveryTime,player.MoveRecoveryTime)&&loadedPlayer.CurrentMoves==loadedPlayer.MaxMoves,"A newly loaded player restores all five upgrades exactly once with full resources");loadedRoot.SetActive(false);Destroy(loadedRoot);
-        player.BeginRun();before=economy.Progression.Balance;
-        Check(!player.TryPurchaseUpgrade(PlayerUpgradeStat.Speed)&&!player.TryUpgradeMaxMoves()&&economy.Progression.Balance==before,"First movement locks both new and legacy upgrade APIs");
+        player.BeginRun();before=economy.Progression.DepthTokenBalance;
+        Check(!player.TryPurchaseUpgrade(PlayerUpgradeStat.Speed)&&!player.TryUpgradeMaxMoves()&&
+            economy.Progression.DepthTokenBalance==before,"First movement locks both new and legacy upgrade APIs");
         player.CompleteRunStart();player.TrySpendMove();Set(player,"recoveryElapsed",.11f);typeof(PlayerSystem).GetMethod("Update",Flags).Invoke(player,null);
         Check(player.CurrentMoves==player.MaxMoves,"Actual regeneration uses the purchased 0.1-second interval");
         player.TakeDamage(999);Check(!player.TryPurchaseUpgrade(PlayerUpgradeStat.Speed),"Death cannot purchase or resurrect the player");
@@ -72,13 +81,16 @@ public sealed class WorkshopVerification:MonoBehaviour
         try
         {
             ModelAndPlayer(economy);
-            var original=economy.Progression;var fixture=new RockProgression(economy.Catalog,new Memory{Json="{\"balance\":1000}"},economy.Artifacts);Set(economy,"<Progression>k__BackingField",fixture);
+            var original=economy.Progression;var fixture=new RockProgression(economy.Catalog,
+                new Memory{Json="{\"balance\":1000,\"bestDepth\":450}"},economy.Artifacts);Set(economy,"<Progression>k__BackingField",fixture);
             var apply=(Action)Delegate.CreateDelegate(typeof(Action),player,typeof(PlayerSystem).GetMethod("OnProgressionChanged",Flags));original.Changed-=apply;fixture.Changed+=apply;apply();
             var rows=Get<MetaUpgradeRow[]>(menu,"upgradeRows");int objects=ui.GetComponentsInChildren<Transform>(true).Length;
             Check(!menu.IsOpen&&!menu.BlocksMovement&&rows.Length==5,"New workshop starts hidden with five fixed rows");
             menu.OpenMenu();Check(menu.IsTransitioning&&!rows[0].PurchaseButton.interactable,"Opening animation blocks purchases");Finish(menu);
             Check(menu.BlocksMovement&&!movement.TryMove(Vector2Int.down),"Open workshop blocks player movement");
-            rows[0].PurchaseButton.onClick.Invoke();Check(fixture.Balance==975&&fixture.UpgradeLevel(PlayerUpgradeStat.Moves)==1&&Get<TMP_Text>(menu,"walletLabel").text.Contains("975"),"Real row button buys a level and refreshes the wallet");
+            rows[0].PurchaseButton.onClick.Invoke();Check(fixture.Balance==1000&&fixture.DepthTokenBalance==2&&
+                fixture.UpgradeLevel(PlayerUpgradeStat.Moves)==1&&Get<TMP_Text>(menu,"walletLabel").text.Contains("2"),
+                "Real row button buys a level and refreshes the token wallet");
             for(int i=0;i<10;i++){menu.CloseMenu();Finish(menu);menu.OpenMenu();Finish(menu);}
             Check(ui.GetComponentsInChildren<Transform>(true).Length==objects,"Repeated opening creates no UI objects or extra rows");
             Capture(ui,menu,"workshop-portrait",540,960);Capture(ui,menu,"workshop-landscape",960,540);

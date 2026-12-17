@@ -100,12 +100,12 @@ public sealed class RunUIVerification : MonoBehaviour
             Tick(state, "LateUpdate");
         }
         for (int i = 0; i < 4; i++) Step(Vector2Int.down);
-        Check(Mathf.Abs(state.MaximumDepth - 12f) < 0.001f && Get<TMP_Text>(ui, "depthText").text == "Глубина: 12 м",
-            "Depth tracks 3 meters per cell and updates the HUD");
+        Check(Mathf.Abs(state.MaximumDepth - 24f) < 0.001f && Get<TMP_Text>(ui, "depthText").text == "Глубина: 24 м",
+            "Depth tracks 6 meters per cell and updates the HUD");
         Check(state.DestroyedBlocks == 4 && spawner.DestroyedRockCount == 4, "Only four actual rock destructions count");
         Step(Vector2Int.up);
         Step(Vector2Int.up);
-        Check(state.MaximumDepth == 12f && state.DestroyedBlocks == 4, "Climbing and revisiting empty cells preserve maximum depth and block count");
+        Check(state.MaximumDepth == 24f && state.DestroyedBlocks == 4, "Climbing and revisiting empty cells preserve maximum depth and block count");
         state.IncreaseLevel();
         state.IncreaseLevel();
         state.TakeDamage(1);
@@ -129,7 +129,7 @@ public sealed class RunUIVerification : MonoBehaviour
         int moves = state.CurrentMoves;
         Check(state.IsDead && state.CurrentHealth == 0 && panel.activeSelf && icons[0].sprite == empty && icons[1].sprite == empty,
             "Fatal damage opens the death screen immediately and empties hearts");
-        Check(Get<TMP_Text>(ui, "finalDepthText").text == "12 м" && Get<TMP_Text>(ui, "finalBlocksText").text == "4" &&
+        Check(Get<TMP_Text>(ui, "finalDepthText").text == "24 м" && Get<TMP_Text>(ui, "finalBlocksText").text == "4" &&
             Get<TMP_Text>(ui, "finalLevelText").text == "3", "Death screen displays actual depth, destroyed blocks and final level");
         Check(!movement.TryMove(Vector2Int.up) && !movement.TryMove(Vector2Int.down) &&
             !movement.TryMove(Vector2Int.left) && !movement.TryMove(Vector2Int.right), "Death blocks every movement direction");
@@ -142,7 +142,7 @@ public sealed class RunUIVerification : MonoBehaviour
         Check(state.CurrentMoves == moves, "Moves do not regenerate after death");
         movement.transform.position -= Vector3.up * 30f;
         Tick(state, "LateUpdate");
-        Check(state.MaximumDepth == 12f, "Final depth freezes after death");
+        Check(state.MaximumDepth == 24f, "Final depth freezes after death");
         movement.transform.position = stopped;
         var restart = Get<Button>(ui, "restartButton");
         Check(restart.interactable && EventSystem.current.currentSelectedGameObject == restart.gameObject,
